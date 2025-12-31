@@ -232,7 +232,7 @@ export function Services() {
 
               <Separator className="mb-6 bg-border" />
               <div className="grid grid-cols-2 gap-4">
-                {services[0].features.map((feature) => (
+                {(services[0]?.features ?? []).map((feature) => (
                   <div
                     key={feature}
                     className="flex items-center gap-3 text-sm text-text-secondary"
