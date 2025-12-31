@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Claude AI logo - starburst/asterisk design -->
+  <rect width="64" height="64" rx="12" fill="#D97757"/>
+  <!-- Starburst rays -->
+  <g fill="white">
+    <!-- Center -->
+    <circle cx="32" cy="32" r="4"/>
+    <!-- Top -->
+    <path d="M30 12h4v14h-4z"/>
+    <!-- Top-right -->
+    <path d="M40.5 16.3l2.8 2.8-9.9 9.9-2.8-2.8z"/>
+    <!-- Right -->
+    <path d="M38 30h14v4H38z"/>
+    <!-- Bottom-right -->
+    <path d="M43.3 40.5l-2.8 2.8-9.9-9.9 2.8-2.8z"/>
+    <!-- Bottom -->
+    <path d="M30 38h4v14h-4z"/>
+    <!-- Bottom-left -->
+    <path d="M23.5 43.3l-2.8-2.8 9.9-9.9 2.8 2.8z"/>
+    <!-- Left -->
+    <path d="M12 30h14v4H12z"/>
+    <!-- Top-left -->
+    <path d="M20.7 23.5l2.8-2.8 9.9 9.9-2.8 2.8z"/>
+  </g>
+</svg>
