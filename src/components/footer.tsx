@@ -132,10 +132,10 @@ export function Footer() {
             &copy; {currentYear} Otaku Solutions. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-text-muted">
-            <Link href="#" className="hover:text-text-primary transition-colors">
+            <Link href="/privacy" className="hover:text-text-primary transition-colors">
               Privacy Policy
             </Link>
-            <Link href="#" className="hover:text-text-primary transition-colors">
+            <Link href="/terms" className="hover:text-text-primary transition-colors">
               Terms of Service
             </Link>
           </div>
