@@ -3,9 +3,8 @@
 import { useEffect, useRef } from "react";
 import anime from "animejs";
 import { ArrowUpRight, TrendingUp, Clock, Users, Zap } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { staggerPatterns } from "@/hooks/useAnime";
 
@@ -21,8 +20,7 @@ const projects = [
       { icon: TrendingUp, value: "40%", label: "Accuracy Boost" },
       { icon: Clock, value: "60%", label: "Faster Diagnosis" },
     ],
-    featured: true,
-  },
+    featured: true },
   {
     title: "FinanceBot Pro",
     category: "Finance",
@@ -33,8 +31,7 @@ const projects = [
     stats: [
       { icon: Zap, value: "Real-time", label: "Processing" },
     ],
-    featured: false,
-  },
+    featured: false },
   {
     title: "RetailVision",
     category: "E-commerce",
@@ -45,8 +42,7 @@ const projects = [
     stats: [
       { icon: TrendingUp, value: "75%", label: "Less Stockouts" },
     ],
-    featured: false,
-  },
+    featured: false },
   {
     title: "EduAssist AI",
     category: "Education",
@@ -57,8 +53,7 @@ const projects = [
     stats: [
       { icon: Users, value: "50%", label: "More Engagement" },
     ],
-    featured: false,
-  },
+    featured: false },
 ];
 
 export function CaseStudies() {
@@ -78,8 +73,7 @@ export function CaseStudies() {
               translateY: [25, 0],
               delay: anime.stagger(100),
               duration: 600,
-              easing: "easeOutQuart",
-            });
+              easing: "easeOutQuart" });
 
             // Animate cards with scale and grid stagger pattern
             anime({
@@ -89,8 +83,7 @@ export function CaseStudies() {
               scale: [0.97, 1],
               delay: staggerPatterns.grid(2, 150),
               duration: 700,
-              easing: "easeOutQuart",
-            });
+              easing: "easeOutQuart" });
 
             // Animate tags inside cards with sequential delay
             setTimeout(() => {
@@ -101,8 +94,7 @@ export function CaseStudies() {
                 scale: [0.9, 1],
                 delay: anime.stagger(40),
                 duration: 400,
-                easing: "easeOutCubic",
-              });
+                easing: "easeOutCubic" });
             }, 500);
 
             // Animate arrow icons
@@ -113,8 +105,7 @@ export function CaseStudies() {
                 rotate: [-45, 0],
                 duration: 500,
                 delay: anime.stagger(100),
-                easing: "easeOutCubic",
-              });
+                easing: "easeOutCubic" });
             }, 400);
 
             observer.disconnect();
@@ -138,8 +129,7 @@ export function CaseStudies() {
         className="absolute top-1/3 right-0 w-[600px] h-[600px] rounded-full blur-[180px] pointer-events-none opacity-20"
         style={{
           background:
-            "radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%)",
-        }}
+            "radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%)" }}
       />
 
       <Container className="relative z-10">
@@ -155,7 +145,7 @@ export function CaseStudies() {
             Case Studies
           </h2>
           <p className="header-item text-lg text-text-secondary opacity-0">
-            Real results from real projects. See how we've helped businesses
+            Real results from real projects. See how we&apos;ve helped businesses
             transform with AI.
           </p>
         </div>

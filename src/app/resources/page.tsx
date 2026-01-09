@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import anime from "animejs";
 import { ArrowRight, BookOpen, FileText, Wrench, Bell } from "lucide-react";
 import { Navigation } from "@/components/navigation";
@@ -20,8 +19,7 @@ export default function ResourcesPage() {
       translateY: [30, 0],
       delay: anime.stagger(100),
       duration: 800,
-      easing: "easeOutExpo",
-    });
+      easing: "easeOutExpo" });
   }, []);
 
   return (
@@ -76,7 +74,7 @@ export default function ResourcesPage() {
                   Coming Soon
                 </h2>
                 <p className="text-text-secondary mb-6">
-                  We're building a comprehensive resource library. Subscribe to get
+                  We&apos;re building a comprehensive resource library. Subscribe to get
                   notified when we launch.
                 </p>
                 <div className="flex gap-2">

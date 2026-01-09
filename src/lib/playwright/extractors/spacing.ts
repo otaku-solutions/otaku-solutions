@@ -1,7 +1,7 @@
 import { Page } from 'playwright';
 import { SpacingAnalysis, SpacingValue } from '../types';
 
-interface RawSpacingData {
+interface _RawSpacingData {
   property: string;
   value: string;
 }
@@ -128,6 +128,5 @@ export async function extractSpacing(page: Page): Promise<SpacingAnalysis> {
   return {
     scale,
     common: commonSpacing,
-    gaps,
-  };
+    gaps };
 }

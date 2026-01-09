@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
 
     // Option to exclude screenshot from response (for smaller payloads)
     if (body.includeScreenshot === false && result.data) {
-      const { screenshot, ...dataWithoutScreenshot } = result.data;
+      const { screenshot: _screenshot, ...dataWithoutScreenshot } = result.data;
       return NextResponse.json({
         success: true,
         data: dataWithoutScreenshot,

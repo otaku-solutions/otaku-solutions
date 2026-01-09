@@ -134,7 +134,7 @@ const testimonials = [
   },
   {
     quote:
-      "The structured approach and expert guidance made our AI transformation smooth and successful. Best investment we've made.",
+      "The structured approach and expert guidance made our AI transformation smooth and successful. Best investment we&apos;ve made.",
     author: "Robert Chen",
     role: "CEO, ScaleUp Technologies",
     avatar: "RC",
@@ -303,7 +303,7 @@ export default function AIFirstPage() {
             </div>
 
             <div ref={phasesRef} className="max-w-4xl mx-auto space-y-8">
-              {phases.map((phase, index) => (
+              {phases.map((phase, _index) => (
                 <Card
                   key={phase.number}
                   className="phase-card opacity-0 overflow-hidden"
@@ -372,7 +372,7 @@ export default function AIFirstPage() {
                       ))}
                     </div>
                     <p className="text-lg text-text-secondary mb-6">
-                      "{testimonial.quote}"
+                      &ldquo;{testimonial.quote}&rdquo;
                     </p>
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-semibold">

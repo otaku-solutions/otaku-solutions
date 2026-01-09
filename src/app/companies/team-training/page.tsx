@@ -11,8 +11,8 @@ import {
   Headphones,
   CheckCircle,
   Star,
-  Clock,
-  Calendar,
+  
+  
   BarChart3,
   MessageSquare,
   Zap,
@@ -263,7 +263,7 @@ export default function TeamTrainingPage() {
           <Container>
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-text-primary mb-4">
-                What's Included
+                What&apos;s Included
               </h2>
               <p className="text-text-secondary max-w-2xl mx-auto">
                 Everything your team needs to master automation and AI
@@ -389,7 +389,7 @@ export default function TeamTrainingPage() {
                       ))}
                     </div>
                     <p className="text-text-secondary mb-6">
-                      "{testimonial.quote}"
+                      &ldquo;{testimonial.quote}&rdquo;
                     </p>
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-sm font-semibold">
@@ -420,7 +420,7 @@ export default function TeamTrainingPage() {
                 Ready to Upskill Your Team?
               </h2>
               <p className="text-text-secondary mb-8">
-                Get started with team training today. We'll help you choose the
+                Get started with team training today. We&apos;ll help you choose the
                 right package for your needs.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

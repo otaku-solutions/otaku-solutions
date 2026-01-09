@@ -5,12 +5,12 @@ import Link from "next/link";
 import anime from "animejs";
 import {
   ArrowRight,
-  Clock,
+  
   Users,
   BookOpen,
-  Play,
+  
   CheckCircle,
-  Zap,
+  
   Star,
   Video,
   MessageSquare,
@@ -44,7 +44,7 @@ const features = [
   {
     icon: Headphones,
     title: "1-on-1 Support",
-    description: "Get personalized help from our team when you're stuck.",
+    description: "Get personalized help from our team when you&apos;re stuck.",
   },
   {
     icon: Layers,
@@ -99,7 +99,7 @@ const testimonials = [
     avatar: "NS",
   },
   {
-    quote: "The 1-on-1 support is what sets this apart. Whenever I'm stuck, I get help within hours.",
+    quote: "The 1-on-1 support is what sets this apart. Whenever I&apos;m stuck, I get help within hours.",
     author: "Tom B.",
     role: "Operations Director",
     avatar: "TB",
@@ -234,7 +234,7 @@ export default function BuilderPage() {
           <Container>
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-text-primary mb-4">
-                What You'll Master
+                What You&apos;ll Master
               </h2>
               <p className="text-text-secondary">
                 Comprehensive curriculum covering everything from basics to advanced
@@ -291,7 +291,7 @@ export default function BuilderPage() {
                       ))}
                     </div>
                     <p className="text-text-secondary mb-6">
-                      "{testimonial.quote}"
+                      &ldquo;{testimonial.quote}&rdquo;
                     </p>
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-sm font-semibold">

@@ -101,7 +101,7 @@ const benefits = [
     icon: Zap,
     title: "Build Your First Automation",
     description:
-      "Create a working automation by the end of the course, even if you've never coded.",
+      "Create a working automation by the end of the course, even if you&apos;ve never coded.",
   },
   {
     icon: Sparkles,
@@ -190,10 +190,10 @@ export default function StarterPage() {
           <Container>
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-text-primary mb-4">
-                What You'll Learn
+                What You&apos;ll Learn
               </h2>
               <p className="text-text-secondary max-w-2xl mx-auto">
-                By the end of this free course, you'll have a solid foundation in
+                By the end of this free course, you&apos;ll have a solid foundation in
                 automation and AI that you can immediately apply to your work.
               </p>
             </div>
@@ -231,7 +231,7 @@ export default function StarterPage() {
             </div>
 
             <div className="space-y-4">
-              {curriculum.map((module, index) => (
+              {curriculum.map((module, _index) => (
                 <Card key={module.module} hover={true}>
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between mb-4">
@@ -275,7 +275,7 @@ export default function StarterPage() {
               </h2>
               <p className="text-text-secondary mb-8">
                 Join over 2,500 professionals who have already started their
-                automation journey. It's completely free, no credit card required.
+                automation journey. It&apos;s completely free, no credit card required.
               </p>
               <Button size="lg" className="group">
                 Start Free Course

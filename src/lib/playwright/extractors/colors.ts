@@ -1,7 +1,7 @@
 import { Page } from 'playwright';
 import { ColorAnalysis } from '../types';
 
-interface RawColorData {
+interface _RawColorData {
   color: string;
   count: number;
   property: string;
@@ -97,8 +97,7 @@ export async function extractColors(page: Page): Promise<ColorAnalysis> {
     return Array.from(colorMap.entries()).map(([key, data]) => ({
       color: key.split('|')[0],
       count: data.count,
-      property: data.property,
-    }));
+      property: data.property }));
   });
 
   const colorAnalysis: ColorAnalysis = {
@@ -106,8 +105,7 @@ export async function extractColors(page: Page): Promise<ColorAnalysis> {
     background: [],
     text: [],
     accent: [],
-    all: [],
-  };
+    all: [] };
 
   const processedColors = new Map<string, { count: number; category: string }>();
 

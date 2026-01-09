@@ -9,7 +9,7 @@ import {
   Users,
   BookOpen,
   Play,
-  CheckCircle,
+  
   Zap,
   Star,
   Shield,
@@ -161,7 +161,7 @@ const features = [
 
 const testimonials = [
   {
-    quote: "This course completely changed how I approach my work. I'm now 3x more productive using AI.",
+    quote: "This course completely changed how I approach my work. I&apos;m now 3x more productive using AI.",
     author: "David R.",
     role: "Product Manager",
     avatar: "DR",
@@ -267,7 +267,7 @@ export default function OperatorPage() {
           <Container>
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-text-primary mb-4">
-                What's Included
+                What&apos;s Included
               </h2>
             </div>
 
@@ -361,7 +361,7 @@ export default function OperatorPage() {
                       ))}
                     </div>
                     <p className="text-text-secondary mb-6">
-                      "{testimonial.quote}"
+                      &ldquo;{testimonial.quote}&rdquo;
                     </p>
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-sm font-semibold">

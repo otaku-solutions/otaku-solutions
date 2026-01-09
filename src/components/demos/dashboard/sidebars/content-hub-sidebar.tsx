@@ -1,0 +1,130 @@
+"use client";
+
+import {
+  LayoutDashboard,
+  FileText,
+  Calendar,
+  BarChart3,
+  Settings,
+  Folder,
+  Image,
+} from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarFooter,
+  SidebarSeparator,
+} from "@/components/ui/sidebar";
+
+export type ContentHubView = "Dashboard" | "Posts" | "Scheduled" | "Media" | "Analytics" | "Settings";
+
+const mainNavItems: { title: ContentHubView; icon: typeof LayoutDashboard }[] = [
+  { title: "Dashboard", icon: LayoutDashboard },
+  { title: "Posts", icon: FileText },
+  { title: "Scheduled", icon: Calendar },
+  { title: "Media", icon: Image },
+];
+
+const insightsItems: { title: ContentHubView; icon: typeof BarChart3 }[] = [
+  { title: "Analytics", icon: BarChart3 },
+];
+
+interface ContentHubSidebarProps {
+  activeView?: ContentHubView;
+  onViewChange?: (view: ContentHubView) => void;
+}
+
+export function ContentHubSidebar({ activeView = "Dashboard", onViewChange }: ContentHubSidebarProps) {
+  const handleClick = (view: ContentHubView) => {
+    if (onViewChange) {
+      onViewChange(view);
+    }
+  };
+
+  return (
+    <Sidebar collapsible="icon" className="border-r border-border">
+      <SidebarHeader className="p-4 group-data-[collapsible=icon]:hidden">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-success to-accent flex items-center justify-center">
+            <Folder className="w-4 h-4 text-white" />
+          </div>
+          <div>
+            <h2 className="font-semibold text-text-primary text-sm">
+              Content Hub
+            </h2>
+            <p className="text-xs text-text-muted">Publishing Center</p>
+          </div>
+        </div>
+      </SidebarHeader>
+
+      <SidebarSeparator className="group-data-[collapsible=icon]:hidden" />
+
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Content</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {mainNavItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton
+                    isActive={activeView === item.title}
+                    tooltip={item.title}
+                    onClick={() => handleClick(item.title)}
+                    className="cursor-pointer"
+                  >
+                    <item.icon className="w-4 h-4" />
+                    <span>{item.title}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Insights</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {insightsItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton
+                    isActive={activeView === item.title}
+                    tooltip={item.title}
+                    onClick={() => handleClick(item.title)}
+                    className="cursor-pointer"
+                  >
+                    <item.icon className="w-4 h-4" />
+                    <span>{item.title}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      <SidebarFooter className="p-2">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              isActive={activeView === "Settings"}
+              tooltip="Settings"
+              onClick={() => handleClick("Settings")}
+              className="cursor-pointer"
+            >
+              <Settings className="w-4 h-4" />
+              <span>Settings</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}

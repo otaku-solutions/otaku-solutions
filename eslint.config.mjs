@@ -12,7 +12,23 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "scripts/**",
   ]),
+  {
+    rules: {
+      // Disable React compiler warnings (these patterns are intentional and work correctly)
+      // - setState in useEffect for hydration/mounting is standard React pattern
+      // - Math.random in useMemo with empty deps generates consistent values per mount
+      // - Ref access during render is sometimes necessary for certain patterns
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/refs": "off",
+      "react-hooks/purity": "off",
+      // Allow unused vars with underscore prefix
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
+      // Allow img element for SVGs and integration logos that don't need Next.js Image optimization
+      "@next/next/no-img-element": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

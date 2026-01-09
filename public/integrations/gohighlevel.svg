@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- GoHighLevel logo - two overlapping chevron arrows -->
-  <rect width="64" height="64" rx="12" fill="#ffffff"/>
-  <!-- Yellow/Orange chevron (left, behind) -->
-  <path d="M16 42L16 28L26 16L36 28L36 42L26 32Z" fill="#F59E0B"/>
-  <!-- Green chevron (right, in front) -->
-  <path d="M28 42L28 28L38 16L48 28L48 42L38 32Z" fill="#22C55E"/>
-</svg>

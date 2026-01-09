@@ -179,7 +179,7 @@ export function Testimonials() {
             What Our Clients Say
           </h2>
           <p className="header-item text-lg text-text-secondary opacity-0 will-animate-filter">
-            Don't just take our word for it. Here's what industry leaders have to
+            Don&apos;t just take our word for it. Here&apos;s what industry leaders have to
             say about working with us.
           </p>
         </div>
@@ -210,7 +210,7 @@ export function Testimonials() {
               <CardContent className="flex-1">
                 {/* Quote */}
                 <p className="text-text-secondary leading-relaxed">
-                  "{testimonial.quote}"
+                  &ldquo;{testimonial.quote}&rdquo;
                 </p>
               </CardContent>
 

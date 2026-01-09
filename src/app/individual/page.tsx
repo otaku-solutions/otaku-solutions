@@ -89,7 +89,7 @@ const courses = [
 const testimonials = [
   {
     quote:
-      "The Operator program completely changed how I work. I save at least 10 hours every week with the automation workflows I've built.",
+      "The Operator program completely changed how I work. I save at least 10 hours every week with the automation workflows I&apos;ve built.",
     author: "Sarah M.",
     role: "Marketing Manager",
     avatar: "SM",
@@ -114,7 +114,7 @@ const faqs = [
   {
     question: "Which course should I start with?",
     answer:
-      "If you're new to automation and AI, start with our free Automation Starter course. It will give you a solid foundation before moving on to the Operator or Builder programs.",
+      "If you&apos;re new to automation and AI, start with our free Automation Starter course. It will give you a solid foundation before moving on to the Operator or Builder programs.",
   },
   {
     question: "Do I need any technical background?",
@@ -124,12 +124,12 @@ const faqs = [
   {
     question: "How long do I have access to the courses?",
     answer:
-      "The Starter course is free forever. The Operator program gives you lifetime access. The Builder program is subscription-based with access as long as you're subscribed.",
+      "The Starter course is free forever. The Operator program gives you lifetime access. The Builder program is subscription-based with access as long as you&apos;re subscribed.",
   },
   {
     question: "Is there a money-back guarantee?",
     answer:
-      "Yes! We offer a 14-day money-back guarantee on all paid courses. If you're not satisfied, we'll refund you in full, no questions asked.",
+      "Yes! We offer a 14-day money-back guarantee on all paid courses. If you&apos;re not satisfied, we&apos;ll refund you in full, no questions asked.",
   },
 ];
 
@@ -344,7 +344,7 @@ export default function IndividualPage() {
                       ))}
                     </div>
                     <p className="text-text-secondary mb-6">
-                      "{testimonial.quote}"
+                      &ldquo;{testimonial.quote}&rdquo;
                     </p>
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-sm font-semibold">
@@ -398,7 +398,7 @@ export default function IndividualPage() {
                 Ready to Get Started?
               </h2>
               <p className="text-text-secondary mb-8">
-                Begin with our free Automation Starter course and discover what's
+                Begin with our free Automation Starter course and discover what&apos;s
                 possible with automation and AI.
               </p>
               <Link href="/individual/starter">

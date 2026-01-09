@@ -13,12 +13,12 @@ const values = [
   {
     icon: Target,
     title: "Mission-Driven",
-    description: "We're committed to making AI accessible and beneficial for businesses of all sizes.",
+    description: "Committed to making automation and AI accessible for individuals and businesses of all sizes.",
   },
   {
     icon: Rocket,
     title: "Innovation First",
-    description: "Constantly pushing boundaries to deliver cutting-edge solutions that drive real impact.",
+    description: "16+ years of automation expertise combined with cutting-edge AI to deliver real impact.",
   },
   {
     icon: Shield,
@@ -33,9 +33,9 @@ const values = [
 ];
 
 const stats = [
-  { value: 8, suffix: "+", label: "Years Experience", color: "primary" },
-  { value: 200, suffix: "+", label: "Global Clients", color: "accent" },
-  { value: 99, suffix: "%", label: "Success Rate", color: "success" },
+  { value: 16, suffix: "", label: "Years of Automation Experience", color: "primary" },
+  { value: 4, suffix: "", label: "Years of A.I. Experience", color: "accent" },
+  { value: 200, suffix: "+", label: "Clients Served", color: "success" },
 ];
 
 export function About() {
@@ -112,22 +112,17 @@ export function About() {
           {/* Content */}
           <div ref={contentRef}>
             <Badge variant="glow" className="content-item mb-4 opacity-0">
-              About Us
+              Mission Profile
             </Badge>
             <h2 className="content-item text-4xl sm:text-5xl font-bold text-text-primary mb-6 opacity-0">
-              Pioneering the Future of{" "}
-              <span className="text-gradient">Intelligent Business</span>
+              Empowering Through{" "}
+              <span className="text-gradient">Automation & AI</span>
             </h2>
             <p className="content-item text-lg text-text-secondary mb-6 opacity-0">
-              Founded with a vision to democratize artificial intelligence, Otaku
-              Solutions has grown into a trusted partner for businesses seeking to
-              harness the transformative power of AI.
+              We help individuals and businesses harness the full power of automation and AI to transform the way they work, scale their operations, and achieve more with less.
             </p>
             <p className="content-item text-text-secondary mb-8 opacity-0">
-              Our team of expert data scientists, engineers, and consultants brings
-              decades of combined experience in machine learning, natural language
-              processing, and computer vision. We don't just implement AI – we help
-              you understand it, adopt it, and thrive with it.
+              With 16 years of automation expertise and 4 years pioneering AI solutions, Otaku Solutions is your trusted partner for unlocking efficiency and innovation. We don&apos;t just implement tools – we design intelligent systems that drive real results and empower your team to thrive in the modern era.
             </p>
 
             {/* Stats */}

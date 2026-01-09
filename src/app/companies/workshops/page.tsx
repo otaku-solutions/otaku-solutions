@@ -9,7 +9,7 @@ import {
   Clock,
   Users,
   MapPin,
-  Video,
+  
   CheckCircle,
   Star,
   Sparkles,
@@ -235,7 +235,7 @@ export default function WorkshopsPage() {
 
                 <p className="animate-item opacity-0 text-xl text-text-secondary mb-8 max-w-2xl mx-auto">
                   From 90-minute intro sessions to full-day deep dives. Virtual
-                  or on-site workshops customized for your team's specific
+                  or on-site workshops customized for your team&apos;s specific
                   challenges.
                 </p>
 
@@ -407,7 +407,7 @@ export default function WorkshopsPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
-              {process.map((item, index) => (
+              {process.map((item, _index) => (
                 <div key={item.step} className="text-center">
                   <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20 flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl font-bold text-primary">
@@ -448,7 +448,7 @@ export default function WorkshopsPage() {
                       ))}
                     </div>
                     <p className="text-text-secondary mb-6">
-                      "{testimonial.quote}"
+                      &ldquo;{testimonial.quote}&rdquo;
                     </p>
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-sm font-semibold">
@@ -479,7 +479,7 @@ export default function WorkshopsPage() {
                 Ready to Book?
               </h2>
               <p className="text-text-secondary mb-8">
-                Let's discuss your team's needs and create a customized workshop
+                Let&apos;s discuss your team&apos;s needs and create a customized workshop
                 that delivers real results.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

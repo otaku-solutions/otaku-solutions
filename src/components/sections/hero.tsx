@@ -1,25 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import anime from "animejs";
-import { ArrowRight, Sparkles, Users, Zap, BookOpen, Play, CheckCircle2 } from "lucide-react";
+import { Terminal as TerminalIcon, Zap, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
-import { Card } from "@/components/ui/card";
-import { createTimeline, animateCounter } from "@/hooks/useAnime";
+import { createTimeline } from "@/hooks/useAnime";
+import { WorkflowCanvas } from "@/components/ui/workflow-canvas";
+import { PageBackground } from "@/components/ui/page-background";
+import { cn } from "@/lib/utils";
 
-const stats = [
-  { value: 5000, display: "5,000+", label: "Professionals Trained", icon: Users },
-  { value: 98, display: "98%", label: "Success Rate", icon: Zap, suffix: "%" },
-  { value: 50, display: "50+", label: "Course Modules", icon: BookOpen, suffix: "+" },
-];
-
-const features = [
-  "No-code automation tools",
-  "AI assistant mastery",
-  "Real-world projects",
+const _features = [
+  "Autonomous Agent Architectures",
+  "Mastra Workflow Orchestration",
+  "Vector Database Integration",
+  "Human-in-the-loop Systems",
 ];
 
 export function Hero() {
@@ -28,315 +24,223 @@ export function Hero() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const buttonsRef = useRef<HTMLDivElement>(null);
-  const statsRef = useRef<HTMLDivElement>(null);
-  const orbsRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  
+  // Dashboard State
+  const [activeStep, setActiveStep] = useState<string>("start");
+  const [logs, setLogs] = useState<Array<{ id: string; timestamp: string; level: string; message: string; source: string }>>([
+    { id: "1", timestamp: "10:00:01", level: "info", message: "Kernel initialized", source: "SYSTEM" }
+  ]);
 
   useEffect(() => {
-    // Main entrance timeline with refined animations
+    let stepIndex = 0;
+    const steps = [
+      { id: "start", msg: "Scanning operations...", source: "AUDITOR" },
+      { id: "classify", msg: "Identified 14 automation vectors", source: "STRATEGIST" },
+      { id: "router", msg: "Initializing Voice Agent cluster", source: "BUILDER" },
+      { id: "research", msg: "Training Academy Cohort #04", source: "ACADEMY" },
+      { id: "review", msg: "Deploying Custom Dashboard v2", source: "SOLUTIONS" },
+      { id: "end", msg: "System optimized. ROI +420%", source: "SYSTEM", level: "success" }
+    ];
+
+    const interval = setInterval(() => {
+      const step = steps[stepIndex];
+      setActiveStep(step.id);
+      const newLog = {
+        id: Date.now().toString(),
+        timestamp: new Date().toLocaleTimeString('en-US', { hour12: false }),
+        level: step.level || "info",
+        message: step.msg,
+        source: step.source
+      };
+      setLogs(prev => [...prev.slice(-6), newLog]);
+      stepIndex = (stepIndex + 1) % steps.length;
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
     const tl = createTimeline({ easing: "easeOutQuart" });
 
-    // Badge - scale and blur entrance
     tl.add({
       targets: badgeRef.current,
       opacity: [0, 1],
-      scale: [0.9, 1],
-      filter: ["blur(8px)", "blur(0px)"],
-      duration: 700,
-    })
-      // Title words - smooth staggered reveal with slide up and blur
-      .add(
-        {
-          targets: titleRef.current?.querySelectorAll(".word"),
-          opacity: [0, 1],
-          translateY: [40, 0],
-          filter: ["blur(10px)", "blur(0px)"],
-          delay: anime.stagger(100),
-          duration: 800,
-          easing: "easeOutCubic",
-        },
-        "-=400"
-      )
-      // Subtitle - blur clear effect
-      .add(
-        {
-          targets: subtitleRef.current,
-          opacity: [0, 1],
-          translateY: [20, 0],
-          filter: ["blur(6px)", "blur(0px)"],
-          duration: 700,
-        },
-        "-=500"
-      )
-      // Feature list items
-      .add(
-        {
-          targets: buttonsRef.current?.querySelectorAll("li"),
-          opacity: [0, 1],
-          translateX: [-20, 0],
-          delay: anime.stagger(80),
-          duration: 500,
-        },
-        "-=400"
-      )
-      // Buttons - slide up with stagger
-      .add(
-        {
-          targets: buttonsRef.current?.querySelectorAll("a"),
-          opacity: [0, 1],
-          translateY: [20, 0],
-          scale: [0.95, 1],
-          delay: anime.stagger(100),
-          duration: 600,
-        },
-        "-=300"
-      )
-      // Stats - scale and fade entrance
-      .add(
-        {
-          targets: statsRef.current?.querySelectorAll(".stat-item"),
-          opacity: [0, 1],
-          scale: [0.9, 1],
-          translateY: [15, 0],
-          delay: anime.stagger(120),
-          duration: 600,
-        },
-        "-=300"
-      )
-      // Scroll indicator - fade in last
-      .add(
-        {
-          targets: scrollRef.current,
-          opacity: [0, 0.6],
-          translateY: [15, 0],
-          duration: 500,
-        },
-        "-=200"
-      );
-
-    // Animate stat counters after entrance
-    setTimeout(() => {
-      stats.forEach((stat, index) => {
-        const element = statsRef.current?.querySelectorAll(".stat-value")[index];
-        if (element) {
-          animateCounter(
-            element as HTMLElement,
-            stat.value,
-            1500,
-            "",
-            stat.suffix || "+"
-          );
-        }
-      });
-    }, 1000);
-
-    // Floating orbs - gentle breathing animation
-    anime({
-      targets: orbsRef.current?.querySelectorAll(".orb"),
-      translateY: [-15, 15],
-      translateX: [-8, 8],
-      scale: [1, 1.05],
-      opacity: [0.25, 0.4],
-      duration: 5000,
-      direction: "alternate",
-      loop: true,
-      easing: "easeInOutSine",
-      delay: anime.stagger(800),
-    });
-  }, []);
-
-  // Subtle mouse parallax for orbs
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!orbsRef.current) return;
-
-      const orbs = orbsRef.current.querySelectorAll(".orb");
-      const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight / 2;
-
-      orbs.forEach((orb, i) => {
-        const element = orb as HTMLElement;
-        const intensity = 0.015 + i * 0.008;
-        const x = (e.clientX - centerX) * intensity;
-        const y = (e.clientY - centerY) * intensity;
-
-        anime({
-          targets: element,
-          translateX: `+=${x * 0.1}`,
-          translateY: `+=${y * 0.1}`,
-          duration: 1200,
-          easing: "easeOutQuad",
-        });
-      });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+      translateY: [-10, 0],
+      duration: 600 })
+    .add({
+      targets: titleRef.current?.querySelectorAll(".word"),
+      opacity: [0, 1],
+      translateY: [30, 0],
+      delay: anime.stagger(80),
+      duration: 800 }, "-=400")
+    .add({
+      targets: subtitleRef.current,
+      opacity: [0, 1],
+      translateY: [20, 0],
+      duration: 600 }, "-=600")
+    .add({
+      targets: ".pillar-item",
+      opacity: [0, 1],
+      translateX: [-20, 0],
+      delay: anime.stagger(100),
+      duration: 500 }, "-=400")
+    .add({
+      targets: ".cta-button",
+      opacity: [0, 1],
+      scale: [0.95, 1],
+      delay: anime.stagger(100),
+      duration: 500 }, "-=300")
+    .add({
+      targets: ".visual-element",
+      opacity: [0, 1],
+      scale: [0.98, 1],
+      duration: 1000 }, "-=800");
   }, []);
 
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16"
+      className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden"
     >
-      {/* Background Effects */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{
-        backgroundImage: `
-          linear-gradient(var(--border) 1px, transparent 1px),
-          linear-gradient(90deg, var(--border) 1px, transparent 1px)
-        `,
-        backgroundSize: "60px 60px",
-      }} />
-
-      <div ref={orbsRef} className="absolute inset-0 pointer-events-none">
-        <div className="orb absolute top-[15%] left-[20%] w-[500px] h-[500px] rounded-full blur-[150px]"
-          style={{ background: "radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 70%)" }}
-        />
-        <div className="orb absolute bottom-[20%] right-[15%] w-[400px] h-[400px] rounded-full blur-[120px]"
-          style={{ background: "radial-gradient(circle, rgba(34, 211, 238, 0.15) 0%, transparent 70%)" }}
-        />
-        <div className="orb absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full blur-[180px]"
-          style={{ background: "radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%)" }}
-        />
+      <div className="absolute inset-0 z-0 opacity-40">
+        <PageBackground />
       </div>
 
       <Container className="relative z-10">
-        {/* Main Grid Layout - Asymmetric Bento Style */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Content - Main CTA (spans 7 columns) */}
-          <div className="lg:col-span-7 space-y-8">
-            {/* Badge */}
-            <div ref={badgeRef} className="opacity-0">
-              <Badge variant="glow" className="px-4 py-2 text-sm backdrop-blur-sm">
-                <Sparkles className="w-4 h-4 text-accent" />
-                Master Automation & AI
-              </Badge>
+        <div className="flex flex-col lg:flex-row gap-16 xl:gap-24 items-start">
+          
+          {/* CONTENT COLUMN */}
+          <div className="flex-1 space-y-12">
+            {/* Status Badge */}
+            <div ref={badgeRef} className="opacity-0 flex items-center gap-4">
+              <div className="flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-none">
+                <div className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
+                </div>
+                <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-primary uppercase">
+                  SYSTEM_READY
+                </span>
+              </div>
+              <div className="h-[1px] w-12 bg-border" />
+              <span className="text-[10px] font-mono text-text-muted tracking-widest uppercase">
+                EST. 2020
+              </span>
             </div>
 
-            {/* Title */}
+            {/* Headline */}
             <h1
               ref={titleRef}
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1]"
+              className="text-6xl sm:text-7xl xl:text-[100px] font-black leading-[0.85] tracking-tighter uppercase"
             >
-              <span className="word inline-block opacity-0 will-animate-filter">Learn</span>{" "}
-              <span className="word inline-block opacity-0 text-gradient-animated will-animate-filter">
-                Automation & AI
-              </span>
-              <br />
-              <span className="word inline-block opacity-0 will-animate-filter">Work Smarter,</span>{" "}
-              <span className="word inline-block opacity-0 will-animate-filter">Not Harder</span>
+              <span className="word inline-block opacity-0">Upskill.</span><br />
+              <span className="word inline-block opacity-0">Strategize.</span><br />
+              <span className="word inline-block opacity-0 text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary animate-gradient-x">Build.</span>
             </h1>
 
-            {/* Subtitle */}
-            <p
-              ref={subtitleRef}
-              className="text-lg lg:text-xl text-text-secondary max-w-xl opacity-0 will-animate-filter"
-            >
-              Master no-code tools, AI assistants, and automation workflows.
-              Join thousands of professionals who have transformed their productivity.
-            </p>
+            {/* Value Proposition */}
+            <div className="space-y-6 max-w-xl">
+              <p
+                ref={subtitleRef}
+                className="text-lg xl:text-xl text-text-secondary font-light leading-relaxed opacity-0"
+              >
+                The one-stop shop to master the modern AI stack. We turn manual operations into autonomous systems, helping your team move <span className="text-text-primary font-medium">10x faster</span>.
+              </p>
 
-            {/* Feature List */}
-            <div ref={buttonsRef} className="space-y-6">
-              <ul className="space-y-3">
-                {features.map((feature, index) => (
-                  <li key={index} className="opacity-0 flex items-center gap-3 text-text-secondary">
-                    <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0" />
-                    <span>{feature}</span>
-                  </li>
+              {/* Pillars Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {[
+                  { label: "ACADEMY", desc: "Upskill Teams", icon: BookOpen },
+                  { label: "STRATEGY", desc: "AI Audits", icon: Zap },
+                  { label: "SOLUTIONS", desc: "Build Agents", icon: TerminalIcon },
+                ].map((pillar) => (
+                  <div key={pillar.label} className="pillar-item opacity-0 group p-4 border border-border dark:border-zinc-800/50 bg-surface dark:bg-zinc-900/20 hover:border-primary/50 hover:bg-primary/5 transition-all cursor-default">
+                    <pillar.icon className="w-4 h-4 text-primary/40 group-hover:text-primary mb-3 transition-colors" />
+                    <div className="text-[10px] font-mono text-primary mb-1 tracking-widest">{pillar.label}</div>
+                    <div className="text-xs text-text-muted group-hover:text-text-primary transition-colors uppercase font-medium">{pillar.desc}</div>
+                  </div>
                 ))}
-              </ul>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/individual/starter" className="opacity-0">
-                  <Button size="lg" className="group w-full sm:w-auto">
-                    Start Free Course
-                    <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
-                  </Button>
-                </Link>
-                <Link href="/individual" className="opacity-0">
-                  <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2">
-                    <Play className="w-4 h-4" />
-                    Watch Demo
-                  </Button>
-                </Link>
               </div>
             </div>
-          </div>
 
-          {/* Right Content - Stats Cards (spans 5 columns) */}
-          <div className="lg:col-span-5">
-            <div ref={statsRef} className="grid grid-cols-2 gap-4">
-              {/* Featured Stat Card - Large */}
-              <Card
-                variant="glass"
-                hover={true}
-                className="stat-item col-span-2 p-6 opacity-0 border-primary/20"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
-                    <Users className="w-6 h-6 text-primary" />
-                  </div>
-                  <Badge variant="accent">Growing</Badge>
-                </div>
-                <div className="stat-value text-4xl font-bold text-text-primary counter-animate mb-1">
-                  0
-                </div>
-                <div className="text-text-muted">Professionals Trained</div>
-              </Card>
-
-              {/* Smaller Stat Cards */}
-              <Card
-                variant="glass"
-                hover={true}
-                className="stat-item p-5 opacity-0 border-accent/20"
-              >
-                <div className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center mb-3">
-                  <Zap className="w-5 h-5 text-accent" />
-                </div>
-                <div className="stat-value text-2xl font-bold text-text-primary counter-animate">
-                  0
-                </div>
-                <div className="text-sm text-text-muted">Success Rate</div>
-              </Card>
-
-              <Card
-                variant="glass"
-                hover={true}
-                className="stat-item p-5 opacity-0 border-success/20"
-              >
-                <div className="w-10 h-10 rounded-lg bg-success/10 border border-success/20 flex items-center justify-center mb-3">
-                  <BookOpen className="w-5 h-5 text-success" />
-                </div>
-                <div className="stat-value text-2xl font-bold text-text-primary counter-animate">
-                  0
-                </div>
-                <div className="text-sm text-text-muted">Course Modules</div>
-              </Card>
-
-              {/* Trust Indicators */}
-              <Card
-                variant="default"
-                className="stat-item col-span-2 p-4 opacity-0 flex items-center justify-between"
-              >
-                <div className="flex -space-x-2">
-                  {[...Array(5)].map((_, i) => (
-                    <div
-                      key={i}
-                      className="w-8 h-8 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 border-2 border-surface flex items-center justify-center text-xs font-medium text-text-muted"
-                    >
-                      {String.fromCharCode(65 + i)}
-                    </div>
-                  ))}
-                </div>
-                <div className="text-right">
-                  <div className="text-sm font-medium text-text-primary">Join 5,000+ learners</div>
-                  <div className="text-xs text-text-muted">Started this month</div>
-                </div>
-              </Card>
+            {/* CTAs */}
+            <div ref={buttonsRef} className="flex flex-col sm:flex-row gap-4 pt-4">
+              <Link href="/individual/starter" className="cta-button opacity-0">
+                <Button size="lg" className="rounded-none bg-primary hover:bg-primary/90 text-white font-mono tracking-widest px-8 h-14 w-full sm:w-auto text-sm border-r-4 border-b-4 border-accent">
+                  Join free course
+                </Button>
+              </Link>
+              <Link href="/#contact" className="cta-button opacity-0">
+                <Button variant="outline" size="lg" className="rounded-none border-border dark:border-zinc-800 hover:border-primary text-text-secondary hover:text-text-primary font-mono tracking-widest px-8 h-14 w-full sm:w-auto text-sm">
+                  Book a call
+                </Button>
+              </Link>
             </div>
           </div>
+
+          {/* VISUAL COLUMN */}
+          <div className="visual-element opacity-0 flex-1 w-full lg:max-w-[500px] xl:max-w-[600px] hidden lg:block self-stretch">
+            <div className="relative h-full tech-border bg-surface/60 dark:bg-black/40 backdrop-blur-xl p-1 shadow-2xl flex flex-col">
+              {/* Decorative Window UI */}
+              <div className="flex items-center justify-between px-4 py-2 border-b border-border dark:border-zinc-800/50">
+                <div className="flex gap-1.5">
+                  <div className="w-2 h-2 rounded-full bg-surface-light dark:bg-zinc-800" />
+                  <div className="w-2 h-2 rounded-full bg-surface-light dark:bg-zinc-800" />
+                  <div className="w-2 h-2 rounded-full bg-surface-light dark:bg-zinc-800" />
+                </div>
+                <div className="text-[9px] font-mono text-text-muted dark:text-zinc-600 tracking-[0.3em]">OTAKU_CORE_v2.0</div>
+              </div>
+
+              {/* Main Visual: Simulated Agent Activity */}
+              <div className="p-4 space-y-4 flex-1 flex flex-col">
+                <div className="flex-1 min-h-[400px] border border-border dark:border-zinc-800/30 bg-surface-light dark:bg-zinc-900/20 rounded-sm relative overflow-hidden">
+                  <WorkflowCanvas activeStep={activeStep} />
+                  <div className="absolute top-2 right-2 px-2 py-0.5 border border-primary/30 bg-primary/5 text-[8px] font-mono text-primary animate-pulse uppercase">
+                    Execution_Mode
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <div className="text-[9px] font-mono text-text-muted uppercase tracking-widest">Active_Threads</div>
+                    <div className="h-1 bg-surface-light dark:bg-zinc-800 w-full overflow-hidden">
+                      <div className="h-full bg-primary animate-[shimmer_2s_infinite]" style={{ width: '65%' }} />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="text-[9px] font-mono text-text-muted uppercase tracking-widest">Automation_ROI</div>
+                    <div className="text-xl font-mono text-success tracking-tighter">+420%</div>
+                  </div>
+                </div>
+
+                {/* Mini Terminal */}
+                <div className="bg-surface dark:bg-zinc-950 p-3 font-mono text-[10px] border border-border dark:border-zinc-900">
+                  <div className="flex items-center gap-2 mb-2 text-text-muted dark:text-zinc-600 border-b border-border dark:border-zinc-900 pb-2">
+                    <TerminalIcon className="w-3 h-3" />
+                    <span>PROCESS_LOGS</span>
+                  </div>
+                  <div className="space-y-1">
+                    {logs.map((log) => (
+                      <div key={log.id} className="flex gap-2 whitespace-nowrap overflow-hidden">
+                        <span className="text-text-muted dark:text-zinc-600">[{log.timestamp}]</span>
+                        <span className={cn(
+                          log.level === 'success' ? 'text-success' : 'text-primary'
+                        )}>[{log.source}]</span>
+                        <span className="text-text-secondary dark:text-zinc-400 truncate">{log.message}</span>
+                      </div>
+                    ))}
+                    <div className="animate-pulse inline-block w-1.5 h-3 bg-primary ml-1 align-middle" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Corner Accents */}
+              <div className="absolute -top-1 -left-1 w-4 h-4 border-l-2 border-t-2 border-primary" />
+              <div className="absolute -bottom-1 -right-1 w-4 h-4 border-r-2 border-b-2 border-primary" />
+            </div>
+          </div>
+
         </div>
       </Container>
 
@@ -345,8 +249,9 @@ export function Hero() {
         ref={scrollRef}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-0"
       >
-        <div className="w-6 h-10 rounded-full border-2 border-border/50 flex items-start justify-center p-2">
-          <div className="w-1 h-2 bg-text-muted/50 rounded-full animate-pulse" />
+        <div className="flex flex-col items-center gap-2">
+           <span className="text-[10px] font-mono text-text-muted uppercase tracking-widest animate-pulse">Scroll</span>
+           <div className="h-12 w-[1px] bg-gradient-to-b from-transparent via-primary to-transparent" />
         </div>
       </div>
     </section>

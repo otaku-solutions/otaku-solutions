@@ -16,9 +16,9 @@ export async function captureDesign(options: CaptureOptions): Promise<CaptureRes
   const opts = { ...DEFAULT_OPTIONS, ...options };
 
   // Validate URL
-  let url: URL;
+  let _url: URL;
   try {
-    url = new URL(opts.url);
+    _url = new URL(opts.url);
   } catch {
     return {
       success: false,

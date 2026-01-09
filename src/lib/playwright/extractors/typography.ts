@@ -1,7 +1,7 @@
 import { Page } from 'playwright';
 import { TypographyAnalysis, FontUsage, HeadingStyle } from '../types';
 
-interface RawFontData {
+interface _RawFontData {
   family: string;
   size: string;
   weight: string;
@@ -18,7 +18,7 @@ function normalizeFontFamily(family: string): string {
     .replace(/['"]/g, '');
 }
 
-function parsePixelValue(value: string): number {
+function _parsePixelValue(value: string): number {
   const match = value.match(/^([\d.]+)px$/);
   return match ? parseFloat(match[1]) : 0;
 }
@@ -53,8 +53,7 @@ export async function extractTypography(page: Page): Promise<TypographyAnalysis>
             weight: styles.fontWeight,
             lineHeight: styles.lineHeight,
             color: styles.color,
-            element: tagName,
-          });
+            element: tagName });
         }
       }
     });
@@ -82,8 +81,7 @@ export async function extractTypography(page: Page): Promise<TypographyAnalysis>
     .map(([family, data]) => ({
       family,
       usage: data.count,
-      variants: Array.from(data.variants),
-    }))
+      variants: Array.from(data.variants) }))
     .sort((a, b) => b.usage - a.usage)
     .slice(0, 10);
 
@@ -98,8 +96,7 @@ export async function extractTypography(page: Page): Promise<TypographyAnalysis>
         size: data.size,
         weight: data.weight,
         lineHeight: data.lineHeight,
-        color: data.color,
-      });
+        color: data.color });
     }
   }
 
@@ -132,14 +129,12 @@ export async function extractTypography(page: Page): Promise<TypographyAnalysis>
         size,
         lineHeight,
         weight,
-        color: matchingData?.color || '#000000',
-      };
+        color: matchingData?.color || '#000000' };
     }
   }
 
   return {
     fonts,
     headings,
-    body: mostCommonBody,
-  };
+    body: mostCommonBody };
 }

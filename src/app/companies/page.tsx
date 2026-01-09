@@ -7,7 +7,7 @@ import {
   ArrowRight,
   Building2,
   Users,
-  Zap,
+  
   Rocket,
   Calendar,
   CheckCircle,
@@ -57,7 +57,7 @@ const offerings = [
     title: "Custom Workshops",
     subtitle: "Tailored Sessions",
     description:
-      "From 90-minute intro sessions to full-day deep dives. Virtual or on-site workshops customized for your team's specific challenges.",
+      "From 90-minute intro sessions to full-day deep dives. Virtual or on-site workshops customized for your team&apos;s specific challenges.",
     icon: Calendar,
     href: "/companies/workshops",
     features: [
@@ -81,7 +81,7 @@ const stats = [
 const testimonials = [
   {
     quote:
-      "The team training program transformed how our entire operations team works. We've automated 60% of our repetitive tasks.",
+      "The team training program transformed how our entire operations team works. We&apos;ve automated 60% of our repetitive tasks.",
     author: "Michael Chen",
     role: "COO, TechScale Inc.",
     avatar: "MC",
@@ -320,7 +320,7 @@ export default function CompaniesPage() {
                 What Companies Say
               </h2>
               <p className="text-text-secondary">
-                See how we've helped organizations transform their operations
+                See how we&apos;ve helped organizations transform their operations
               </p>
             </div>
 
@@ -337,7 +337,7 @@ export default function CompaniesPage() {
                       ))}
                     </div>
                     <p className="text-text-secondary mb-6">
-                      "{testimonial.quote}"
+                      &ldquo;{testimonial.quote}&rdquo;
                     </p>
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white text-sm font-semibold">
@@ -368,7 +368,7 @@ export default function CompaniesPage() {
                 Ready to Transform Your Team?
               </h2>
               <p className="text-text-secondary mb-8">
-                Let's discuss how we can help your organization harness the power
+                Let&apos;s discuss how we can help your organization harness the power
                 of automation and AI.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

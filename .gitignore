@@ -43,4 +43,14 @@ next-env.d.ts
 # design captures
 /captures
 
+# test results
+/test-results
+
+# scripts (local dev scripts)
+/scripts
+
+# Claude Code config
+/.claude
+CLAUDE.md
+
 .vercel

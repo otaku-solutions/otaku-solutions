@@ -1,93 +1,21 @@
-"use client";
+import * as React from "react"
 
-import { forwardRef, InputHTMLAttributes, TextareaHTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-  label?: string;
-  error?: string;
+function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+  return (
+    <input
+      type={type}
+      data-slot="input"
+      className={cn(
+        "file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+        "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+        "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
-const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, id, ...props }, ref) => {
-    const inputId = id || label?.toLowerCase().replace(/\s+/g, "-");
-
-    return (
-      <div className="w-full">
-        {label && (
-          <label
-            htmlFor={inputId}
-            className="block text-sm font-medium text-text-secondary mb-2"
-          >
-            {label}
-          </label>
-        )}
-        <input
-          ref={ref}
-          id={inputId}
-          className={cn(
-            "w-full px-4 py-3 bg-surface border border-border rounded-lg",
-            "text-text-primary placeholder:text-text-muted",
-            "transition-all duration-200",
-            "focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary",
-            "hover:border-border-light",
-            error && "border-red-500 focus:border-red-500 focus:ring-red-500",
-            className
-          )}
-          {...props}
-        />
-        {error && (
-          <p className="mt-1.5 text-sm text-red-500">{error}</p>
-        )}
-      </div>
-    );
-  }
-);
-
-Input.displayName = "Input";
-
-interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
-  label?: string;
-  error?: string;
-}
-
-const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, label, error, id, ...props }, ref) => {
-    const textareaId = id || label?.toLowerCase().replace(/\s+/g, "-");
-
-    return (
-      <div className="w-full">
-        {label && (
-          <label
-            htmlFor={textareaId}
-            className="block text-sm font-medium text-text-secondary mb-2"
-          >
-            {label}
-          </label>
-        )}
-        <textarea
-          ref={ref}
-          id={textareaId}
-          className={cn(
-            "w-full px-4 py-3 bg-surface border border-border rounded-lg",
-            "text-text-primary placeholder:text-text-muted",
-            "transition-all duration-200 resize-none",
-            "focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary",
-            "hover:border-border-light",
-            error && "border-red-500 focus:border-red-500 focus:ring-red-500",
-            className
-          )}
-          {...props}
-        />
-        {error && (
-          <p className="mt-1.5 text-sm text-red-500">{error}</p>
-        )}
-      </div>
-    );
-  }
-);
-
-Textarea.displayName = "Textarea";
-
-export { Input, Textarea };
-export type { InputProps, TextareaProps };
+export { Input }

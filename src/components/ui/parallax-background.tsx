@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 interface ParallaxBackgroundProps {
   className?: string;
@@ -45,8 +45,8 @@ export function ParallaxBackground({
     };
   }, []);
 
-  // Generate random particles
-  const particles = Array.from({ length: particleCount }, (_, i) => ({
+  // Generate random particles once
+  const particles = useMemo(() => Array.from({ length: particleCount }, (_, i) => ({
     id: i,
     left: `${Math.random() * 100}%`,
     top: `${Math.random() * 100}%`,
@@ -54,7 +54,7 @@ export function ParallaxBackground({
     opacity: 0.1 + Math.random() * 0.2,
     animationDelay: `${Math.random() * 5}s`,
     animationDuration: `${3 + Math.random() * 4}s`,
-  }));
+  })), [particleCount]);
 
   return (
     <div

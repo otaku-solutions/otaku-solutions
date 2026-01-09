@@ -2,6 +2,7 @@ import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/sections/hero";
 import { Services } from "@/components/sections/services";
+import { InteractiveDemos } from "@/components/sections/interactive-demos";
 import { About } from "@/components/sections/about";
 import { CaseStudies } from "@/components/sections/case-studies";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -15,10 +16,11 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
+        <InteractiveDemos />
         <About />
+        <Integrations />
         <CaseStudies />
         <Testimonials />
-        <Integrations />
         <Contact />
       </main>
       <Footer />

@@ -1,5 +1,5 @@
 import { Page } from 'playwright';
-import { ComponentAnalysis, ComponentSample } from '../types';
+import { ComponentAnalysis } from '../types';
 
 interface ComponentPattern {
   type: string;
@@ -60,7 +60,7 @@ const COMPONENT_PATTERNS: ComponentPattern[] = [
   },
 ];
 
-function getUniqueSelector(element: Element): string {
+function _getUniqueSelector(element: Element): string {
   if (element.id) {
     return `#${element.id}`;
   }

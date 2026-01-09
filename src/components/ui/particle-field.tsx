@@ -40,6 +40,7 @@ export function ParticleField({
   const mouseRef = useRef({ x: 0, y: 0, isActive: false });
   const scrollRef = useRef(0);
   const animationFrameRef = useRef<number>(0);
+  const animateFnRef = useRef<() => void>(() => {});
   const isInitializedRef = useRef(false);
 
   // Colors for particles - subtle and understated
@@ -186,8 +187,11 @@ export function ParticleField({
       ctx.fill();
     });
 
-    animationFrameRef.current = requestAnimationFrame(animate);
+    animationFrameRef.current = requestAnimationFrame(() => animateFnRef.current());
   }, [mouseInteraction, mouseRadius, mouseForce, scrollEffect]);
+
+  // Keep the ref updated with the latest animate function
+  animateFnRef.current = animate;
 
   // Setup canvas and start animation
   useEffect(() => {

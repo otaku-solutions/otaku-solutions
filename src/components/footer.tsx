@@ -1,143 +1,115 @@
 "use client";
 
 import Link from "next/link";
-import { Zap, Github, Twitter, Linkedin, Mail } from "lucide-react";
+import { Github, Twitter, Linkedin, Mail, ArrowUpRight, Activity, Shield, Terminal } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { Separator } from "@/components/ui/separator";
 
 const footerLinks = {
-  individual: [
-    { label: "All Courses", href: "/individual" },
-    { label: "Starter (Free)", href: "/individual/starter" },
-    { label: "Operator", href: "/individual/operator" },
-    { label: "Builder", href: "/individual/builder" },
-  ],
-  company: [
-    { label: "For Companies", href: "/companies" },
-    { label: "AI-First Program", href: "/companies/ai-first" },
-    { label: "Team Training", href: "/companies/team-training" },
-    { label: "Custom Workshops", href: "/companies/workshops" },
-  ],
-  resources: [
-    { label: "Resources Hub", href: "/resources" },
-    { label: "Blog", href: "/resources" },
-    { label: "Tutorials", href: "/resources" },
-    { label: "Tools", href: "/resources" },
-  ],
+  legal: [
+    { label: "PRIVACY_POLICY", href: "/privacy" },
+    { label: "TERMS_OF_SERVICE", href: "/terms" },
+  ]
 };
 
 const socialLinks = [
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Github, href: "#", label: "GitHub" },
-  { icon: Mail, href: "/#contact", label: "Email" },
+  { icon: Twitter, href: "#", label: "X_CORP" },
+  { icon: Linkedin, href: "#", label: "LINKEDIN" },
+  { icon: Github, href: "#", label: "GITHUB_REPO" },
+  { icon: Mail, href: "/#contact", label: "SMTP_RELAY" },
 ];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-surface/50 border-t border-border relative overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full blur-[200px] pointer-events-none opacity-20"
-        style={{ background: "radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%)" }}
-      />
+    <footer className="bg-surface dark:bg-[#050505] border-t border-border/40 relative font-mono text-xs">
+      {/* Decorative top bar */}
+      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
-      <Container className="py-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-          {/* Brand */}
-          <div className="lg:col-span-2">
+      <Container className="py-12 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+          
+          {/* Brand & Status Section (Spans 4) */}
+          <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-8">
+            <div>
             <Link
               href="/"
-              className="flex items-center gap-2 text-xl font-bold text-text-primary mb-4 group"
+              className="flex items-center gap-2 text-xl font-bold tracking-tighter hover:text-primary transition-colors"
             >
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.3)] group-hover:shadow-[0_0_30px_rgba(99,102,241,0.4)] transition-shadow">
-                <Zap className="w-6 h-6 text-white" />
-              </div>
-              <span>Otaku</span>
-              <span className="text-text-muted font-normal">Solutions</span>
+              <Terminal className="w-5 h-5 text-primary" />
+              <span>Otaku Solutions</span>
+              <span className="animate-pulse text-accent">_</span>
             </Link>
-            <p className="text-text-secondary mb-6 max-w-sm leading-relaxed">
-              Master automation and AI with expert-led training programs.
-              Transform your productivity and build the future of work.
-            </p>
-            <div className="flex gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  className="w-10 h-10 rounded-xl bg-surface-light border border-border flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/50 hover:bg-primary/5 hover:shadow-[0_0_15px_rgba(99,102,241,0.15)] transition-all duration-300"
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-5 h-5" />
-                </a>
-              ))}
+              <p className="text-zinc-400 max-w-xs leading-relaxed opacity-70">
+                Educate, Strategize, and Build. The one-stop shop to master and deploy the future AI & Automation stack.
+              </p>
+            </div>
+
+            {/* System Status Widget */}
+            <div className="border border-zinc-800 bg-zinc-900/50 p-3 rounded-sm max-w-[280px]">
+              <div className="flex items-center justify-between mb-2 pb-2 border-b border-zinc-800/50">
+                <span className="text-zinc-500 text-[10px] tracking-widest uppercase">SYSTEM_METRICS</span>
+                <Activity className="w-3 h-3 text-success animate-pulse" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex justify-between text-[10px]">
+                  <span className="text-zinc-400">STATUS</span>
+                  <span className="text-success">OPERATIONAL</span>
+                </div>
+                <div className="flex justify-between text-[10px]">
+                  <span className="text-zinc-400">VERSION</span>
+                  <span className="text-primary">2026</span>
+                </div>
+                <div className="flex justify-between text-[10px]">
+                  <span className="text-zinc-400">REGION</span>
+                  <span className="text-zinc-100">Los Angeles</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Individual */}
-          <div>
-            <h4 className="text-text-primary font-semibold mb-4">Individual</h4>
-            <ul className="space-y-3">
-              {footerLinks.individual.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-text-secondary hover:text-text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h4 className="text-text-primary font-semibold mb-4">Company</h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-text-secondary hover:text-text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h4 className="text-text-primary font-semibold mb-4">Resources</h4>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-text-secondary hover:text-text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* Links Grid (Spans 8) */}
+          <div className="lg:col-span-8 flex justify-end">
+            {/* Socials */}
+            <div>
+              <h4 className="text-primary font-bold mb-6 flex items-center gap-2 text-[10px] tracking-widest uppercase">
+                <Shield className="w-3 h-3" />
+                NETWORK
+              </h4>
+              <div className="flex flex-col gap-4">
+                <div className="grid grid-cols-2 gap-2">
+                  {socialLinks.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      className="flex items-center gap-2 p-2 border border-zinc-800 hover:border-primary/50 hover:bg-primary/5 transition-all group"
+                      aria-label={social.label}
+                    >
+                      <social.icon className="w-3 h-3 text-zinc-400 group-hover:text-primary" />
+                      <span className="text-[10px] text-zinc-400 group-hover:text-zinc-100">{social.label}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-text-muted text-sm">
-            &copy; {currentYear} Otaku Solutions. All rights reserved.
-          </p>
-          <div className="flex gap-6 text-sm text-text-muted">
-            <Link href="/privacy" className="hover:text-text-primary transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-text-primary transition-colors">
-              Terms of Service
-            </Link>
+        <Separator className="my-8 bg-zinc-800/50" />
+
+        {/* Bottom Bar */}
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-zinc-500">
+            <p className="text-[10px] tracking-[0.2em] text-zinc-500 uppercase">
+              COPYRIGHT © {currentYear} Otaku Solutions Inc. // ALL RIGHTS RESERVED
+            </p>
+          <div className="flex gap-6">
+            {footerLinks.legal.map((link) => (
+              <Link key={link.label} href={link.href} className="hover:text-primary transition-colors flex items-center gap-1">
+                {link.label}
+                <ArrowUpRight className="w-2 h-2" />
+              </Link>
+            ))}
           </div>
         </div>
       </Container>
