@@ -120,7 +120,7 @@ export function Hero() {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
                 </div>
                 <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-primary uppercase">
-                  SYSTEM_READY
+                  Online Since
                 </span>
               </div>
               <div className="h-[1px] w-12 bg-border" />

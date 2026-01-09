@@ -512,7 +512,7 @@ export function InteractiveDemos() {
               {isViewingDemo ? (
                 /* When viewing a demo: show back button and demo name */
                 <div className={cn(
-                  "flex items-center justify-between w-full",
+                  "flex items-center justify-between w-full gap-4",
                   selectedDashboard && "md:pl-[220px]" /* Account for dashboard sidebar on desktop */
                 )}>
                   <Button
@@ -524,13 +524,14 @@ export function InteractiveDemos() {
                       setSelectedWorkflow(null);
                       setSelectedVoice(null);
                     }}
-                    className="bg-primary/10 text-primary border-primary/30 hover:bg-primary/20 hover:text-primary"
+                    className="bg-primary/10 text-primary border-primary/30 hover:bg-primary/20 hover:text-primary shrink-0"
                   >
                     <ArrowLeft className="w-4 h-4 mr-2" />
-                    Back to showcase
+                    <span className="hidden sm:inline">Back to showcase</span>
+                    <span className="sm:hidden">Back</span>
                   </Button>
 
-                  <span className="text-sm font-medium text-text-primary">
+                  <span className="text-sm font-medium text-text-primary truncate">
                     {selectedDashboard
                       ? dashboardOptions.find((d) => d.id === selectedDashboard)?.name + " Dashboard"
                       : selectedAgent
@@ -541,7 +542,7 @@ export function InteractiveDemos() {
                   </span>
 
                   <div className={cn(
-                    "w-[140px]",
+                    "w-[140px] shrink-0 hidden sm:block",
                     selectedDashboard && "w-0" /* Remove spacer when dashboard has padding */
                   )} />
                 </div>

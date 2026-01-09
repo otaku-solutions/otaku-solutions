@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { Calendar, RefreshCw } from "lucide-react";
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import { Calendar, RefreshCw, Menu } from "lucide-react";
+import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { OverviewSidebar, type OverviewView } from "../sidebars/overview-sidebar";
 import {
@@ -74,6 +74,8 @@ export function OverviewDashboard() {
           {/* Header */}
           <header className="shrink-0 flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
             <div className="flex items-center gap-3">
+              {/* Mobile sidebar trigger */}
+              <SidebarTrigger className="md:hidden h-9 w-9" />
               <div>
                 <h1 className="text-lg font-semibold text-text-primary">
                   {viewTitles[activeView].title}
