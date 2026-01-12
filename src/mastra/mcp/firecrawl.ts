@@ -108,7 +108,7 @@ export function createFirecrawlMCP(config: FirecrawlMCPConfig) {
  */
 export async function getFirecrawlTools(mcpClient: MCPClient) {
   try {
-    const toolsets = await mcpClient.getToolsets();
+    const toolsets = await mcpClient.listToolsets();
     return toolsets;
   } catch (error) {
     console.error("Failed to get Firecrawl MCP tools:", error);

@@ -59,7 +59,7 @@ export function createGoogleWorkspaceMCP(
  */
 export async function getGoogleWorkspaceTools(mcpClient: MCPClient) {
   try {
-    const toolsets = await mcpClient.getToolsets();
+    const toolsets = await mcpClient.listToolsets();
     return toolsets;
   } catch (error) {
     console.error("Failed to get Google Workspace MCP tools:", error);

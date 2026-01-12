@@ -42,12 +42,12 @@ const searchEmailsStep = createStep({
     totalCount: z.number(),
     searchQuery: z.string(),
   }),
-  execute: async ({ inputData, runtimeContext }) => {
+  execute: async ({ inputData, requestContext }) => {
     const { query, maxResults = 5 } = inputData;
 
-    // Get MCP toolsets from runtime context
+    // Get MCP toolsets from request context
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const ctx = runtimeContext as any;
+    const ctx = requestContext as any;
     const toolsets = ctx?.get?.("toolsets") as Record<
       string,
       Record<string, { execute: (args: Record<string, unknown>) => Promise<unknown> }>
@@ -148,7 +148,7 @@ const summarizeEmailsStep = createStep({
     actionItems: z.array(z.string()),
     emailCount: z.number(),
   }),
-  execute: async ({ inputData, runtimeContext }) => {
+  execute: async ({ inputData, requestContext }) => {
     const { emails, totalCount, searchQuery } = inputData;
 
     // If no emails found, return early
@@ -161,9 +161,9 @@ const summarizeEmailsStep = createStep({
       };
     }
 
-    // Get LLM provider from runtime context or default to OpenAI
+    // Get LLM provider from request context or default to OpenAI
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const ctx = runtimeContext as any;
+    const ctx = requestContext as any;
     const llmProvider =
       (ctx?.get?.("llmProvider") as LLMProvider) || "openai";
     const model = getModel(llmProvider);

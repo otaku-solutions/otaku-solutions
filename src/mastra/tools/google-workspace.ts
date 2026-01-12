@@ -40,9 +40,7 @@ export const searchEmails = createTool({
     })),
     totalResults: z.number(),
   }),
-  execute: async ({ context }) => {
-    const { accessToken, query, maxResults } = context;
-
+  execute: async ({ accessToken, query, maxResults }) => {
     const auth = createOAuth2Client(accessToken);
     const gmail = google.gmail({ version: "v1", auth });
 
@@ -111,9 +109,7 @@ export const getEmail = createTool({
       size: z.number(),
     })),
   }),
-  execute: async ({ context }) => {
-    const { accessToken, messageId } = context;
-
+  execute: async ({ accessToken, messageId }) => {
     const auth = createOAuth2Client(accessToken);
     const gmail = google.gmail({ version: "v1", auth });
 
@@ -188,9 +184,7 @@ export const listCalendarEvents = createTool({
       status: z.string(),
     })),
   }),
-  execute: async ({ context }) => {
-    const { accessToken, timeMin, timeMax, maxResults } = context;
-
+  execute: async ({ accessToken, timeMin, timeMax, maxResults }) => {
     const auth = createOAuth2Client(accessToken);
     const calendar = google.calendar({ version: "v3", auth });
 
@@ -242,9 +236,7 @@ export const searchDriveFiles = createTool({
       size: z.string().nullable(),
     })),
   }),
-  execute: async ({ context }) => {
-    const { accessToken, query, maxResults } = context;
-
+  execute: async ({ accessToken, query, maxResults }) => {
     const auth = createOAuth2Client(accessToken);
     const drive = google.drive({ version: "v3", auth });
 
@@ -281,9 +273,7 @@ export const getDocContent = createTool({
     title: z.string(),
     content: z.string(),
   }),
-  execute: async ({ context }) => {
-    const { accessToken, documentId } = context;
-
+  execute: async ({ accessToken, documentId }) => {
     const auth = createOAuth2Client(accessToken);
     const docs = google.docs({ version: "v1", auth });
 

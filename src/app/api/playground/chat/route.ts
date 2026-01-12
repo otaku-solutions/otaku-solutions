@@ -254,10 +254,12 @@ export async function POST(request: NextRequest) {
     });
 
     // Build message history for context
-    const messageHistory: Message[] = playgroundSession.messages.map((msg) => ({
-      role: msg.role as "user" | "assistant" | "system",
-      content: msg.content,
-    }));
+    const messageHistory: Message[] = playgroundSession.messages.map(
+      (msg: { role: string; content: string }) => ({
+        role: msg.role as "user" | "assistant" | "system",
+        content: msg.content,
+      })
+    );
 
     // Add current message
     messageHistory.push({ role: "user", content: message });

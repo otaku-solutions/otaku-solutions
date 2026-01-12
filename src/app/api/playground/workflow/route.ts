@@ -7,7 +7,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { RuntimeContext } from "@mastra/core/runtime-context";
+import { RequestContext } from "@mastra/core/di";
 import {
   emailSummaryWorkflow,
   type LLMProvider,
@@ -101,20 +101,20 @@ export async function POST(request: NextRequest) {
       // Get MCP toolsets
       const toolsets = await getGoogleWorkspaceTools(mcpClient);
 
-      // Create runtime context with MCP tools and LLM provider
-      // Using 'any' to work around RuntimeContext typing limitations
+      // Create request context with MCP tools and LLM provider
+      // Using 'any' to work around RequestContext typing limitations
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const runtimeContext = new RuntimeContext() as any;
-      runtimeContext.set("toolsets", toolsets);
-      runtimeContext.set("llmProvider", llmProvider);
-      runtimeContext.set("userId", session.user.id);
+      const requestContext = new RequestContext() as any;
+      requestContext.set("toolsets", toolsets);
+      requestContext.set("llmProvider", llmProvider);
+      requestContext.set("userId", session.user.id);
 
       // Execute the workflow
-      const run = workflow.createRun();
+      const run = await workflow.createRun();
       // Cast input to the expected type - validation is handled by Zod in the workflow
       const result = await run.start({
         inputData: input as { query: string; maxResults?: number },
-        runtimeContext,
+        requestContext,
       });
 
       // Check if workflow completed successfully
