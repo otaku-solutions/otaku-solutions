@@ -2,13 +2,13 @@ import NextAuth from "next-auth";
 import { authConfig } from "./auth.config";
 
 /**
- * Middleware for route protection
+ * Proxy for route protection
  * Uses edge-compatible auth config (no database adapter)
  */
 
 const { auth } = NextAuth(authConfig);
 
-export default auth((req) => {
+export const proxy = auth((req) => {
   const { nextUrl, auth: session } = req;
   const isLoggedIn = !!session?.user;
 
