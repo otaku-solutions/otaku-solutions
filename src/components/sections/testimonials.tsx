@@ -172,7 +172,7 @@ export function Testimonials() {
           ref={headerRef}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <Badge variant="glow" className="header-item mb-4 opacity-0 will-animate-filter">
+          <Badge variant="outline" className="header-item mb-4 opacity-0 will-animate-filter border-primary/30 bg-primary/5 text-primary">
             Testimonials
           </Badge>
           <h2 className="header-item text-4xl sm:text-5xl font-bold text-text-primary mb-6 opacity-0 will-animate-filter">

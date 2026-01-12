@@ -101,11 +101,11 @@ export function Services() {
         {/* Bento Grid Layout */}
         <div
           ref={cardsRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-6"
         >
           {/* Featured Service - Solutions (spans 4 columns, 2 rows) */}
           <Card
-            className="opacity-0 group cursor-pointer lg:col-span-4 lg:row-span-2 flex flex-col tech-border bg-surface/50 backdrop-blur-sm hover:shadow-lg transition-all duration-300 border-l-4 border-l-success"
+            className="opacity-0 group cursor-pointer md:col-span-2 lg:col-span-4 lg:row-span-2 flex flex-col tech-border bg-surface/50 backdrop-blur-sm hover:shadow-lg transition-all duration-300 border-l-4 border-l-success"
           >
             <CardHeader className="pb-4 flex-1">
               <div className="flex items-start justify-between mb-4">

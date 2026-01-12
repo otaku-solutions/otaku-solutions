@@ -123,7 +123,7 @@ export function CaseStudies() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="work" className="py-24 relative">
+    <section ref={sectionRef} id="work" className="py-24 relative overflow-hidden">
       {/* Subtle background gradient */}
       <div
         className="absolute top-1/3 right-0 w-[600px] h-[600px] rounded-full blur-[180px] pointer-events-none opacity-20"
@@ -138,7 +138,7 @@ export function CaseStudies() {
           ref={headerRef}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <Badge variant="glow" className="header-item mb-4 opacity-0">
+          <Badge variant="outline" className="header-item mb-4 opacity-0 border-primary/30 bg-primary/5 text-primary">
             Our Work
           </Badge>
           <h2 className="header-item text-4xl sm:text-5xl font-bold text-text-primary mb-6 opacity-0">
@@ -170,7 +170,7 @@ export function CaseStudies() {
             {/* Content */}
             <div className="relative h-full flex flex-col p-8">
               <div className="flex items-center justify-between mb-6">
-                <Badge variant="accent" className="text-sm">
+                <Badge variant="secondary" className="text-sm bg-accent/10 text-accent border-accent/20">
                   {projects[0].category}
                 </Badge>
                 <div className="arrow-icon w-12 h-12 rounded-full bg-surface-light border border-border flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:border-primary group-hover:scale-110 opacity-0">
@@ -233,7 +233,7 @@ export function CaseStudies() {
               {/* Content */}
               <div className="relative h-full flex flex-col p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <Badge variant="accent" className="text-xs">
+                  <Badge variant="secondary" className="text-xs bg-accent/10 text-accent border-accent/20">
                     {project.category}
                   </Badge>
                   <div className="arrow-icon w-8 h-8 rounded-full bg-surface-light border border-border flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:border-primary group-hover:scale-110 opacity-0">

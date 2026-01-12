@@ -47,7 +47,7 @@ export function Footer() {
             </div>
 
             {/* System Status Widget */}
-            <div className="border border-zinc-800 bg-zinc-900/50 p-3 rounded-sm max-w-[280px]">
+            <div className="border border-zinc-800 bg-zinc-900/50 p-3 rounded-sm w-full max-w-[280px]">
               <div className="flex items-center justify-between mb-2 pb-2 border-b border-zinc-800/50">
                 <span className="text-zinc-500 text-[10px] tracking-widest uppercase">SYSTEM_METRICS</span>
                 <Activity className="w-3 h-3 text-success animate-pulse" />
@@ -78,7 +78,7 @@ export function Footer() {
                 NETWORK
               </h4>
               <div className="flex flex-col gap-4">
-                <div className="grid grid-cols-2 gap-2">
+                <div className="flex flex-wrap gap-2">
                   {socialLinks.map((social) => (
                     <a
                       key={social.label}

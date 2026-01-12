@@ -98,7 +98,7 @@ export function About() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className="py-24 relative bg-surface/30">
+    <section ref={sectionRef} id="about" className="py-24 relative bg-surface/30 overflow-hidden">
       <div
         className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full blur-[180px] pointer-events-none opacity-20"
         style={{
@@ -111,7 +111,7 @@ export function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Content */}
           <div ref={contentRef}>
-            <Badge variant="glow" className="content-item mb-4 opacity-0">
+            <Badge variant="outline" className="content-item mb-4 opacity-0 border-primary/30 bg-primary/5 text-primary">
               Mission Profile
             </Badge>
             <h2 className="content-item text-4xl sm:text-5xl font-bold text-text-primary mb-6 opacity-0">
@@ -128,7 +128,7 @@ export function About() {
             {/* Stats */}
             <Card variant="glass" className="content-item opacity-0">
               <CardContent className="p-6">
-                <div ref={statsRef} className="grid grid-cols-3 gap-6">
+                <div ref={statsRef} className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                   {stats.map((stat, index) => (
                     <div key={stat.label} className="text-center">
                       <div

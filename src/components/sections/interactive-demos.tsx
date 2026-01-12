@@ -21,6 +21,9 @@ import {
   Search,
   Code,
   Headphones,
+  Settings,
+  CreditCard,
+  Shield,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
@@ -141,6 +144,55 @@ const VoiceDemo = dynamic(
       (mod) => mod.VoiceDemo
     ),
   { ssr: false, loading: () => <DemoLoadingState label="Loading Voice AI..." /> }
+);
+
+// Admin Dashboard dynamic imports
+const UserManagementDashboard = dynamic(
+  () =>
+    import("@/components/demos/dashboard/layouts/user-management-dashboard").then(
+      (mod) => mod.UserManagementDashboard
+    ),
+  { ssr: false, loading: () => <DemoLoadingState label="Loading User Management..." /> }
+);
+
+const SystemSettingsDashboard = dynamic(
+  () =>
+    import("@/components/demos/dashboard/layouts/system-settings-dashboard").then(
+      (mod) => mod.SystemSettingsDashboard
+    ),
+  { ssr: false, loading: () => <DemoLoadingState label="Loading System Settings..." /> }
+);
+
+const BillingAdminDashboard = dynamic(
+  () =>
+    import("@/components/demos/dashboard/layouts/billing-admin-dashboard").then(
+      (mod) => mod.BillingAdminDashboard
+    ),
+  { ssr: false, loading: () => <DemoLoadingState label="Loading Billing Admin..." /> }
+);
+
+const ContentModerationDashboard = dynamic(
+  () =>
+    import("@/components/demos/dashboard/layouts/content-moderation-dashboard").then(
+      (mod) => mod.ContentModerationDashboard
+    ),
+  { ssr: false, loading: () => <DemoLoadingState label="Loading Content Moderation..." /> }
+);
+
+const ApiDeveloperDashboard = dynamic(
+  () =>
+    import("@/components/demos/dashboard/layouts/api-developer-dashboard").then(
+      (mod) => mod.ApiDeveloperDashboard
+    ),
+  { ssr: false, loading: () => <DemoLoadingState label="Loading API Developer..." /> }
+);
+
+const SupportTicketsDashboard = dynamic(
+  () =>
+    import("@/components/demos/dashboard/layouts/support-tickets-dashboard").then(
+      (mod) => mod.SupportTicketsDashboard
+    ),
+  { ssr: false, loading: () => <DemoLoadingState label="Loading Support Tickets..." /> }
 );
 
 // Dashboard options data
@@ -336,6 +388,72 @@ const dashboardComponents: Record<DashboardId, React.ComponentType> = {
   sales: SalesDashboard,
 };
 
+// Admin Dashboard options data
+type AdminDashboardId = "user-management" | "system-settings" | "billing-admin" | "content-moderation" | "api-developer" | "support-tickets";
+
+const adminDashboardOptions: {
+  id: AdminDashboardId;
+  name: string;
+  description: string;
+  icon: typeof Users;
+  color: "primary" | "success" | "accent" | "warning";
+  featured?: boolean;
+}[] = [
+  {
+    id: "user-management",
+    name: "User Management",
+    description: "Users, roles & permissions",
+    icon: Users,
+    color: "warning",
+    featured: true,
+  },
+  {
+    id: "system-settings",
+    name: "System Settings",
+    description: "App config & integrations",
+    icon: Settings,
+    color: "warning",
+  },
+  {
+    id: "billing-admin",
+    name: "Billing Admin",
+    description: "Subscriptions & invoices",
+    icon: CreditCard,
+    color: "warning",
+  },
+  {
+    id: "content-moderation",
+    name: "Content Moderation",
+    description: "Review queues & flags",
+    icon: Shield,
+    color: "warning",
+  },
+  {
+    id: "api-developer",
+    name: "API Developer",
+    description: "API usage & endpoints",
+    icon: Code,
+    color: "warning",
+  },
+  {
+    id: "support-tickets",
+    name: "Support Tickets",
+    description: "Helpdesk management",
+    icon: Headphones,
+    color: "warning",
+  },
+];
+
+// Admin Dashboard component map
+const adminDashboardComponents: Record<AdminDashboardId, React.ComponentType> = {
+  "user-management": UserManagementDashboard,
+  "system-settings": SystemSettingsDashboard,
+  "billing-admin": BillingAdminDashboard,
+  "content-moderation": ContentModerationDashboard,
+  "api-developer": ApiDeveloperDashboard,
+  "support-tickets": SupportTicketsDashboard,
+};
+
 interface BentoCardProps {
   option: typeof dashboardOptions[0] | typeof workflowOptions[0];
   onClick: () => void;
@@ -399,16 +517,18 @@ export function InteractiveDemos() {
   const headerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  const [activeTab, setActiveTab] = useState<"dashboards" | "agents" | "workflows" | "voice">("workflows");
+  const [activeTab, setActiveTab] = useState<"dashboards" | "agents" | "workflows" | "voice" | "admin">("workflows");
   const [selectedDashboard, setSelectedDashboard] = useState<DashboardId | null>(null);
+  const [selectedAdminDashboard, setSelectedAdminDashboard] = useState<AdminDashboardId | null>(null);
   const [selectedAgent, setSelectedAgent] = useState<string | null>(null);
   const [selectedWorkflow, setSelectedWorkflow] = useState<string | null>(null);
   const [selectedVoice, setSelectedVoice] = useState<string | null>(null);
 
   // Reset selection when tab changes
   const handleTabChange = (value: string) => {
-    setActiveTab(value as "dashboards" | "agents" | "workflows" | "voice");
+    setActiveTab(value as "dashboards" | "agents" | "workflows" | "voice" | "admin");
     setSelectedDashboard(null);
+    setSelectedAdminDashboard(null);
     setSelectedAgent(null);
     setSelectedWorkflow(null);
     setSelectedVoice(null);
@@ -453,11 +573,16 @@ export function InteractiveDemos() {
   }, []);
 
   // Check if we're viewing a demo
-  const isViewingDemo = selectedDashboard !== null || selectedAgent !== null || selectedWorkflow !== null || selectedVoice !== null;
+  const isViewingDemo = selectedDashboard !== null || selectedAdminDashboard !== null || selectedAgent !== null || selectedWorkflow !== null || selectedVoice !== null;
 
   // Get the selected dashboard component
   const SelectedDashboardComponent = selectedDashboard
     ? dashboardComponents[selectedDashboard]
+    : null;
+
+  // Get the selected admin dashboard component
+  const SelectedAdminDashboardComponent = selectedAdminDashboard
+    ? adminDashboardComponents[selectedAdminDashboard]
     : null;
 
   return (
@@ -513,13 +638,14 @@ export function InteractiveDemos() {
                 /* When viewing a demo: show back button and demo name */
                 <div className={cn(
                   "flex items-center justify-between w-full gap-4",
-                  selectedDashboard && "md:pl-[220px]" /* Account for dashboard sidebar on desktop */
+                  (selectedDashboard || selectedAdminDashboard) && "md:pl-[220px]" /* Account for dashboard sidebar on desktop */
                 )}>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => {
                       setSelectedDashboard(null);
+                      setSelectedAdminDashboard(null);
                       setSelectedAgent(null);
                       setSelectedWorkflow(null);
                       setSelectedVoice(null);
@@ -534,6 +660,8 @@ export function InteractiveDemos() {
                   <span className="text-sm font-medium text-text-primary truncate">
                     {selectedDashboard
                       ? dashboardOptions.find((d) => d.id === selectedDashboard)?.name + " Dashboard"
+                      : selectedAdminDashboard
+                      ? adminDashboardOptions.find((d) => d.id === selectedAdminDashboard)?.name + " Admin"
                       : selectedAgent
                       ? agentOptions.find((a) => a.id === selectedAgent)?.name + " Agents"
                       : selectedVoice
@@ -543,12 +671,12 @@ export function InteractiveDemos() {
 
                   <div className={cn(
                     "w-[140px] shrink-0 hidden sm:block",
-                    selectedDashboard && "w-0" /* Remove spacer when dashboard has padding */
+                    (selectedDashboard || selectedAdminDashboard) && "w-0" /* Remove spacer when dashboard has padding */
                   )} />
                 </div>
               ) : (
                 /* When showing showcase: show centered tabs */
-                <TabsList className="bg-transparent p-0 h-auto gap-2">
+                <TabsList className="bg-transparent p-0 h-auto gap-1 sm:gap-2">
                   <TabsTrigger
                     value="workflows"
                     className={cn(
@@ -596,6 +724,18 @@ export function InteractiveDemos() {
                   >
                     <Phone className="w-4 h-4" />
                     <span className="hidden sm:inline">Voice AI</span>
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="admin"
+                    className={cn(
+                      "flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border",
+                      activeTab === "admin"
+                        ? "!bg-orange-500 !text-white !border-orange-500 shadow-lg shadow-orange-500/20"
+                        : "!bg-white dark:!bg-[#12121a] !text-slate-600 dark:!text-slate-300 hover:!text-slate-900 dark:hover:!text-white hover:!bg-slate-100 dark:hover:!bg-[#1e1e2a] !border-slate-200 dark:!border-[#2a2a3a]"
+                    )}
+                  >
+                    <Settings className="w-4 h-4" />
+                    <span className="hidden sm:inline">Admin</span>
                   </TabsTrigger>
                 </TabsList>
               )}
@@ -712,6 +852,35 @@ export function InteractiveDemos() {
                   {/* Hint */}
                   <p className="text-center text-xs text-text-muted mt-6 font-mono">
                     Click any scenario to start a voice AI demo call
+                  </p>
+                </div>
+              )}
+            </TabsContent>
+
+            {/* Admin Tab */}
+            <TabsContent value="admin" className="mt-0 relative">
+              {SelectedAdminDashboardComponent ? (
+                // Show selected admin dashboard - wrapped in dark class for consistent theming
+                <div className="min-h-[400px] sm:min-h-[500px] md:min-h-[550px] overflow-hidden dark">
+                  <SelectedAdminDashboardComponent />
+                </div>
+              ) : (
+                // Show bento grid
+                <div className="p-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {adminDashboardOptions.map((option) => (
+                      <BentoCard
+                        key={option.id}
+                        option={option}
+                        onClick={() => setSelectedAdminDashboard(option.id)}
+                        size={option.featured ? "large" : "small"}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Hint */}
+                  <p className="text-center text-xs text-text-muted mt-6 font-mono">
+                    Click any admin panel to explore it interactively
                   </p>
                 </div>
               )}

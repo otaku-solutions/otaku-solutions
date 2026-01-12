@@ -122,7 +122,7 @@ export function Contact() {
           ref={headerRef}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <Badge variant="glow" className="header-item mb-4 opacity-0">
+          <Badge variant="outline" className="header-item mb-4 opacity-0 border-primary/30 bg-primary/5 text-primary">
             Get In Touch
           </Badge>
           <h2 className="header-item text-4xl sm:text-5xl font-bold text-text-primary mb-6 opacity-0 uppercase">
@@ -138,7 +138,7 @@ export function Contact() {
           {/* Cal.com Embed */}
           <div 
             ref={calContainerRef}
-            className="opacity-0 transform-gpu bg-surface/50 backdrop-blur-sm rounded-xl border border-border/50 overflow-hidden min-h-[700px] shadow-2xl"
+            className="opacity-0 transform-gpu bg-surface/50 backdrop-blur-sm rounded-xl border border-border/50 overflow-hidden min-h-[500px] sm:min-h-[600px] lg:min-h-[700px] shadow-2xl"
           >
             <Cal 
               namespace="30min"

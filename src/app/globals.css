@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Streamdown (AI Elements markdown rendering) */
+@source "../node_modules/streamdown/dist/*.js";
+
 @keyframes menuFadeIn {
   from {
     opacity: 0;

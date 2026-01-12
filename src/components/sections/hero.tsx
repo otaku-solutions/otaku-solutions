@@ -108,7 +108,7 @@ export function Hero() {
       </div>
 
       <Container className="relative z-10">
-        <div className="flex flex-col lg:flex-row gap-16 xl:gap-24 items-start">
+        <div className="flex flex-col lg:flex-row gap-8 md:gap-12 lg:gap-16 xl:gap-24 items-start">
           
           {/* CONTENT COLUMN */}
           <div className="flex-1 space-y-12">
