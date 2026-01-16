@@ -18,6 +18,7 @@ declare module "next-auth" {
       name?: string | null;
       email?: string | null;
       image?: string | null;
+      role: string;
     };
   }
 }
@@ -29,6 +30,7 @@ interface ExtendedJWT {
   accessTokenExpires?: number;
   error?: "RefreshAccessTokenError";
   userId?: string;
+  role?: string;
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
@@ -40,6 +42,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async jwt({ token, account, user }) {
       // Initial sign in
       if (account && user) {
+        // Fetch user role from database
+        const dbUser = await prisma.user.findUnique({
+          where: { id: user.id },
+          select: { role: true },
+        });
+
         return {
           ...token,
           accessToken: account.access_token,
@@ -48,6 +56,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             ? account.expires_at * 1000
             : Date.now() + 3600 * 1000,
           userId: user.id,
+          role: dbUser?.role ?? "user",
         };
       }
 
@@ -70,6 +79,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         if (token.userId) {
           session.user.id = token.userId as string;
         }
+        session.user.role = (token.role as string) ?? "user";
       }
       return session;
     },

@@ -1,115 +1,84 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Twitter, Linkedin, Mail, ArrowUpRight, Activity, Shield, Terminal } from "lucide-react";
+import { Github, Twitter, Linkedin, Mail, Terminal } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { Separator } from "@/components/ui/separator";
 
 const footerLinks = {
   legal: [
-    { label: "PRIVACY_POLICY", href: "/privacy" },
-    { label: "TERMS_OF_SERVICE", href: "/terms" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
   ]
 };
 
 const socialLinks = [
-  { icon: Twitter, href: "#", label: "X_CORP" },
-  { icon: Linkedin, href: "#", label: "LINKEDIN" },
-  { icon: Github, href: "#", label: "GITHUB_REPO" },
-  { icon: Mail, href: "/#contact", label: "SMTP_RELAY" },
+  { icon: Twitter, href: "#", label: "Twitter" },
+  { icon: Linkedin, href: "#", label: "LinkedIn" },
+  { icon: Github, href: "#", label: "GitHub" },
+  { icon: Mail, href: "/#contact", label: "Contact" },
 ];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-surface dark:bg-[#050505] border-t border-border/40 relative font-mono text-xs">
-      {/* Decorative top bar */}
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+    <footer className="bg-black border-t border-zinc-900 relative">
+      <Container className="py-16 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8">
 
-      <Container className="py-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
-          
-          {/* Brand & Status Section (Spans 4) */}
-          <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-8">
-            <div>
+          {/* Brand Section */}
+          <div className="lg:col-span-6 flex flex-col space-y-6">
             <Link
               href="/"
-              className="flex items-center gap-2 text-xl font-bold tracking-tighter hover:text-primary transition-colors"
+              className="flex items-center gap-2 text-xl font-bold tracking-tight hover:opacity-70 transition-opacity"
             >
-              <Terminal className="w-5 h-5 text-primary" />
-              <span>Otaku Solutions</span>
-              <span className="animate-pulse text-accent">_</span>
+              <Terminal className="w-5 h-5 text-white" />
+              <span className="text-white">Otaku Solutions</span>
             </Link>
-              <p className="text-zinc-400 max-w-xs leading-relaxed opacity-70">
-                Educate, Strategize, and Build. The one-stop shop to master and deploy the future AI & Automation stack.
-              </p>
-            </div>
-
-            {/* System Status Widget */}
-            <div className="border border-zinc-800 bg-zinc-900/50 p-3 rounded-sm w-full max-w-[280px]">
-              <div className="flex items-center justify-between mb-2 pb-2 border-b border-zinc-800/50">
-                <span className="text-zinc-500 text-[10px] tracking-widest uppercase">SYSTEM_METRICS</span>
-                <Activity className="w-3 h-3 text-success animate-pulse" />
-              </div>
-              <div className="space-y-1">
-                <div className="flex justify-between text-[10px]">
-                  <span className="text-zinc-400">STATUS</span>
-                  <span className="text-success">OPERATIONAL</span>
-                </div>
-                <div className="flex justify-between text-[10px]">
-                  <span className="text-zinc-400">VERSION</span>
-                  <span className="text-primary">2026</span>
-                </div>
-                <div className="flex justify-between text-[10px]">
-                  <span className="text-zinc-400">REGION</span>
-                  <span className="text-zinc-100">Los Angeles</span>
-                </div>
-              </div>
-            </div>
+            <p className="text-zinc-400 max-w-sm leading-relaxed">
+              Educate, Strategize, and Build. The one-stop shop to master and deploy the future AI & Automation stack.
+            </p>
           </div>
 
-          {/* Links Grid (Spans 8) */}
-          <div className="lg:col-span-8 flex justify-end">
-            {/* Socials */}
-            <div>
-              <h4 className="text-primary font-bold mb-6 flex items-center gap-2 text-[10px] tracking-widest uppercase">
-                <Shield className="w-3 h-3" />
-                NETWORK
+          {/* Socials */}
+          <div className="lg:col-span-6 flex justify-end">
+            <div className="flex flex-col space-y-6">
+              <h4 className="text-white font-semibold text-sm">
+                Connect
               </h4>
-              <div className="flex flex-col gap-4">
-                <div className="flex flex-wrap gap-2">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      className="flex items-center gap-2 p-2 border border-zinc-800 hover:border-primary/50 hover:bg-primary/5 transition-all group"
-                      aria-label={social.label}
-                    >
-                      <social.icon className="w-3 h-3 text-zinc-400 group-hover:text-primary" />
-                      <span className="text-[10px] text-zinc-400 group-hover:text-zinc-100">{social.label}</span>
-                    </a>
-                  ))}
-                </div>
+              <div className="flex gap-4">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-colors flex items-center justify-center group"
+                    aria-label={social.label}
+                  >
+                    <social.icon className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
         </div>
 
-        <Separator className="my-8 bg-zinc-800/50" />
-
-        {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-zinc-500">
-            <p className="text-[10px] tracking-[0.2em] text-zinc-500 uppercase">
-              COPYRIGHT © {currentYear} Otaku Solutions Inc. // ALL RIGHTS RESERVED
+        <div className="mt-16 pt-8 border-t border-zinc-900">
+          {/* Bottom Bar */}
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-zinc-500">
+            <p>
+              © {currentYear} Otaku Solutions Inc. All rights reserved.
             </p>
-          <div className="flex gap-6">
-            {footerLinks.legal.map((link) => (
-              <Link key={link.label} href={link.href} className="hover:text-primary transition-colors flex items-center gap-1">
-                {link.label}
-                <ArrowUpRight className="w-2 h-2" />
-              </Link>
-            ))}
+            <div className="flex gap-8">
+              {footerLinks.legal.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="hover:text-white transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </Container>

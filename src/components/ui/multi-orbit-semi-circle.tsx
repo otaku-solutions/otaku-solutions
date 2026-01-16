@@ -54,8 +54,8 @@ function OrbitPath({ radius, iconSize, items, duration, reverse = false }: Orbit
   const childAnim = reverse ? "orbit-cw" : "orbit-ccw";
 
   return (
-    <div 
-      className="absolute inset-0 rounded-full border border-primary/5 pointer-events-none"
+    <div
+      className="absolute inset-0 rounded-full border border-primary/20 pointer-events-none"
       style={{
         width: radius * 2,
         height: radius * 2,
@@ -151,10 +151,17 @@ export default function MultiOrbitSemiCircle() {
       ? Math.max(22, baseWidth * 0.05)
       : Math.max(26, baseWidth * 0.06);
 
-  // Divide integrations among 3 orbits (37 total: 8 + 12 + 17)
+  // Divide integrations among orbits based on screen size
+  // Mobile (< 480px): 6 items in 1 orbit
+  // Tablet (480-768px): 20 items in 2 orbits
+  // Desktop (> 768px): 37 items in 3 orbits
+  const mobileOrbit = INTEGRATIONS.slice(0, 6); // Key integrations for mobile
   const orbit1 = INTEGRATIONS.slice(0, 8);
   const orbit2 = INTEGRATIONS.slice(8, 20);
   const orbit3 = INTEGRATIONS.slice(20);
+
+  const isMobile = size.width < 480;
+  const isTablet = size.width >= 480 && size.width < 768;
 
   return (
     <div className="relative flex flex-col items-center justify-center w-full min-h-[500px] lg:min-h-[600px] py-12">
@@ -190,9 +197,21 @@ export default function MultiOrbitSemiCircle() {
           <div className="absolute inset-0 rounded-3xl bg-primary/5 animate-pulse -z-10" />
         </div>
 
-        <OrbitPath radius={baseWidth * 0.18} iconSize={iconSize} items={orbit1} duration={40} />
-        <OrbitPath radius={baseWidth * 0.32} iconSize={iconSize} items={orbit2} duration={60} reverse={true} />
-        <OrbitPath radius={baseWidth * 0.46} iconSize={iconSize} items={orbit3} duration={80} />
+        {/* Mobile: Single orbit with 6 items */}
+        {isMobile ? (
+          <OrbitPath radius={baseWidth * 0.28} iconSize={iconSize} items={mobileOrbit} duration={40} />
+        ) : (
+          <>
+            {/* Tablet & Desktop: Inner orbit with 8 items */}
+            <OrbitPath radius={baseWidth * 0.18} iconSize={iconSize} items={orbit1} duration={40} />
+            {/* Tablet & Desktop: Middle orbit with 12 items */}
+            <OrbitPath radius={baseWidth * 0.32} iconSize={iconSize} items={orbit2} duration={60} reverse={true} />
+            {/* Desktop only: Outer orbit with 17 items */}
+            {!isTablet && (
+              <OrbitPath radius={baseWidth * 0.46} iconSize={iconSize} items={orbit3} duration={80} />
+            )}
+          </>
+        )}
       </div>
 
       <style jsx global>{`

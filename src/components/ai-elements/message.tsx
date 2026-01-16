@@ -24,14 +24,16 @@ import { createContext, memo, useContext, useEffect, useState } from "react";
 import { Streamdown } from "streamdown";
 
 export type MessageProps = HTMLAttributes<HTMLDivElement> & {
-  from: UIMessage["role"];
+  /** Message sender role - optional for simple wrapper usage */
+  from?: UIMessage["role"];
 };
 
 export const Message = ({ className, from, ...props }: MessageProps) => (
   <div
     className={cn(
       "group flex w-full max-w-[95%] flex-col gap-2",
-      from === "user" ? "is-user ml-auto justify-end" : "is-assistant",
+      from === "user" && "is-user ml-auto justify-end",
+      from === "assistant" && "is-assistant",
       className
     )}
     {...props}
@@ -73,6 +75,10 @@ export const MessageActions = ({
 export type MessageActionProps = ComponentProps<typeof Button> & {
   tooltip?: string;
   label?: string;
+  /** Delay in ms before showing tooltip */
+  delayDuration?: number;
+  /** Tooltip position */
+  side?: "top" | "bottom" | "left" | "right";
 };
 
 export const MessageAction = ({
@@ -81,6 +87,8 @@ export const MessageAction = ({
   label,
   variant = "ghost",
   size = "icon-sm",
+  delayDuration = 0,
+  side = "top",
   ...props
 }: MessageActionProps) => {
   const button = (
@@ -92,10 +100,10 @@ export const MessageAction = ({
 
   if (tooltip) {
     return (
-      <TooltipProvider>
+      <TooltipProvider delayDuration={delayDuration}>
         <Tooltip>
           <TooltipTrigger asChild>{button}</TooltipTrigger>
-          <TooltipContent>
+          <TooltipContent side={side}>
             <p>{tooltip}</p>
           </TooltipContent>
         </Tooltip>

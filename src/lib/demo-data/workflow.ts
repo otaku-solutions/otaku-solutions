@@ -229,3 +229,60 @@ export function getCategoryLabel(category: NodeType["category"]): string {
       return category;
   }
 }
+
+// Get node type from label
+export function getNodeTypeFromLabel(label: string): string {
+  const nodeType = nodeTypes.find(n => n.label === label);
+  return nodeType?.type || "unknown";
+}
+
+// Get descriptive execution messages for each node type
+export function getNodeExecutionMessages(
+  nodeType: string,
+  label: string
+): { start: string; complete: string } {
+
+  const messages: Record<string, { start: string; complete: string }> = {
+    webhook: {
+      start: `Webhook listening for incoming request...`,
+      complete: `Received POST request from api.example.com (200 OK)`
+    },
+    schedule: {
+      start: `Checking schedule trigger...`,
+      complete: `Cron job triggered successfully (daily at 9:00 AM)`
+    },
+    "ai-agent": {
+      start: `AI Agent processing with Claude Sonnet 4.5...`,
+      complete: `Processed 3 messages, 2 intents identified, confidence: 94%`
+    },
+    chat: {
+      start: `Initializing conversational AI...`,
+      complete: `Generated response in 1.2s, context window: 8K tokens`
+    },
+    email: {
+      start: `Composing email notification...`,
+      complete: `Email sent to 5 recipients via SendGrid (Message ID: msg_abc123)`
+    },
+    database: {
+      start: `Connecting to PostgreSQL database...`,
+      complete: `Query executed: 3 rows inserted, 0 errors`
+    },
+    notification: {
+      start: `Preparing push notification...`,
+      complete: `Notification sent to 12 devices via Firebase Cloud Messaging`
+    },
+    condition: {
+      start: `Evaluating conditional logic...`,
+      complete: `Condition evaluated: TRUE - routing to success path`
+    },
+    transform: {
+      start: `Transforming data payload...`,
+      complete: `Transformed 147 fields, mapped 5 custom attributes`
+    }
+  };
+
+  return messages[nodeType] || {
+    start: `Executing ${label}...`,
+    complete: `${label} completed successfully`
+  };
+}

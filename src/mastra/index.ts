@@ -43,6 +43,7 @@ export {
   type ErrorEvent,
   type DoneEvent,
   type AgentHandoffEvent,
+  type Message,
 } from "./orchestration";
 
 // Export workflows
@@ -92,3 +93,15 @@ export {
 
 // Export extended stream event types
 export * from "./types";
+
+// Export Mastra storage (PostgresStore + PgVector + Memory)
+export {
+  getPostgresStore,
+  getPgVector,
+  getMemory,
+  initializeMastraStorage,
+  closeMastraStorage,
+  PostgresStore,
+  PgVector,
+  Memory,
+} from "./storage";

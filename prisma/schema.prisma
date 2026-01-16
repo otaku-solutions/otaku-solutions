@@ -41,6 +41,8 @@ model User {
   email              String?             @unique
   emailVerified      DateTime?
   image              String?
+  role               String              @default("user") // "user" | "admin"
+  password           String?             // Hashed password (for admin users)
   accounts           Account[]
   sessions           Session[]
   playgroundSessions PlaygroundSession[]
@@ -58,33 +60,55 @@ model VerificationToken {
 
 // Playground-specific models
 model PlaygroundSession {
-  id            String              @id @default(cuid())
+  id            String                  @id @default(cuid())
   userId        String
-  user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
-  startedAt     DateTime            @default(now())
+  user          User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startedAt     DateTime                @default(now())
   endedAt       DateTime?
   expiresAt     DateTime
-  provider      String              // OAuth provider used (google)
-  mcpServers    String[]            // MCP servers connected
-  llmProvider   String              @default("openai") // openai or anthropic
+  provider      String                  // OAuth provider used (google)
+  mcpServers    String[]                // MCP servers connected
+  llmProvider   String                  @default("openai") // openai or anthropic
   messages      PlaygroundMessage[]
-  messageCount  Int                 @default(0)
-  toolCallCount Int                 @default(0)
+  attachments   PlaygroundAttachment[]  // File attachments
+  messageCount  Int                     @default(0)
+  toolCallCount Int                     @default(0)
 
   @@index([userId])
   @@index([expiresAt])
 }
 
 model PlaygroundMessage {
-  id        String            @id @default(cuid())
-  sessionId String
-  session   PlaygroundSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
-  role      String            // "user" | "assistant" | "system"
-  content   String            @db.Text
-  toolsUsed Json?             // Array of tool calls
-  createdAt DateTime          @default(now())
+  id          String                  @id @default(cuid())
+  sessionId   String
+  session     PlaygroundSession       @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role        String                  // "user" | "assistant" | "system"
+  content     String                  @db.Text
+  toolsUsed   Json?                   // Array of tool calls
+  attachments PlaygroundAttachment[]  // File attachments
+  createdAt   DateTime                @default(now())
 
   @@index([sessionId])
+}
+
+// File attachments for playground messages
+model PlaygroundAttachment {
+  id        String             @id @default(cuid())
+  messageId String?
+  message   PlaygroundMessage? @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  sessionId String
+  session   PlaygroundSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  filename  String             // Original filename
+  mimeType  String             // MIME type (e.g., "image/png", "application/pdf")
+  size      Int                // File size in bytes
+  data      Bytes              // File data stored as binary
+  sendToAI  Boolean            @default(false) // Whether to include in AI context
+
+  createdAt DateTime           @default(now())
+
+  @@index([sessionId])
+  @@index([messageId])
 }
 
 // Analytics tracking

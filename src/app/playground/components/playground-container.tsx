@@ -1,29 +1,45 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback, useRef, useEffect, useMemo } from "react";
+import { useSession } from "next-auth/react";
 import { cn } from "@/lib/utils";
 import { useSessionTimer } from "@/hooks/useSessionTimer";
-import { SessionTimer } from "./session-timer";
-import { LLMSelector, type LLMProvider } from "./llm-selector";
-import {
-  ChatInterface,
-  type ChatMessage,
-  type InlineToolCall,
-} from "./chat-interface";
-// Note: InlineToolCall and agent handoffs are now handled by AI Elements
+import { type LLMProvider } from "./llm-selector";
 import { SessionExpired } from "./session-expired";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { SuggestionChip, SuggestionsInline } from "@/components/ai-elements/suggestion";
-import { Settings2, Lightbulb } from "lucide-react";
+import { ChatInterfaceV2, type MessageAttachment } from "./v2/chat-interface-v2";
+
+// Types imported from v2 chat interface
+export interface InlineToolCall {
+  id: string;
+  name: string;
+  status: "pending" | "running" | "completed" | "failed";
+  args?: Record<string, unknown>;
+  result?: unknown;
+  error?: string;
+  startedAt: Date;
+  completedAt?: Date;
+  executionTimeMs?: number;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: "user" | "assistant" | "system";
+  content: string;
+  timestamp: Date;
+  provider?: LLMProvider;
+  isStreaming?: boolean;
+  toolCalls?: InlineToolCall[];
+  attachments?: MessageAttachment[];
+  isHandoff?: boolean;
+  agentId?: string;
+  agentName?: string;
+}
 
 interface PlaygroundContainerProps {
   className?: string;
+  userId?: string;
+  activeConversationId?: string | null;
+  onConversationCreated?: (conversationId: string) => void;
 }
 
 interface StreamEvent {
@@ -48,14 +64,49 @@ interface StreamEvent {
   error?: string;
 }
 
-export function PlaygroundContainer({ className }: PlaygroundContainerProps) {
+export function PlaygroundContainer({
+  className,
+  userId = "default-user",
+  activeConversationId: externalActiveConversationId,
+  onConversationCreated,
+}: PlaygroundContainerProps) {
+  // Auth session
+  const { data: session } = useSession();
+
+  // Extract user's first name from session
+  const userName = useMemo(() => {
+    if (session?.user?.name) {
+      // Get first name from full name
+      return session.user.name.split(" ")[0];
+    }
+    if (session?.user?.email) {
+      // Extract name from email (part before @)
+      const emailName = session.user.email.split("@")[0];
+      // Capitalize first letter
+      return emailName.charAt(0).toUpperCase() + emailName.slice(1);
+    }
+    return null;
+  }, [session]);
+
   // Session state
   const [showExpiredModal, setShowExpiredModal] = useState(false);
   const [provider, setProvider] = useState<LLMProvider>("anthropic");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [sessionError, setSessionError] = useState<string | null>(null);
+
+  // Conversation state
+  const [_conversations, setConversations] = useState<{ id: string }[]>([]);
+  const [activeConversationId, setActiveConversationId] = useState<string | null>(
+    externalActiveConversationId || null
+  );
+
+  // Sync with external active conversation ID
+  useEffect(() => {
+    if (externalActiveConversationId !== undefined) {
+      setActiveConversationId(externalActiveConversationId);
+    }
+  }, [externalActiveConversationId]);
 
   const messageIdCounter = useRef(0);
   const toolIdCounter = useRef(0);
@@ -63,11 +114,11 @@ export function PlaygroundContainer({ className }: PlaygroundContainerProps) {
   // Track active tool calls for current streaming message
   const activeToolCallsRef = useRef<Map<string, InlineToolCall>>(new Map());
 
+  // Track if conversation was auto-created for current session
+  const conversationCreatedRef = useRef(false);
+
   // Session timer
   const {
-    formattedTime,
-    timerState,
-    progress,
     isExpired,
     isRunning,
     reset: resetTimer,
@@ -94,7 +145,6 @@ export function PlaygroundContainer({ className }: PlaygroundContainerProps) {
   // Create a new playground session
   const createSession = useCallback(async () => {
     try {
-      setSessionError(null);
       const response = await fetch("/api/playground/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -104,7 +154,7 @@ export function PlaygroundContainer({ className }: PlaygroundContainerProps) {
       const data = await response.json();
 
       if (!data.success) {
-        setSessionError(data.error || "Failed to create session");
+        console.error("Failed to create session:", data.error);
         return null;
       }
 
@@ -112,7 +162,6 @@ export function PlaygroundContainer({ className }: PlaygroundContainerProps) {
       return data.data.sessionId;
     } catch (error) {
       console.error("Error creating session:", error);
-      setSessionError("Failed to create session");
       return null;
     }
   }, [provider]);
@@ -121,6 +170,87 @@ export function PlaygroundContainer({ className }: PlaygroundContainerProps) {
   useEffect(() => {
     createSession();
   }, [createSession]);
+
+  // Conversation Management Functions (for V2 UI)
+
+  // Create a new conversation
+  const createNewConversation = useCallback(async (title?: string): Promise<string | null> => {
+    if (!sessionId) return null;
+
+    try {
+      const response = await fetch("/api/playground/conversations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId,
+          sessionId,
+          title: title || "New Conversation",
+          lastMessage: "",
+          messageCount: 0,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        console.error("Failed to create conversation:", data.error);
+        return null;
+      }
+
+      const newConversation = data.conversation;
+      setConversations((prev) => [newConversation, ...prev]);
+      setActiveConversationId(newConversation.id);
+      conversationCreatedRef.current = true;
+
+      // Notify parent component
+      if (onConversationCreated) {
+        onConversationCreated(newConversation.id);
+      }
+
+      return newConversation.id;
+    } catch (error) {
+      console.error("Error creating conversation:", error);
+      return null;
+    }
+  }, [userId, sessionId, onConversationCreated]);
+
+  // Update conversation metadata (title, lastMessage, messageCount)
+  const updateConversationMetadata = useCallback(async (
+    conversationId: string,
+    updates: { title?: string; lastMessage?: string; messageCount?: number }
+  ) => {
+
+    try {
+      const response = await fetch(`/api/playground/conversations/${conversationId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updates),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        console.error("Failed to update conversation:", data.error);
+        return;
+      }
+
+      // Update local state
+      setConversations((prev) =>
+        prev.map((conv) =>
+          conv.id === conversationId ? { ...conv, ...updates } : conv
+        )
+      );
+    } catch (error) {
+      console.error("Error updating conversation:", error);
+    }
+  }, []);
+
+  // Generate title from first message content (first 50 chars)
+  const generateTitleFromMessage = useCallback((message: string): string => {
+    const cleaned = message.trim().replace(/\s+/g, " ");
+    if (cleaned.length <= 50) return cleaned;
+    return cleaned.substring(0, 47) + "...";
+  }, []);
 
   // Stream AI response from API
   const streamResponse = useCallback(
@@ -410,23 +540,62 @@ export function PlaygroundContainer({ className }: PlaygroundContainerProps) {
 
   // Handle sending messages
   const handleSendMessage = useCallback(
-    async (content: string) => {
+    async (content: string, attachments?: MessageAttachment[]) => {
       if (isExpired || !sessionId) return;
 
-      // Add user message
+      // Auto-create conversation on first message
+      let currentConversationId = activeConversationId;
+      if (!conversationCreatedRef.current && messages.length === 0) {
+        // Generate title from first message
+        const title = generateTitleFromMessage(content);
+        const newConvId = await createNewConversation(title);
+        if (newConvId) {
+          currentConversationId = newConvId;
+        }
+      }
+
+      // Add user message with attachments
       const userMessage: ChatMessage = {
         id: generateMessageId(),
         role: "user",
         content,
         timestamp: new Date(),
+        attachments,
       };
 
       setMessages((prev) => [...prev, userMessage]);
 
+      // Update conversation metadata
+      if (currentConversationId) {
+        const messageCount = messages.filter((m) => m.role !== "system").length + 1;
+        await updateConversationMetadata(currentConversationId, {
+          lastMessage: content.substring(0, 100),
+          messageCount,
+        });
+      }
+
       // Stream AI response from API
       await streamResponse(content, sessionId);
+
+      // Update message count again after assistant response
+      if (currentConversationId) {
+        const finalMessageCount = messages.filter((m) => m.role !== "system").length + 2;
+        await updateConversationMetadata(currentConversationId, {
+          messageCount: finalMessageCount,
+        });
+      }
     },
-    [isExpired, sessionId, generateMessageId, streamResponse]
+    [
+      isExpired,
+      sessionId,
+      generateMessageId,
+      streamResponse,
+      activeConversationId,
+      messages,
+      createNewConversation,
+      updateConversationMetadata,
+      generateTitleFromMessage,
+    ]
   );
 
   // Handle starting new session
@@ -434,6 +603,9 @@ export function PlaygroundContainer({ className }: PlaygroundContainerProps) {
     setShowExpiredModal(false);
     setMessages([]);
     resetTimer();
+    // Reset conversation tracking
+    conversationCreatedRef.current = false;
+    setActiveConversationId(null);
   }, [resetTimer]);
 
   // Handle provider change
@@ -441,109 +613,20 @@ export function PlaygroundContainer({ className }: PlaygroundContainerProps) {
     setProvider(newProvider);
   }, []);
 
-  // Suggested prompts
-  const suggestedPrompts = [
-    "Search my recent emails",
-    "What's on my calendar today?",
-    "Find files in my Drive",
-    "Summarize my inbox",
-  ];
-
-  // Calculate stats for header
-  const toolCallCount = messages.reduce(
-    (acc, msg) => acc + (msg.toolCalls?.length || 0),
-    0
-  );
-
   return (
-    <div className={cn("relative", className)}>
-      {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 p-4 rounded-xl bg-surface border border-border">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <Settings2 className="w-4 h-4 text-text-muted" />
-            <span className="text-sm font-medium text-text-primary">
-              Configuration
-            </span>
-          </div>
-          <div className="h-4 w-px bg-border hidden sm:block" />
-          <Badge variant="secondary" className="text-[10px] bg-accent/10 text-accent border-accent/20">
-            Demo Mode
-          </Badge>
-          {sessionError && (
-            <Badge variant="destructive" className="text-[10px]">
-              {sessionError}
-            </Badge>
-          )}
-        </div>
-
-        <div className="flex items-center gap-3">
-          {/* Stats badges */}
-          <div className="hidden sm:flex items-center gap-2 text-xs text-text-muted">
-            <span>{messages.filter((m) => m.role !== "system").length} msgs</span>
-            <span className="text-border">•</span>
-            <span>{toolCallCount} tools</span>
-          </div>
-
-          <LLMSelector
-            provider={provider}
-            onChange={handleProviderChange}
-            disabled={isLoading}
-          />
-          <SessionTimer
-            formattedTime={formattedTime}
-            timerState={timerState}
-            progress={progress}
-            isExpired={isExpired}
-          />
-        </div>
-      </div>
-
-      {/* Main Content - Full Width Chat */}
-      <div className="relative">
-        <ChatInterface
+    <div className={cn("flex h-full flex-col", className)}>
+      {/* Main Content - Chat fills remaining height */}
+      <div className="relative flex-1 overflow-hidden bg-background">
+        <ChatInterfaceV2
           messages={messages}
           isLoading={isLoading}
           isDisabled={isExpired || !isRunning}
           provider={provider}
+          sessionId={sessionId || ""}
           onSendMessage={handleSendMessage}
-          className="h-[450px] sm:h-[500px] md:h-[550px] lg:h-[600px]"
+          onProviderChange={handleProviderChange}
+          userName={userName}
         />
-
-        {/* Floating Tips Button */}
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon"
-              className={cn(
-                "absolute bottom-20 right-4 h-10 w-10 rounded-full shadow-lg",
-                "bg-surface border-border hover:bg-surface-light",
-                "transition-all duration-200 hover:scale-105"
-              )}
-            >
-              <Lightbulb className="w-4 h-4 text-accent" />
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-64" align="end" side="top">
-            <h4 className="text-sm font-medium text-text-primary mb-3">
-              Try These
-            </h4>
-            <SuggestionsInline className="flex-col items-stretch gap-2">
-              {suggestedPrompts.map((tip) => (
-                <SuggestionChip
-                  key={tip}
-                  suggestion={tip}
-                  onClick={(s) => handleSendMessage(s)}
-                  disabled={isExpired || isLoading}
-                  className="w-full justify-start text-left rounded-lg"
-                >
-                  &quot;{tip}&quot;
-                </SuggestionChip>
-              ))}
-            </SuggestionsInline>
-          </PopoverContent>
-        </Popover>
       </div>
 
       {/* Session Expired Modal */}

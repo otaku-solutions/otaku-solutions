@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import anime from "animejs";
 import { ArrowRight, Terminal } from "lucide-react";
@@ -11,28 +11,35 @@ import { Separator } from "@/components/ui/separator";
 import { Container } from "@/components/ui/container";
 import { staggerPatterns } from "@/hooks/useAnime";
 import { TrainingTerminal, BuilderCanvas, StrategyNetwork } from "./services-interactive";
+import { useMode, type ViewMode } from "@/contexts/mode-context";
 
 const services = [
   {
+    mode: "educate" as ViewMode,
     title: "ACADEMY",
     description: "Expert-led training for individuals and teams. From free starter courses to intensive operator bootcamps.",
     features: ["Individual_Training", "Operator_Bootcamps", "Free_Starter_Course", "Team_Upskilling"],
+    stats: ["500+ Graduates", "15+ Courses", "98% Success Rate"],
     badge: "EDUCATE",
     badgeVariant: "default" as const,
     color: "primary",
     diagram: TrainingTerminal },
   {
+    mode: "build" as ViewMode,
     title: "SOLUTIONS",
     description: "We build custom AI-driven systems. Agents, automations, and tools designed to optimize your operations.",
     features: ["AI_&_Voice_Agents", "Custom_Automations", "Internal_Tools_&_Portals", "Dashboards_&_Alerts"],
+    stats: ["50+ Projects", "24/7 Support", "100% Custom Built"],
     badge: "BUILD",
     badgeVariant: "success" as const,
     color: "success",
     diagram: BuilderCanvas },
   {
+    mode: "consult" as ViewMode,
     title: "STRATEGY",
     description: "Operational analysis and AI-First consulting. We identify the vectors where automation drives the most impact.",
     features: ["Operational_Audits", "AI-First_Consulting", "Workflow_Orchestration", "System_Architecture"],
+    stats: ["200+ Audits", "3-Week Delivery", "Avg 40% Efficiency Gain"],
     badge: "STRATEGIZE",
     badgeVariant: "accent" as const,
     color: "accent",
@@ -43,6 +50,13 @@ export function Services() {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
+  const { mode } = useMode();
+
+  // Reorder services based on current mode - featured (large) = current mode, others (sidebar) = other modes
+  const orderedServices = [
+    services.find(s => s.mode === mode)!,
+    ...services.filter(s => s.mode !== mode)
+  ];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -62,7 +76,7 @@ export function Services() {
               opacity: [0, 1],
               translateY: [30, 0],
               scale: [0.98, 1],
-              delay: staggerPatterns.fromCenter(120),
+              delay: staggerPatterns.sequential(120),
               duration: 600,
               easing: "easeOutCubic" });
 
@@ -103,37 +117,55 @@ export function Services() {
           ref={cardsRef}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-6"
         >
-          {/* Featured Service - Solutions (spans 4 columns, 2 rows) */}
+          {/* Featured Service - Current Mode (spans 4 columns, 2 rows) */}
           <Card
-            className="opacity-0 group cursor-pointer md:col-span-2 lg:col-span-4 lg:row-span-2 flex flex-col tech-border bg-surface/50 backdrop-blur-sm hover:shadow-lg transition-all duration-300 border-l-4 border-l-success"
+            className={`opacity-0 group cursor-pointer md:col-span-2 lg:col-span-4 lg:row-span-2 flex flex-col tech-border bg-surface/50 backdrop-blur-sm hover:shadow-lg transition-all duration-300 border-l-4 border-l-${orderedServices[0].color}`}
           >
             <CardHeader className="pb-4 flex-1">
               <div className="flex items-start justify-between mb-4">
-                <Badge variant="secondary" className="font-mono text-[10px] rounded-sm bg-success/10 text-success border-success/20">{services[1].badge}</Badge>
-                <Terminal className="w-5 h-5 text-success opacity-50 group-hover:opacity-100 transition-opacity" />
+                <Badge variant="secondary" className={`font-mono text-[10px] rounded-sm bg-${orderedServices[0].color}/10 text-${orderedServices[0].color} border-${orderedServices[0].color}/20`}>{orderedServices[0].badge}</Badge>
+                <Terminal className={`w-5 h-5 text-${orderedServices[0].color} opacity-50 group-hover:opacity-100 transition-opacity`} />
               </div>
-              <CardTitle className="text-3xl lg:text-4xl group-hover:text-success transition-colors mb-4 font-mono tracking-tighter">
-                {services[1].title}
+              <CardTitle className={`text-3xl lg:text-4xl group-hover:text-${orderedServices[0].color} transition-colors mb-4 font-mono tracking-tighter`}>
+                {orderedServices[0].title}
               </CardTitle>
               <CardDescription className="text-lg max-w-xl font-light">
-                {services[1].description}
+                {orderedServices[0].description}
               </CardDescription>
             </CardHeader>
 
             <CardContent className="pt-0">
               {/* Workflow diagram illustration */}
               <div className="h-32 mb-6 rounded-sm bg-surface-light/30 border border-dashed border-border overflow-hidden relative">
-                <BuilderCanvas />
+                {orderedServices[0].diagram && React.createElement(orderedServices[0].diagram)}
               </div>
 
               <Separator className="mb-6 bg-border/50" />
+
+              {/* Stats */}
+              <div className="grid grid-cols-3 gap-4 mb-6">
+                {orderedServices[0].stats.map((stat) => (
+                  <div key={stat} className="text-center">
+                    <div className={`text-lg font-bold text-${orderedServices[0].color} font-mono`}>
+                      {stat.split(' ')[0]}
+                    </div>
+                    <div className="text-xs text-text-muted mt-1">
+                      {stat.split(' ').slice(1).join(' ')}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <Separator className="mb-4 bg-border/50" />
+
+              {/* Features */}
               <div className="grid grid-cols-2 gap-4">
-                {services[1].features.map((feature) => (
+                {orderedServices[0].features.map((feature) => (
                   <div
                     key={feature}
                     className="flex items-center gap-3 text-sm text-text-secondary font-mono"
                   >
-                    <div className="w-1.5 h-1.5 bg-success rounded-none" />
+                    <div className={`w-1.5 h-1.5 bg-${orderedServices[0].color} rounded-none`} />
                     {feature}
                   </div>
                 ))}
@@ -141,73 +173,73 @@ export function Services() {
             </CardContent>
 
             <CardFooter className="pt-4">
-              <Link href="/#contact" className="w-full sm:w-auto">
-                <Button className="group/btn w-full sm:w-auto font-mono text-xs rounded-none bg-success/10 text-success border border-success/20 hover:bg-success hover:text-white transition-all">
-                  Book a strategy call
+              <Link href={orderedServices[0].mode === "educate" ? "/individual/starter" : "/#contact"} className="w-full sm:w-auto">
+                <Button className={`group/btn w-full sm:w-auto font-mono text-xs rounded-none bg-${orderedServices[0].color}/10 text-${orderedServices[0].color} border border-${orderedServices[0].color}/20 hover:bg-${orderedServices[0].color} hover:text-white transition-all`}>
+                  {orderedServices[0].mode === "educate" ? "Join free course" : "Book a strategy call"}
                   <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover/btn:translate-x-1" />
                 </Button>
               </Link>
             </CardFooter>
           </Card>
 
-          {/* Academy - Right side top */}
+          {/* Other Services - Right side top */}
           <Card
-            className="opacity-0 group cursor-pointer lg:col-span-2 flex flex-col tech-border bg-surface/50 backdrop-blur-sm border-l-4 border-l-primary"
+            className={`opacity-0 group cursor-pointer lg:col-span-2 flex flex-col tech-border bg-surface/50 backdrop-blur-sm border-l-4 border-l-${orderedServices[1].color}`}
           >
             <CardHeader className="pb-2 flex-1">
               <div className="flex items-start justify-between mb-3">
-                 <Badge variant="secondary" className="font-mono text-[10px] rounded-sm bg-primary/10 text-primary border-primary/20">{services[0].badge}</Badge>
+                 <Badge variant="secondary" className={`font-mono text-[10px] rounded-sm bg-${orderedServices[1].color}/10 text-${orderedServices[1].color} border-${orderedServices[1].color}/20`}>{orderedServices[1].badge}</Badge>
               </div>
-              <CardTitle className="text-xl group-hover:text-primary transition-colors font-mono tracking-tight">
-                {services[0].title}
+              <CardTitle className={`text-xl group-hover:text-${orderedServices[1].color} transition-colors font-mono tracking-tight`}>
+                {orderedServices[1].title}
               </CardTitle>
               <CardDescription className="text-sm line-clamp-2">
-                {services[0].description}
+                {orderedServices[1].description}
               </CardDescription>
             </CardHeader>
 
             <CardContent className="py-2">
               <div className="h-24 rounded-sm bg-surface-light/30 border border-dashed border-border overflow-hidden">
-                <TrainingTerminal />
+                {orderedServices[1].diagram && React.createElement(orderedServices[1].diagram)}
               </div>
             </CardContent>
 
             <CardFooter className="pt-2">
-              <Link href="/individual/starter" className="w-full">
-                <Button variant="ghost" size="sm" className="w-full group/btn justify-between font-mono text-xs text-text-muted hover:text-primary">
-                  Join free course
+              <Link href={orderedServices[1].mode === "educate" ? "/individual/starter" : "/#contact"} className="w-full">
+                <Button variant="ghost" size="sm" className={`w-full group/btn justify-between font-mono text-xs text-text-muted hover:text-${orderedServices[1].color}`}>
+                  {orderedServices[1].mode === "educate" ? "Join free course" : "Book a call"}
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
                 </Button>
               </Link>
             </CardFooter>
           </Card>
 
-          {/* Strategy - Right side bottom */}
+          {/* Other Services - Right side bottom */}
           <Card
-            className="opacity-0 group cursor-pointer lg:col-span-2 flex flex-col tech-border bg-surface/50 backdrop-blur-sm border-l-4 border-l-accent"
+            className={`opacity-0 group cursor-pointer lg:col-span-2 flex flex-col tech-border bg-surface/50 backdrop-blur-sm border-l-4 border-l-${orderedServices[2].color}`}
           >
             <CardHeader className="pb-2 flex-1">
               <div className="flex items-start justify-between mb-3">
-                 <Badge variant="secondary" className="font-mono text-[10px] rounded-sm bg-accent/10 text-accent border-accent/20">{services[2].badge}</Badge>
+                 <Badge variant="secondary" className={`font-mono text-[10px] rounded-sm bg-${orderedServices[2].color}/10 text-${orderedServices[2].color} border-${orderedServices[2].color}/20`}>{orderedServices[2].badge}</Badge>
               </div>
-              <CardTitle className="text-xl group-hover:text-accent transition-colors font-mono tracking-tight">
-                {services[2].title}
+              <CardTitle className={`text-xl group-hover:text-${orderedServices[2].color} transition-colors font-mono tracking-tight`}>
+                {orderedServices[2].title}
               </CardTitle>
               <CardDescription className="text-sm line-clamp-2">
-                {services[2].description}
+                {orderedServices[2].description}
               </CardDescription>
             </CardHeader>
 
             <CardContent className="py-2">
               <div className="h-24 rounded-sm bg-surface-light/30 border border-dashed border-border overflow-hidden">
-                <StrategyNetwork />
+                {orderedServices[2].diagram && React.createElement(orderedServices[2].diagram)}
               </div>
             </CardContent>
 
             <CardFooter className="pt-2">
-              <Link href="/#contact" className="w-full">
-                <Button variant="ghost" size="sm" className="w-full group/btn justify-between font-mono text-xs text-text-muted hover:text-accent">
-                   Book a call
+              <Link href={orderedServices[2].mode === "educate" ? "/individual/starter" : "/#contact"} className="w-full">
+                <Button variant="ghost" size="sm" className={`w-full group/btn justify-between font-mono text-xs text-text-muted hover:text-${orderedServices[2].color}`}>
+                  {orderedServices[2].mode === "educate" ? "Join free course" : "Book a call"}
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
                 </Button>
               </Link>

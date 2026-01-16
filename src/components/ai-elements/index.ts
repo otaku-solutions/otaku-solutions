@@ -175,6 +175,15 @@ export {
   SimplePromptInput,
   type PromptInputProps,
   type SimplePromptInputProps,
+  // Composable input components
+  Input,
+  PromptInputTextarea,
+  PromptInputActions,
+  PromptInputAction,
+  type InputProps,
+  type PromptInputTextareaProps,
+  type PromptInputActionsProps,
+  type PromptInputActionProps,
 } from "./prompt-input";
 
 // Queue - Lists, todos, and workflow progress

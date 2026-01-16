@@ -25,112 +25,73 @@ interface UseAnimeOptions {
 }
 
 // ============================================
-// ANIMATION PRESETS (Subtle & Refined)
+// ANIMATION PRESETS (Linear-style: Minimal & Fast)
 // ============================================
 
 export const animationPresets = {
-  // Hero entrance - Smooth with gentle scale
+  // Hero entrance - Simple fade + slide
   heroEntrance: {
     opacity: [0, 1],
-    translateY: [20, 0],
-    scale: [0.98, 1],
-    duration: 800,
-    easing: "easeOutQuart",
+    translateY: [10, 0],
+    duration: 400,
+    easing: "easeOutCubic",
   },
 
-  // Hero badge - Subtle scale entrance
+  // Hero badge - Simple fade
   heroBadge: {
     opacity: [0, 1],
-    scale: [0.95, 1],
-    duration: 600,
-    easing: "easeOutQuart",
+    duration: 300,
+    easing: "easeOutCubic",
   },
 
-  // Card rise - Gentle lift with scale
+  // Card rise - Simple lift
   cardRise: {
     opacity: [0, 1],
-    translateY: [30, 0],
-    scale: [0.98, 1],
-    duration: 600,
+    translateY: [15, 0],
+    duration: 350,
     easing: "easeOutCubic",
   },
 
   // Slide from left
   slideFromLeft: {
     opacity: [0, 1],
-    translateX: [-30, 0],
-    duration: 700,
+    translateX: [-15, 0],
+    duration: 350,
     easing: "easeOutCubic",
   },
 
   // Slide from right
   slideFromRight: {
     opacity: [0, 1],
-    translateX: [30, 0],
-    duration: 700,
+    translateX: [15, 0],
+    duration: 350,
     easing: "easeOutCubic",
   },
 
-  // Soft appear - Very gentle fade
+  // Soft appear - Very subtle
   softAppear: {
     opacity: [0, 1],
-    translateY: [15, 0],
-    duration: 500,
-    easing: "easeOutSine",
+    translateY: [8, 0],
+    duration: 300,
+    easing: "easeOutCubic",
   },
 
-  // Blur reveal - Fade in with blur clear
-  blurReveal: {
-    opacity: [0, 1],
-    filter: ["blur(8px)", "blur(0px)"],
-    translateY: [20, 0],
-    duration: 700,
-    easing: "easeOutQuart",
-  },
-
-  // Scale up - Gentle zoom in
-  scaleUp: {
-    opacity: [0, 1],
-    scale: [0.96, 1],
-    duration: 600,
-    easing: "easeOutQuart",
-  },
-
-  // Icon bounce - Subtle bounce effect
-  iconBounce: {
-    scale: [0.9, 1.05, 1],
-    opacity: [0, 1, 1],
-    duration: 500,
-    easing: "easeOutQuart",
-  },
-
-  // Stat counter entrance
+  // Stat counter entrance - No scale
   statEntrance: {
     opacity: [0, 1],
-    scale: [0.9, 1],
-    translateY: [10, 0],
-    duration: 500,
-    easing: "easeOutQuart",
+    translateY: [8, 0],
+    duration: 350,
+    easing: "easeOutCubic",
   },
 } as const;
 
 // ============================================
-// STAGGER PATTERNS
+// STAGGER PATTERNS (Simplified)
 // ============================================
 
 export const staggerPatterns = {
-  // From center outward
-  fromCenter: (delay: number = 80) => anime.stagger(delay, { from: "center" }),
-
-  // From first to last
-  fromFirst: (delay: number = 80) => anime.stagger(delay, { from: "first" }),
-
-  // From last to first
-  fromLast: (delay: number = 80) => anime.stagger(delay, { from: "last" }),
-
-  // Grid pattern
-  grid: (rows: number, cols: number, delay: number = 50) =>
-    anime.stagger(delay, { grid: [rows, cols], from: "center" }),
+  // Sequential with minimal delay
+  sequential: (delay: number = 50) => anime.stagger(delay, { from: "first" }),
 
   // Custom start delay
   withStart: (delay: number, start: number) =>
@@ -224,12 +185,12 @@ export function useScrollAnimation<T extends HTMLElement = HTMLElement>(
   return elementRef;
 }
 
-// Stagger animation utility
+// Stagger animation utility (simplified)
 export function createStaggerAnimation(
   targets: string | HTMLElement | HTMLElement[] | NodeListOf<HTMLElement>,
   options: Omit<UseAnimeOptions, "targets"> & { stagger?: number }
 ) {
-  const { stagger = 100, delay, ...rest } = options;
+  const { stagger = 50, delay, ...rest } = options;
 
   return anime({
     targets,
@@ -274,13 +235,13 @@ export function useParallax(
 }
 
 // ============================================
-// MOUSE FOLLOW HOOK (for interactive elements)
+// MOUSE FOLLOW HOOK (Simplified - More Subtle)
 // ============================================
 
 export function useMouseFollow(
   containerRef: RefObject<HTMLElement | null>,
   elementsSelector: string,
-  intensity: number = 0.02
+  intensity: number = 0.01
 ) {
   useEffect(() => {
     const container = containerRef.current;
@@ -293,7 +254,7 @@ export function useMouseFollow(
 
       elements.forEach((el, i) => {
         const element = el as HTMLElement;
-        const multiplier = intensity * (1 + i * 0.5);
+        const multiplier = intensity * (1 + i * 0.3);
         const x = (e.clientX - centerX) * multiplier;
         const y = (e.clientY - centerY) * multiplier;
 
@@ -301,8 +262,8 @@ export function useMouseFollow(
           targets: element,
           translateX: x,
           translateY: y,
-          duration: 800,
-          easing: "easeOutQuad",
+          duration: 400,
+          easing: "easeOutCubic",
         });
       });
     };
@@ -383,7 +344,7 @@ export function useScrollCounter(
 }
 
 // ============================================
-// 3D TILT EFFECT HOOK
+// 3D TILT EFFECT HOOK (More Subtle)
 // ============================================
 
 export function useTiltEffect(
@@ -398,7 +359,7 @@ export function useTiltEffect(
     const element = elementRef.current;
     if (!element) return;
 
-    const { maxTilt = 2, scale = 1.02, perspective = 1000 } = options || {};
+    const { maxTilt = 1, scale = 1.01, perspective = 1000 } = options || {};
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = element.getBoundingClientRect();
@@ -420,8 +381,8 @@ export function useTiltEffect(
         rotateX: 0,
         rotateY: 0,
         scale: 1,
-        duration: 400,
-        easing: "easeOutQuart",
+        duration: 300,
+        easing: "easeOutCubic",
       });
     };
 

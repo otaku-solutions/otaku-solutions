@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import MacOSMenuBar from "@/components/ui/mac-os-menu-bar";
+import { ModeSelector } from "@/components/mode-selector";
 
 interface NavLink {
   label: string;
@@ -29,7 +30,7 @@ export function Navigation() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50">
-      <MacOSMenuBar 
+      <MacOSMenuBar
         appName="Otaku Solutions"
         menus={menus}
         onMenuAction={handleMenuAction}

@@ -30,7 +30,7 @@ export function ExecutionPanel({ logs, isExecuting, className }: ExecutionPanelP
   return (
     <div
       className={cn(
-        "h-60 bg-background border-t border-border",
+        "h-48 sm:h-56 lg:h-64 bg-background border-t border-border",
         className
       )}
     >

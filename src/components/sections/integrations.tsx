@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import anime from "animejs";
 import { Container } from "@/components/ui/container";
-import { Badge } from "@/components/ui/badge";
 import MultiOrbitSemiCircle from "@/components/ui/multi-orbit-semi-circle";
 
 export function Integrations() {
@@ -16,23 +15,21 @@ export function Integrations() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            // Animate title
             anime({
               targets: titleRef.current?.querySelectorAll(".title-item"),
               opacity: [0, 1],
-              translateY: [20, 0],
-              delay: anime.stagger(100),
-              duration: 600,
-              easing: "easeOutQuart",
+              translateY: [15, 0],
+              delay: anime.stagger(80),
+              duration: 400,
+              easing: "easeOutCubic",
             });
 
-            // Animate orbit container
             anime({
               targets: orbitRef.current,
               opacity: [0, 1],
-              scale: [0.95, 1],
-              duration: 1000,
-              easing: "easeOutQuart",
+              duration: 600,
+              delay: 200,
+              easing: "easeOutCubic",
             });
 
             observer.disconnect();
@@ -53,36 +50,27 @@ export function Integrations() {
     <section
       ref={sectionRef}
       id="integrations"
-      className="py-24 relative overflow-hidden bg-background"
+      className="py-40 relative"
     >
-      {/* Technical background accents */}
-      <div className="absolute top-0 left-0 w-full h-full bg-grid-tech opacity-[0.02] pointer-events-none" />
-      
       <Container className="relative z-10">
-        {/* Section Header */}
-        <div ref={titleRef} className="text-center mb-16">
-          <Badge variant="outline" className="title-item mb-4 opacity-0 font-mono text-xs tracking-widest border-primary/50 text-primary">
-            PLATFORMS WE WORK WITH
-          </Badge>
-          <h2 className="title-item text-4xl sm:text-5xl font-bold text-foreground mb-6 opacity-0 tracking-tight uppercase">
-            POWERFUL<br />INTEGRATIONS
+        {/* Section Header - minimal */}
+        <div ref={titleRef} className="text-center mb-20">
+          <h2 className="title-item text-5xl sm:text-6xl font-bold text-white mb-6 opacity-0">
+            Powerful Integrations
           </h2>
-          <p className="title-item text-lg text-muted-foreground max-w-2xl mx-auto opacity-0 font-light">
+          <p className="title-item text-lg text-zinc-400 max-w-2xl mx-auto opacity-0">
             Engineered for seamless orchestration across the leading AI, automation, and infrastructure stacks.
           </p>
         </div>
 
         {/* Orbit Visualization */}
-        <div ref={orbitRef}>
+        <div ref={orbitRef} className="opacity-0">
           <MultiOrbitSemiCircle />
         </div>
 
-        {/* Terminal Hint Decoration */}
-        <div className="mt-20 flex flex-col items-center">
-          <div className="font-mono text-[10px] text-text-muted mb-4 tracking-[0.2em] uppercase">
-            Initialising connection strings... [OK]
-          </div>
-          <div className="w-full max-w-md h-[1px] bg-gradient-to-r from-transparent via-border/50 to-transparent" />
+        {/* Clean separator */}
+        <div className="mt-24 flex justify-center">
+          <div className="w-full max-w-md h-[1px] bg-zinc-800" />
         </div>
       </Container>
     </section>

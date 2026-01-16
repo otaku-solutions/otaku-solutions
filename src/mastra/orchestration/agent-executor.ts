@@ -14,11 +14,34 @@ import {
 } from "../agents/orchestrator-agent";
 
 /**
- * Message type for AI SDK
+ * Text content part for multimodal messages
  */
-interface Message {
+export interface TextPart {
+  type: "text";
+  text: string;
+}
+
+/**
+ * Image content part for multimodal messages (vision models)
+ */
+export interface ImagePart {
+  type: "image";
+  image: string | Uint8Array; // base64 string or binary data
+  mimeType?: string;
+}
+
+/**
+ * Union type for message content parts
+ */
+export type ContentPart = TextPart | ImagePart;
+
+/**
+ * Message type - supports both simple string and multimodal content
+ * Uses AI SDK compatible format for multimodal content
+ */
+export interface Message {
   role: "user" | "assistant" | "system";
-  content: string;
+  content: string | ContentPart[];
 }
 
 /**
@@ -300,10 +323,12 @@ export class MultiAgentExecutor {
     const model = getModel(this.config.llmProvider);
     const routeToAgentTool = createRouteToAgentTool();
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const result = await generateText({
       model,
       system: ORCHESTRATOR_SYSTEM_PROMPT,
-      messages,
+      // Cast to any - AI SDK supports multimodal content but types are strict
+      messages: messages as any,
       tools: routeToAgentTool,
       stopWhen: stepCountIs(1),
     });
@@ -329,6 +354,20 @@ export class MultiAgentExecutor {
   }
 
   /**
+   * Extract text content from message content (handles both string and multimodal)
+   */
+  private extractTextContent(content: string | ContentPart[]): string {
+    if (typeof content === "string") {
+      return content;
+    }
+    // For multimodal messages, extract text parts
+    return content
+      .filter((part): part is TextPart => part.type === "text")
+      .map((part) => part.text)
+      .join("\n");
+  }
+
+  /**
    * Attempt to infer routing from orchestrator's text response
    */
   private inferRoutingFromText(
@@ -336,7 +375,8 @@ export class MultiAgentExecutor {
     messages: Message[]
   ): RouteToAgentArgs | null {
     const lowerText = text.toLowerCase();
-    const userMessage = messages[messages.length - 1]?.content || "";
+    const lastMessage = messages[messages.length - 1];
+    const userMessage = lastMessage ? this.extractTextContent(lastMessage.content) : "";
 
     // Simple keyword matching as fallback
     if (lowerText.includes("gmail") || lowerText.includes("email")) {
@@ -388,10 +428,12 @@ export class MultiAgentExecutor {
     let fullResponse = "";
 
     // Stream the response
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const result = streamText({
       model,
       system: systemPrompt,
-      messages: agentMessages,
+      // Cast to any - AI SDK supports multimodal content but types are strict
+      messages: agentMessages as any,
       tools: agentTools as Parameters<typeof streamText>[0]["tools"],
       stopWhen: stepCountIs(5),
       onStepFinish: async ({ toolCalls, toolResults }) => {

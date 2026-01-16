@@ -2,11 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import anime from "animejs";
-import { ArrowUpRight, TrendingUp, Clock, Users, Zap } from "lucide-react";
+import { ArrowUpRight, TrendingUp, Clock, Users, Zap, Target, Rocket } from "lucide-react";
 import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { staggerPatterns } from "@/hooks/useAnime";
+import { useMode, type ViewMode } from "@/contexts/mode-context";
 
 const projects = [
   {
@@ -14,49 +15,79 @@ const projects = [
     category: "Healthcare",
     description:
       "AI-powered diagnostic assistant that improved accuracy by 40% and reduced patient wait times by 60%.",
-    image: "from-purple-500/20 to-blue-500/20",
     tags: ["Machine Learning", "Healthcare", "Diagnostics"],
     stats: [
       { icon: TrendingUp, value: "40%", label: "Accuracy Boost" },
       { icon: Clock, value: "60%", label: "Faster Diagnosis" },
     ],
-    featured: true },
+    mode: "build" as ViewMode,
+    featured: true
+  },
   {
-    title: "FinanceBot Pro",
-    category: "Finance",
+    title: "Workflow Automation Suite",
+    category: "Enterprise",
     description:
-      "Intelligent trading assistant that processes market data in real-time and provides actionable insights.",
-    image: "from-cyan-500/20 to-green-500/20",
-    tags: ["NLP", "Finance", "Automation"],
+      "Custom automation platform that streamlined operations and reduced manual processing by 85%.",
+    tags: ["Automation", "Integration", "Enterprise"],
     stats: [
-      { icon: Zap, value: "Real-time", label: "Processing" },
+      { icon: Zap, value: "85%", label: "Less Manual Work" },
     ],
-    featured: false },
+    mode: "build" as ViewMode,
+    featured: false
+  },
+  {
+    title: "Tech Stack Optimization",
+    category: "SaaS Consulting",
+    description:
+      "Strategic tech audit that identified $200K in savings and improved system efficiency by 55%.",
+    tags: ["Consulting", "Optimization", "ROI"],
+    stats: [
+      { icon: Target, value: "$200K", label: "Annual Savings" },
+    ],
+    mode: "consult" as ViewMode,
+    featured: false
+  },
   {
     title: "RetailVision",
     category: "E-commerce",
     description:
       "Computer vision system for inventory management that reduced stockouts by 75%.",
-    image: "from-orange-500/20 to-red-500/20",
     tags: ["Computer Vision", "Retail", "Analytics"],
     stats: [
       { icon: TrendingUp, value: "75%", label: "Less Stockouts" },
     ],
-    featured: false },
+    mode: "consult" as ViewMode,
+    featured: false
+  },
   {
-    title: "EduAssist AI",
-    category: "Education",
+    title: "AI Mastery Program",
+    category: "Corporate Training",
     description:
-      "Personalized learning platform that adapts to student needs and improved engagement by 50%.",
-    image: "from-pink-500/20 to-purple-500/20",
-    tags: ["EdTech", "Personalization", "ML"],
+      "Comprehensive AI training program that upskilled 200+ employees and increased team productivity by 45%.",
+    tags: ["Training", "AI Skills", "Team Development"],
     stats: [
-      { icon: Users, value: "50%", label: "More Engagement" },
+      { icon: Users, value: "200+", label: "Employees Trained" },
     ],
-    featured: false },
+    mode: "educate" as ViewMode,
+    featured: false
+  },
+  {
+    title: "Automation Academy",
+    category: "Online Education",
+    description:
+      "Hands-on automation course with 95% completion rate and 500+ students learning no-code tools.",
+    tags: ["EdTech", "No-code", "Automation"],
+    stats: [
+      { icon: Rocket, value: "95%", label: "Completion Rate" },
+    ],
+    mode: "educate" as ViewMode,
+    featured: false
+  },
 ];
 
 export function CaseStudies() {
+  const { mode } = useMode();
+  const filteredProjects = projects.filter(project => project.mode === mode);
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -66,47 +97,23 @@ export function CaseStudies() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            // Animate header items with stagger
             anime({
               targets: headerRef.current?.querySelectorAll(".header-item"),
               opacity: [0, 1],
-              translateY: [25, 0],
-              delay: anime.stagger(100),
-              duration: 600,
-              easing: "easeOutQuart" });
+              translateY: [15, 0],
+              delay: anime.stagger(80),
+              duration: 400,
+              easing: "easeOutCubic"
+            });
 
-            // Animate cards with scale and grid stagger pattern
             anime({
               targets: cardsRef.current?.children,
               opacity: [0, 1],
-              translateY: [35, 0],
-              scale: [0.97, 1],
-              delay: staggerPatterns.grid(2, 150),
-              duration: 700,
-              easing: "easeOutQuart" });
-
-            // Animate tags inside cards with sequential delay
-            setTimeout(() => {
-              anime({
-                targets: cardsRef.current?.querySelectorAll(".tag-item"),
-                opacity: [0, 1],
-                translateX: [-10, 0],
-                scale: [0.9, 1],
-                delay: anime.stagger(40),
-                duration: 400,
-                easing: "easeOutCubic" });
-            }, 500);
-
-            // Animate arrow icons
-            setTimeout(() => {
-              anime({
-                targets: cardsRef.current?.querySelectorAll(".arrow-icon"),
-                opacity: [0, 1],
-                rotate: [-45, 0],
-                duration: 500,
-                delay: anime.stagger(100),
-                easing: "easeOutCubic" });
-            }, 400);
+              translateY: [20, 0],
+              delay: staggerPatterns.sequential(100),
+              duration: 400,
+              easing: "easeOutCubic"
+            });
 
             observer.disconnect();
           }
@@ -123,89 +130,70 @@ export function CaseStudies() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="work" className="py-24 relative overflow-hidden">
-      {/* Subtle background gradient */}
-      <div
-        className="absolute top-1/3 right-0 w-[600px] h-[600px] rounded-full blur-[180px] pointer-events-none opacity-20"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%)" }}
-      />
-
+    <section ref={sectionRef} id="work" className="py-40 relative">
       <Container className="relative z-10">
-        {/* Section Header */}
+        {/* Section Header - minimal */}
         <div
           ref={headerRef}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-20"
         >
-          <Badge variant="outline" className="header-item mb-4 opacity-0 border-primary/30 bg-primary/5 text-primary">
-            Our Work
-          </Badge>
-          <h2 className="header-item text-4xl sm:text-5xl font-bold text-text-primary mb-6 opacity-0">
+          <h2 className="header-item text-5xl sm:text-6xl font-bold text-white mb-6 opacity-0">
             Case Studies
           </h2>
-          <p className="header-item text-lg text-text-secondary opacity-0">
+          <p className="header-item text-lg text-zinc-400 opacity-0">
             Real results from real projects. See how we&apos;ve helped businesses
             transform with AI.
           </p>
         </div>
 
-        {/* Bento Grid Layout */}
+        {/* Bento Grid Layout - minimal styling */}
         <div
           ref={cardsRef}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[minmax(200px,auto)]"
         >
-          {/* Featured Project - Large Card spanning 2 columns and 2 rows */}
+          {/* Featured Project - Large Card */}
           <Card
             variant="default"
-            hover={true}
-            className="group relative overflow-hidden opacity-0 cursor-pointer md:col-span-2 md:row-span-2"
+            className="group relative overflow-hidden opacity-0 cursor-pointer md:col-span-2 md:row-span-2 transition-transform duration-200 hover:-translate-y-1"
           >
-            {/* Background Gradient */}
-            <div
-              className={`absolute inset-0 bg-gradient-to-br ${projects[0].image} transition-opacity duration-500 group-hover:opacity-80`}
-            />
-            <div className="absolute inset-0 bg-surface/80 transition-opacity duration-300 group-hover:bg-surface/70" />
-
-            {/* Content */}
             <div className="relative h-full flex flex-col p-8">
               <div className="flex items-center justify-between mb-6">
-                <Badge variant="secondary" className="text-sm bg-accent/10 text-accent border-accent/20">
-                  {projects[0].category}
+                <Badge variant="outline" className="text-sm bg-zinc-900 text-zinc-400 border-zinc-800">
+                  {filteredProjects[0].category}
                 </Badge>
-                <div className="arrow-icon w-12 h-12 rounded-full bg-surface-light border border-border flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:border-primary group-hover:scale-110 opacity-0">
-                  <ArrowUpRight className="w-6 h-6 text-text-secondary group-hover:text-white transition-colors duration-300" />
+                <div className="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center transition-colors duration-200 group-hover:border-zinc-700">
+                  <ArrowUpRight className="w-5 h-5 text-zinc-400" />
                 </div>
               </div>
 
-              <CardTitle className="text-3xl lg:text-4xl group-hover:text-primary transition-colors mb-4">
-                {projects[0].title}
+              <CardTitle className="text-3xl lg:text-4xl text-white mb-4">
+                {filteredProjects[0].title}
               </CardTitle>
-              <CardDescription className="text-lg max-w-xl mb-8">
-                {projects[0].description}
+              <CardDescription className="text-lg text-zinc-400 max-w-xl mb-8">
+                {filteredProjects[0].description}
               </CardDescription>
 
               {/* Stats Row */}
               <div className="flex gap-8 mb-8">
-                {projects[0].stats.map((stat) => (
+                {filteredProjects[0].stats.map((stat) => (
                   <div key={stat.label} className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-                      <stat.icon className="w-5 h-5 text-primary" />
+                    <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center">
+                      <stat.icon className="w-5 h-5 text-zinc-400" />
                     </div>
                     <div>
-                      <div className="text-xl font-bold text-text-primary">{stat.value}</div>
-                      <div className="text-sm text-text-muted">{stat.label}</div>
+                      <div className="text-xl font-bold text-white">{stat.value}</div>
+                      <div className="text-sm text-zinc-500">{stat.label}</div>
                     </div>
                   </div>
                 ))}
               </div>
 
               <div className="mt-auto flex flex-wrap gap-2">
-                {projects[0].tags.map((tag) => (
+                {filteredProjects[0].tags.map((tag) => (
                   <Badge
                     key={tag}
                     variant="outline"
-                    className="tag-item opacity-0 text-text-muted border-border group-hover:border-border-light transition-all duration-300"
+                    className="text-zinc-500 border-zinc-800 bg-transparent"
                   >
                     {tag}
                   </Badge>
@@ -215,36 +203,28 @@ export function CaseStudies() {
           </Card>
 
           {/* Secondary Projects - Smaller Cards */}
-          {projects.slice(1).map((project, index) => (
+          {filteredProjects.slice(1).map((project, index) => (
             <Card
               key={project.title}
               variant="default"
-              hover={true}
-              className={`group relative overflow-hidden opacity-0 cursor-pointer ${
+              className={`group relative overflow-hidden opacity-0 cursor-pointer transition-transform duration-200 hover:-translate-y-1 ${
                 index === 0 ? "lg:row-span-1" : ""
               }`}
             >
-              {/* Background Gradient */}
-              <div
-                className={`absolute inset-0 bg-gradient-to-br ${project.image} transition-opacity duration-500 group-hover:opacity-80`}
-              />
-              <div className="absolute inset-0 bg-surface/80 transition-opacity duration-300 group-hover:bg-surface/70" />
-
-              {/* Content */}
               <div className="relative h-full flex flex-col p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <Badge variant="secondary" className="text-xs bg-accent/10 text-accent border-accent/20">
+                  <Badge variant="outline" className="text-xs bg-zinc-900 text-zinc-400 border-zinc-800">
                     {project.category}
                   </Badge>
-                  <div className="arrow-icon w-8 h-8 rounded-full bg-surface-light border border-border flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:border-primary group-hover:scale-110 opacity-0">
-                    <ArrowUpRight className="w-4 h-4 text-text-secondary group-hover:text-white transition-colors duration-300" />
+                  <div className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center transition-colors duration-200 group-hover:border-zinc-700">
+                    <ArrowUpRight className="w-4 h-4 text-zinc-400" />
                   </div>
                 </div>
 
-                <CardTitle className="text-xl group-hover:text-primary transition-colors mb-2">
+                <CardTitle className="text-xl text-white mb-2">
                   {project.title}
                 </CardTitle>
-                <CardDescription className="text-sm line-clamp-2 mb-4">
+                <CardDescription className="text-sm text-zinc-400 line-clamp-2 mb-4">
                   {project.description}
                 </CardDescription>
 
@@ -253,12 +233,12 @@ export function CaseStudies() {
                   const StatIcon = project.stats[0].icon;
                   return (
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="w-8 h-8 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center">
-                        <StatIcon className="w-4 h-4 text-accent" />
+                      <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center">
+                        <StatIcon className="w-4 h-4 text-zinc-400" />
                       </div>
                       <div>
-                        <span className="text-sm font-semibold text-text-primary">{project.stats[0].value}</span>
-                        <span className="text-xs text-text-muted ml-1">{project.stats[0].label}</span>
+                        <span className="text-sm font-semibold text-white">{project.stats[0].value}</span>
+                        <span className="text-xs text-zinc-500 ml-1">{project.stats[0].label}</span>
                       </div>
                     </div>
                   );
@@ -269,7 +249,7 @@ export function CaseStudies() {
                     <Badge
                       key={tag}
                       variant="outline"
-                      className="tag-item opacity-0 text-xs text-text-muted border-border group-hover:border-border-light transition-all duration-300"
+                      className="text-xs text-zinc-500 border-zinc-800 bg-transparent"
                     >
                       {tag}
                     </Badge>

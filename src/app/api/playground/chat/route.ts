@@ -4,22 +4,51 @@ import { prisma } from "@/lib/prisma";
 import {
   createMultiAgentExecutor,
   MultiAgentExecutor,
+  initializeMastraStorage,
   type LLMProvider,
   type StreamEvent,
+  type Message,
 } from "@/mastra";
 import { checkRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 
-// Message type for AI SDK
-interface Message {
-  role: "user" | "assistant" | "system";
-  content: string;
+// Initialize Mastra storage on first request (creates mastra_* tables)
+let mastraStorageInitialized = false;
+async function ensureMastraStorage() {
+  if (!mastraStorageInitialized) {
+    await initializeMastraStorage();
+    mastraStorageInitialized = true;
+  }
 }
+
+// Attachment metadata from client
+interface AttachmentMeta {
+  id: string;
+  filename: string;
+  mimeType: string;
+  size: number;
+  sendToAI: boolean;
+}
+
+// Content part types for multimodal messages
+interface TextPart {
+  type: "text";
+  text: string;
+}
+
+interface ImagePart {
+  type: "image";
+  image: Buffer;
+  mimeType?: string;
+}
+
+type ContentPart = TextPart | ImagePart;
 
 // Types for chat API
 interface ChatRequest {
   message: string;
   sessionId: string;
   llmProvider?: LLMProvider;
+  attachments?: AttachmentMeta[];
 }
 
 // SSE Event type (compatible with StreamEvent from executor)
@@ -100,6 +129,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Initialize Mastra storage (creates mastra_* tables if needed)
+    await ensureMastraStorage();
+
     // Check rate limit
     const rateLimitResult = checkRateLimit(
       `chat:${session.user.id}`,
@@ -160,7 +192,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { message, sessionId, llmProvider: requestedProvider } = body;
+    const { message, sessionId, llmProvider: requestedProvider, attachments } = body;
 
     if (!message || !sessionId) {
       return new Response(
@@ -261,8 +293,72 @@ export async function POST(request: NextRequest) {
       })
     );
 
-    // Add current message
-    messageHistory.push({ role: "user", content: message });
+    // Process attachments if any are marked to send to AI
+    // Build multimodal content for the current message
+    let currentMessageContent: string | ContentPart[] = message;
+
+    if (attachments && attachments.length > 0) {
+      const aiAttachments = attachments.filter((a) => a.sendToAI);
+
+      if (aiAttachments.length > 0) {
+        // Fetch attachment data from database
+        const attachmentData = await prisma.playgroundAttachment.findMany({
+          where: {
+            id: { in: aiAttachments.map((a) => a.id) },
+            session: { userId: session.user.id },
+          },
+        });
+
+        // Build multimodal content parts
+        const contentParts: ContentPart[] = [{ type: "text", text: message }];
+        const textAttachments: string[] = [];
+
+        for (const att of attachmentData) {
+          // Convert Prisma Bytes to Buffer for proper handling
+          const dataBuffer = Buffer.from(att.data);
+
+          if (att.mimeType.startsWith("text/") ||
+              att.mimeType === "application/json" ||
+              att.mimeType === "application/xml") {
+            // Text-based files: include content in text part
+            const textContent = dataBuffer.toString("utf-8");
+            textAttachments.push(
+              `[Attached file: ${att.filename}]\n\`\`\`\n${textContent}\n\`\`\``
+            );
+          } else if (att.mimeType.startsWith("image/")) {
+            // Images: include as proper image parts for vision models
+            contentParts.push({
+              type: "image",
+              image: dataBuffer,
+              mimeType: att.mimeType,
+            });
+          } else {
+            // Other files: include metadata only in text
+            textAttachments.push(
+              `[Attached file: ${att.filename}, type: ${att.mimeType}, size: ${att.size} bytes]`
+            );
+          }
+        }
+
+        // If there are text attachments, append them to the first text part
+        if (textAttachments.length > 0) {
+          contentParts[0] = {
+            type: "text",
+            text: `${message}\n\n--- Attachments ---\n${textAttachments.join("\n\n")}`,
+          };
+        }
+
+        // If we have image parts, use multimodal content; otherwise use simple string
+        const hasImageParts = contentParts.some((p) => p.type === "image");
+        const firstPart = contentParts[0];
+        currentMessageContent = hasImageParts
+          ? contentParts
+          : (firstPart.type === "text" ? firstPart.text : message);
+      }
+    }
+
+    // Add current message with attachments (multimodal or text)
+    messageHistory.push({ role: "user", content: currentMessageContent });
 
     // Get MCP server URL
     const mcpServerUrl =

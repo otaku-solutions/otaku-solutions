@@ -20,6 +20,7 @@ export {
   type AgentHandoffEvent,
   type AgentId,
   type RouteToAgentArgs,
+  type Message,
 } from "./agent-executor";
 
 export {

@@ -1,15 +1,12 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect, DragEvent } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import {
   ReactFlow,
   Background,
   Controls,
-  MiniMap,
   useNodesState,
   useEdgesState,
-  addEdge,
-  type Connection,
   type Edge,
   type Node,
   ReactFlowProvider } from "@xyflow/react";
@@ -19,14 +16,15 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { DemoWrapper } from "../demo-wrapper";
 import { CustomNode, type CustomNodeData } from "./custom-node";
-import { NodePalette } from "./node-palette";
 import { ExecutionPanel } from "./execution-panel";
 import {
   exampleWorkflow,
   simulateExecution as _simulateExecution,
   nodeTypes as availableNodeTypes,
   type NodeType as _NodeType,
-  type ExecutionLog } from "@/lib/demo-data/workflow";
+  type ExecutionLog,
+  getNodeTypeFromLabel,
+  getNodeExecutionMessages } from "@/lib/demo-data/workflow";
 import { workflowTemplates, type WorkflowTemplate } from "@/lib/demo-data/workflow-templates";
 
 // Register custom node types
@@ -94,62 +92,6 @@ function WorkflowDemoInner({ className, defaultTemplate, hideTemplateSelector }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultTemplate]);
 
-  // Handle new connections
-  const onConnect = useCallback(
-    (params: Connection) => {
-      setEdges((eds) =>
-        addEdge(
-          {
-            ...params,
-            style: { stroke: "var(--border-light)" } },
-          eds
-        )
-      );
-    },
-    [setEdges]
-  );
-
-  // Handle drag over
-  const onDragOver = useCallback((event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    event.dataTransfer.dropEffect = "move";
-  }, []);
-
-  // Handle drop
-  const onDrop = useCallback(
-    (event: DragEvent<HTMLDivElement>) => {
-      event.preventDefault();
-
-      const data = event.dataTransfer.getData("application/reactflow");
-      if (!data) return;
-
-      const parsedData = JSON.parse(data);
-      const bounds = reactFlowWrapper.current?.getBoundingClientRect();
-      if (!bounds) return;
-
-      // Look up the actual node type from availableNodeTypes to get the icon component
-      const nodeType = availableNodeTypes.find((n) => n.type === parsedData.type);
-      if (!nodeType) return;
-
-      const position = {
-        x: event.clientX - bounds.left - 70,
-        y: event.clientY - bounds.top - 25 };
-
-      const newNode: Node<CustomNodeData> = {
-        id: `node-${Date.now()}`,
-        type: "custom",
-        position,
-        data: {
-          label: nodeType.label,
-          icon: nodeType.icon,
-          status: "idle",
-          category: nodeType.category } };
-
-      setNodes((nds) => [...nds, newNode]);
-    },
-    [setNodes]
-  );
-
   // Execute workflow
   const handleExecute = useCallback(() => {
     if (isExecuting) {
@@ -176,11 +118,24 @@ function WorkflowDemoInner({ className, defaultTemplate, hideTemplateSelector }:
 
     const executeNext = () => {
       if (currentIndex >= sortedNodes.length) {
+        // Add final completion log
+        setLogs((prev) => [
+          ...prev,
+          {
+            id: `workflow-complete`,
+            nodeId: "system",
+            nodeLabel: "Workflow",
+            timestamp: new Date(),
+            status: "completed" as const,
+            message: "Workflow execution completed successfully"
+          }
+        ]);
         setIsExecuting(false);
         return;
       }
 
       const node = sortedNodes[currentIndex];
+      const nodeType = getNodeTypeFromLabel(node.data.label);
 
       // Set node to running
       setNodes((nds) =>
@@ -191,7 +146,10 @@ function WorkflowDemoInner({ className, defaultTemplate, hideTemplateSelector }:
         )
       );
 
-      // Log start
+      // Get descriptive messages based on node type
+      const messages = getNodeExecutionMessages(nodeType, node.data.label);
+
+      // Log start with descriptive message
       setLogs((prev) => [
         ...prev,
         {
@@ -200,11 +158,11 @@ function WorkflowDemoInner({ className, defaultTemplate, hideTemplateSelector }:
           nodeLabel: node.data.label,
           timestamp: new Date(),
           status: "running" as const,
-          message: `Executing ${node.data.label}...` },
+          message: messages.start },
       ]);
 
       // Simulate execution time
-      const duration = 500 + Math.random() * 1000;
+      const duration = 800 + Math.random() * 1200; // 800-2000ms
 
       const timeout = setTimeout(() => {
         // Set node to completed
@@ -216,7 +174,7 @@ function WorkflowDemoInner({ className, defaultTemplate, hideTemplateSelector }:
           )
         );
 
-        // Log completion
+        // Log completion with descriptive message
         setLogs((prev) => [
           ...prev,
           {
@@ -225,7 +183,7 @@ function WorkflowDemoInner({ className, defaultTemplate, hideTemplateSelector }:
             nodeLabel: node.data.label,
             timestamp: new Date(),
             status: "completed" as const,
-            message: `${node.data.label} completed successfully`,
+            message: messages.complete,
             duration: Math.round(duration) },
         ]);
 
@@ -292,17 +250,17 @@ function WorkflowDemoInner({ className, defaultTemplate, hideTemplateSelector }:
 
   return (
     <DemoWrapper
-      title={activeTemplate ? activeTemplate.name : "Workflow Builder"}
+      title={activeTemplate ? activeTemplate.name : "Workflow Viewer"}
       description={
         activeTemplate
           ? activeTemplate.description
-          : "Drag nodes from the palette, connect them, and execute the workflow"
+          : "Select a template and execute to see the workflow in action"
       }
       badge="mock"
       onReset={handleReset}
       className={className}
     >
-      <div className="flex flex-col h-[450px] sm:h-[550px] md:h-[700px]">
+      <div className="flex flex-col h-[400px] sm:h-[600px] lg:h-[800px]">
         {/* Template Selector - hidden when embedded */}
         {!hideTemplateSelector && (
           <div className="flex items-center justify-center gap-2 px-3 py-2 bg-surface border-b border-border shrink-0 overflow-x-auto">
@@ -356,9 +314,6 @@ function WorkflowDemoInner({ className, defaultTemplate, hideTemplateSelector }:
 
         {/* Main Content */}
         <div className="flex flex-1 min-h-0">
-          {/* Node Palette - hidden on mobile (drag-drop doesn't work well on touch) */}
-          <NodePalette className="hidden md:block" />
-
           {/* Canvas */}
           <div ref={reactFlowWrapper} className="flex-1 bg-background">
             <ReactFlow
@@ -366,12 +321,22 @@ function WorkflowDemoInner({ className, defaultTemplate, hideTemplateSelector }:
               edges={edges}
               onNodesChange={onNodesChange}
               onEdgesChange={onEdgesChange}
-              onConnect={onConnect}
-              onDragOver={onDragOver}
-              onDrop={onDrop}
               nodeTypes={nodeTypes}
               fitView
+              fitViewOptions={{
+                padding: 0.2,
+                minZoom: 0.4,
+                maxZoom: 1.2
+              }}
+              minZoom={0.3}
+              maxZoom={1.5}
               className="bg-background"
+              nodesDraggable={false}
+              nodesConnectable={false}
+              elementsSelectable={false}
+              panOnDrag={true}
+              zoomOnScroll={true}
+              preventScrolling={true}
             >
               <Background
                 color="var(--border)"
@@ -380,19 +345,6 @@ function WorkflowDemoInner({ className, defaultTemplate, hideTemplateSelector }:
               />
               <Controls
                 className="!bg-surface !border-border !rounded-lg [&_button]:!bg-surface [&_button]:!border-border [&_button]:!text-text-muted"
-              />
-              <MiniMap
-                nodeColor={(node) => {
-                  const category = (node.data as CustomNodeData)?.category;
-                  if (category === "triggers") return "var(--success)";
-                  if (category === "ai") return "var(--primary)";
-                  if (category === "actions") return "var(--accent)";
-                  if (category === "logic") return "var(--warning)";
-                  return "var(--border)";
-                }}
-                className="!bg-surface !border-border !rounded-lg"
-                style={{ width: 80, height: 50 }}
-                maskColor="rgba(0, 0, 0, 0.8)"
               />
             </ReactFlow>
           </div>

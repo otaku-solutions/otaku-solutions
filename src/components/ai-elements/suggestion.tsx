@@ -23,9 +23,11 @@ export const Suggestions = ({
 );
 
 export type SuggestionProps = Omit<ComponentProps<typeof Button>, "onClick"> & {
-  suggestion: string;
+  suggestion?: string;
   onClick?: (suggestion: string) => void;
   icon?: boolean;
+  /** Highlight a specific word/phrase in the suggestion text */
+  highlight?: string;
 };
 
 export const Suggestion = ({
@@ -36,22 +38,62 @@ export const Suggestion = ({
   children,
   variant = "outline",
   size = "sm",
+  highlight,
   ...props
-}: SuggestionProps) => (
-  <Button
-    variant={variant}
-    size={size}
-    className={cn(
-      "shrink-0 gap-2 text-muted-foreground hover:text-foreground",
-      className
-    )}
-    onClick={() => onClick?.(suggestion)}
-    {...props}
-  >
-    {icon && <SparklesIcon className="size-3" />}
-    {children ?? suggestion}
-  </Button>
-);
+}: SuggestionProps) => {
+  const text = suggestion || (typeof children === "string" ? children : "");
+  const hasHighlight = highlight !== undefined && highlight.trim() !== "";
+
+  // Render highlighted text if highlight prop is provided
+  const renderContent = () => {
+    if (!hasHighlight || !text) {
+      return (
+        <>
+          {icon && <SparklesIcon className="size-3" />}
+          {children ?? suggestion}
+        </>
+      );
+    }
+
+    const trimmedHighlight = highlight.trim();
+    const textLower = text.toLowerCase();
+    const highlightLower = trimmedHighlight.toLowerCase();
+    const index = textLower.indexOf(highlightLower);
+
+    if (index === -1) {
+      return <span className="text-muted-foreground whitespace-pre-wrap">{text}</span>;
+    }
+
+    const actualHighlightedText = text.substring(index, index + highlightLower.length);
+    const before = text.substring(0, index);
+    const after = text.substring(index + actualHighlightedText.length);
+
+    return (
+      <>
+        {before && <span className="text-muted-foreground whitespace-pre-wrap">{before}</span>}
+        <span className="text-primary font-medium whitespace-pre-wrap">{actualHighlightedText}</span>
+        {after && <span className="text-muted-foreground whitespace-pre-wrap">{after}</span>}
+      </>
+    );
+  };
+
+  return (
+    <Button
+      variant={hasHighlight ? "ghost" : variant}
+      size={size}
+      className={cn(
+        hasHighlight
+          ? "w-full cursor-pointer justify-start gap-0 rounded-xl py-2 hover:bg-muted min-h-[44px]"
+          : "shrink-0 gap-2 text-muted-foreground hover:text-foreground rounded-full min-h-[44px]",
+        className
+      )}
+      onClick={() => onClick?.(text)}
+      {...props}
+    >
+      {renderContent()}
+    </Button>
+  );
+};
 
 // Grid variant for suggestions
 export type SuggestionsGridProps = ComponentProps<"div">;
