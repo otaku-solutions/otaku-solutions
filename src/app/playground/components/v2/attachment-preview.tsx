@@ -46,11 +46,39 @@ export function AttachmentPreview({
         URL.revokeObjectURL(imagePreview);
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attachment.file, attachment.mimeType]);
 
-  const FileIcon = getFileIcon(attachment.mimeType);
   const isImage = attachment.mimeType.startsWith("image/");
   const hasError = !!attachment.error;
+
+  // Render file icon based on mime type
+  const renderFileIcon = (size: "sm" | "lg") => {
+    const className = size === "sm" ? "size-4 text-muted-foreground" : "size-6 text-muted-foreground";
+    const mimeType = attachment.mimeType;
+
+    if (mimeType.startsWith("image/")) return <ImageIcon className={className} />;
+    if (mimeType.startsWith("text/")) return <FileText className={className} />;
+    if (
+      mimeType.includes("javascript") ||
+      mimeType.includes("typescript") ||
+      mimeType.includes("json") ||
+      mimeType.includes("xml") ||
+      mimeType.includes("html") ||
+      mimeType.includes("css")
+    ) {
+      return <FileCode className={className} />;
+    }
+    if (
+      mimeType.includes("zip") ||
+      mimeType.includes("tar") ||
+      mimeType.includes("gzip") ||
+      mimeType.includes("rar")
+    ) {
+      return <FileArchive className={className} />;
+    }
+    return <File className={className} />;
+  };
 
   if (compact) {
     return (
@@ -67,7 +95,7 @@ export function AttachmentPreview({
         ) : hasError ? (
           <AlertCircle className="size-4 text-destructive" />
         ) : (
-          <FileIcon className="size-4 text-muted-foreground" />
+          renderFileIcon("sm")
         )}
         <span className="text-sm truncate max-w-[150px]">
           {attachment.filename}
@@ -111,7 +139,7 @@ export function AttachmentPreview({
             className="w-full h-full object-cover"
           />
         ) : (
-          <FileIcon className="size-6 text-muted-foreground" />
+          renderFileIcon("lg")
         )}
       </div>
 
@@ -152,33 +180,6 @@ export function AttachmentPreview({
       </Button>
     </div>
   );
-}
-
-/**
- * Get appropriate icon for file type
- */
-function getFileIcon(mimeType: string) {
-  if (mimeType.startsWith("image/")) return ImageIcon;
-  if (mimeType.startsWith("text/")) return FileText;
-  if (
-    mimeType.includes("javascript") ||
-    mimeType.includes("typescript") ||
-    mimeType.includes("json") ||
-    mimeType.includes("xml") ||
-    mimeType.includes("html") ||
-    mimeType.includes("css")
-  ) {
-    return FileCode;
-  }
-  if (
-    mimeType.includes("zip") ||
-    mimeType.includes("tar") ||
-    mimeType.includes("gzip") ||
-    mimeType.includes("rar")
-  ) {
-    return FileArchive;
-  }
-  return File;
 }
 
 export default AttachmentPreview;

@@ -6,7 +6,6 @@ import anime from "animejs";
 import { Loader2, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 
 export default function AdminLoginPage() {
   const router = useRouter();

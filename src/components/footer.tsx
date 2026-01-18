@@ -12,17 +12,17 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Github, href: "#", label: "GitHub" },
-  { icon: Mail, href: "/#contact", label: "Contact" },
+  { icon: Twitter, href: "https://x.com/chowderr__", label: "Twitter" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/tylanmiller/", label: "LinkedIn" },
+  { icon: Github, href: "https://github.com/hamchowderr", label: "GitHub" },
+  { icon: Mail, href: "mailto:tylan@otakusolutions.io", label: "Email" },
 ];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-black border-t border-zinc-900 relative">
+    <footer className="bg-background border-t border-border relative">
       <Container className="py-16 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8">
 
@@ -32,10 +32,10 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2 text-xl font-bold tracking-tight hover:opacity-70 transition-opacity"
             >
-              <Terminal className="w-5 h-5 text-white" />
-              <span className="text-white">Otaku Solutions</span>
+              <Terminal className="w-5 h-5 text-foreground" />
+              <span className="text-foreground">Otaku Solutions</span>
             </Link>
-            <p className="text-zinc-400 max-w-sm leading-relaxed">
+            <p className="text-muted-foreground max-w-sm leading-relaxed">
               Educate, Strategize, and Build. The one-stop shop to master and deploy the future AI & Automation stack.
             </p>
           </div>
@@ -43,7 +43,7 @@ export function Footer() {
           {/* Socials */}
           <div className="lg:col-span-6 flex justify-end">
             <div className="flex flex-col space-y-6">
-              <h4 className="text-white font-semibold text-sm">
+              <h4 className="text-foreground font-semibold text-sm">
                 Connect
               </h4>
               <div className="flex gap-4">
@@ -51,10 +51,12 @@ export function Footer() {
                   <a
                     key={social.label}
                     href={social.href}
-                    className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-colors flex items-center justify-center group"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-lg bg-muted border border-border hover:border-foreground/20 transition-colors flex items-center justify-center group"
                     aria-label={social.label}
                   >
-                    <social.icon className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
+                    <social.icon className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
                   </a>
                 ))}
               </div>
@@ -62,9 +64,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-zinc-900">
+        <div className="mt-16 pt-8 border-t border-border">
           {/* Bottom Bar */}
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-zinc-500">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <p>
               © {currentYear} Otaku Solutions Inc. All rights reserved.
             </p>
@@ -73,7 +75,7 @@ export function Footer() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-foreground transition-colors"
                 >
                   {link.label}
                 </Link>

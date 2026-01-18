@@ -15,7 +15,7 @@ import {
   ShieldIcon,
   XIcon,
 } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { CodeBlock } from "./code-block";
 
 export type ConfirmationProps = ComponentProps<typeof Collapsible>;

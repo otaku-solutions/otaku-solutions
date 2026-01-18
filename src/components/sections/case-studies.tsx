@@ -137,10 +137,10 @@ export function CaseStudies() {
           ref={headerRef}
           className="text-center max-w-3xl mx-auto mb-20"
         >
-          <h2 className="header-item text-5xl sm:text-6xl font-bold text-white mb-6 opacity-0">
+          <h2 className="header-item text-5xl sm:text-6xl font-bold text-foreground mb-6 opacity-0">
             Case Studies
           </h2>
-          <p className="header-item text-lg text-zinc-400 opacity-0">
+          <p className="header-item text-lg text-muted-foreground opacity-0">
             Real results from real projects. See how we&apos;ve helped businesses
             transform with AI.
           </p>
@@ -158,18 +158,18 @@ export function CaseStudies() {
           >
             <div className="relative h-full flex flex-col p-8">
               <div className="flex items-center justify-between mb-6">
-                <Badge variant="outline" className="text-sm bg-zinc-900 text-zinc-400 border-zinc-800">
+                <Badge variant="outline" className="text-sm bg-card text-muted-foreground border-border">
                   {filteredProjects[0].category}
                 </Badge>
-                <div className="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center transition-colors duration-200 group-hover:border-zinc-700">
-                  <ArrowUpRight className="w-5 h-5 text-zinc-400" />
+                <div className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center transition-colors duration-200 group-hover:border-border/80">
+                  <ArrowUpRight className="w-5 h-5 text-muted-foreground" />
                 </div>
               </div>
 
-              <CardTitle className="text-3xl lg:text-4xl text-white mb-4">
+              <CardTitle className="text-3xl lg:text-4xl text-foreground mb-4">
                 {filteredProjects[0].title}
               </CardTitle>
-              <CardDescription className="text-lg text-zinc-400 max-w-xl mb-8">
+              <CardDescription className="text-lg text-muted-foreground max-w-xl mb-8">
                 {filteredProjects[0].description}
               </CardDescription>
 
@@ -177,12 +177,12 @@ export function CaseStudies() {
               <div className="flex gap-8 mb-8">
                 {filteredProjects[0].stats.map((stat) => (
                   <div key={stat.label} className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center">
-                      <stat.icon className="w-5 h-5 text-zinc-400" />
+                    <div className="w-10 h-10 rounded-lg bg-card border border-border flex items-center justify-center">
+                      <stat.icon className="w-5 h-5 text-muted-foreground" />
                     </div>
                     <div>
-                      <div className="text-xl font-bold text-white">{stat.value}</div>
-                      <div className="text-sm text-zinc-500">{stat.label}</div>
+                      <div className="text-xl font-bold text-foreground">{stat.value}</div>
+                      <div className="text-sm text-muted-foreground">{stat.label}</div>
                     </div>
                   </div>
                 ))}
@@ -193,7 +193,7 @@ export function CaseStudies() {
                   <Badge
                     key={tag}
                     variant="outline"
-                    className="text-zinc-500 border-zinc-800 bg-transparent"
+                    className="text-muted-foreground border-border bg-transparent"
                   >
                     {tag}
                   </Badge>
@@ -213,18 +213,18 @@ export function CaseStudies() {
             >
               <div className="relative h-full flex flex-col p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <Badge variant="outline" className="text-xs bg-zinc-900 text-zinc-400 border-zinc-800">
+                  <Badge variant="outline" className="text-xs bg-card text-muted-foreground border-border">
                     {project.category}
                   </Badge>
-                  <div className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center transition-colors duration-200 group-hover:border-zinc-700">
-                    <ArrowUpRight className="w-4 h-4 text-zinc-400" />
+                  <div className="w-8 h-8 rounded-full bg-card border border-border flex items-center justify-center transition-colors duration-200 group-hover:border-border/80">
+                    <ArrowUpRight className="w-4 h-4 text-muted-foreground" />
                   </div>
                 </div>
 
-                <CardTitle className="text-xl text-white mb-2">
+                <CardTitle className="text-xl text-foreground mb-2">
                   {project.title}
                 </CardTitle>
-                <CardDescription className="text-sm text-zinc-400 line-clamp-2 mb-4">
+                <CardDescription className="text-sm text-muted-foreground line-clamp-2 mb-4">
                   {project.description}
                 </CardDescription>
 
@@ -233,12 +233,12 @@ export function CaseStudies() {
                   const StatIcon = project.stats[0].icon;
                   return (
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center">
-                        <StatIcon className="w-4 h-4 text-zinc-400" />
+                      <div className="w-8 h-8 rounded-lg bg-card border border-border flex items-center justify-center">
+                        <StatIcon className="w-4 h-4 text-muted-foreground" />
                       </div>
                       <div>
-                        <span className="text-sm font-semibold text-white">{project.stats[0].value}</span>
-                        <span className="text-xs text-zinc-500 ml-1">{project.stats[0].label}</span>
+                        <span className="text-sm font-semibold text-foreground">{project.stats[0].value}</span>
+                        <span className="text-xs text-muted-foreground ml-1">{project.stats[0].label}</span>
                       </div>
                     </div>
                   );
@@ -249,7 +249,7 @@ export function CaseStudies() {
                     <Badge
                       key={tag}
                       variant="outline"
-                      className="text-xs text-zinc-500 border-zinc-800 bg-transparent"
+                      className="text-xs text-muted-foreground border-border bg-transparent"
                     >
                       {tag}
                     </Badge>

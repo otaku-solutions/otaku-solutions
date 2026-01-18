@@ -1,5 +1,6 @@
 "use client";
 
+/* eslint-disable react-hooks/immutability */
 import React, { useEffect, useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
 
@@ -155,7 +156,7 @@ export function BackgroundBoxes({ className }: BackgroundBoxesProps) {
     }
   }, []);
 
-  // Store box refs
+  // Store box refs - intentionally mutating refs for performance
   const setBoxRef = useCallback((row: number, col: number, el: HTMLDivElement | null) => {
     if (!boxesRef.current[row]) {
       boxesRef.current[row] = [];

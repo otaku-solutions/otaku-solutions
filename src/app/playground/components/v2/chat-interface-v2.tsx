@@ -127,7 +127,7 @@ export function ChatInterfaceV2({
     isSupported: isVoiceSupported,
     isListening,
     transcript,
-    error: voiceRecognitionError,
+    error: _voiceRecognitionError,
     startListening,
     stopListening,
     clearTranscript,

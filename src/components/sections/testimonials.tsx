@@ -132,10 +132,10 @@ export function Testimonials() {
           ref={headerRef}
           className="text-center max-w-3xl mx-auto mb-20"
         >
-          <h2 className="header-item text-5xl sm:text-6xl font-bold text-white mb-6 opacity-0">
+          <h2 className="header-item text-5xl sm:text-6xl font-bold text-foreground mb-6 opacity-0">
             What Our Clients Say
           </h2>
-          <p className="header-item text-lg text-zinc-400 opacity-0">
+          <p className="header-item text-lg text-muted-foreground opacity-0">
             Don&apos;t just take our word for it. Here&apos;s what industry leaders have to
             say about working with us.
           </p>
@@ -150,12 +150,12 @@ export function Testimonials() {
             <Card key={index} variant="default" className="opacity-0 flex flex-col">
               <CardHeader className="pb-6">
                 <div className="flex items-start justify-between">
-                  <Quote className="w-8 h-8 text-zinc-700" />
+                  <Quote className="w-8 h-8 text-muted-foreground/50" />
                   <div className="flex gap-1">
                     {[...Array(testimonial.rating)].map((_, i) => (
                       <Star
                         key={i}
-                        className="w-4 h-4 fill-zinc-400 text-zinc-400"
+                        className="w-4 h-4 fill-muted-foreground text-muted-foreground"
                       />
                     ))}
                   </div>
@@ -163,24 +163,24 @@ export function Testimonials() {
               </CardHeader>
 
               <CardContent className="flex-1">
-                <p className="text-zinc-400 leading-relaxed text-base">
+                <p className="text-muted-foreground leading-relaxed text-base">
                   &ldquo;{testimonial.quote}&rdquo;
                 </p>
               </CardContent>
 
               <CardFooter className="pt-6">
-                <Separator className="absolute top-0 left-6 right-6 bg-zinc-800" />
+                <Separator className="absolute top-0 left-6 right-6 bg-border" />
                 <div className="flex items-center gap-4 pt-2">
-                  <Avatar className="size-12 border border-zinc-800">
-                    <AvatarFallback className="bg-zinc-900 text-zinc-400 font-semibold">
+                  <Avatar className="size-12 border border-border">
+                    <AvatarFallback className="bg-card text-muted-foreground font-semibold">
                       {testimonial.avatar}
                     </AvatarFallback>
                   </Avatar>
                   <div>
-                    <div className="font-semibold text-white">
+                    <div className="font-semibold text-foreground">
                       {testimonial.author}
                     </div>
-                    <div className="text-sm text-zinc-500">
+                    <div className="text-sm text-muted-foreground">
                       {testimonial.role}
                     </div>
                   </div>

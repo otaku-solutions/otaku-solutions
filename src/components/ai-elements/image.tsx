@@ -71,6 +71,7 @@ export type ImageWithLoadingProps = ImageProps & {
 export const ImageWithLoading = ({
   className,
   isLoading = false,
+  alt = "",
   ...props
 }: ImageWithLoadingProps) => {
   const [loaded, setLoaded] = useState(false);
@@ -103,6 +104,7 @@ export const ImageWithLoading = ({
       <Image
         className={cn(className, !loaded && "opacity-0")}
         onLoad={() => setLoaded(true)}
+        alt={alt}
         {...props}
       />
     </div>

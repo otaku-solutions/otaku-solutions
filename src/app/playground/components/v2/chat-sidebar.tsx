@@ -13,7 +13,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -132,7 +132,7 @@ const SidebarContent: React.FC<
       const data = await response.json();
 
       // Convert date strings back to Date objects
-      const conversationsWithDates = data.conversations.map((conv: any) => ({
+      const conversationsWithDates = data.conversations.map((conv: Omit<Conversation, 'createdAt' | 'updatedAt'> & { createdAt: string; updatedAt: string }) => ({
         ...conv,
         createdAt: new Date(conv.createdAt),
         updatedAt: new Date(conv.updatedAt),
@@ -153,6 +153,7 @@ const SidebarContent: React.FC<
    */
   useEffect(() => {
     fetchConversations();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
   /**

@@ -35,24 +35,24 @@ import { useMode } from "@/contexts/mode-context";
 // Simplified loading state - clean fade instead of glow
 function DemoLoadingState({ label }: { label: string }) {
   return (
-    <div className="min-h-[400px] sm:min-h-[500px] md:min-h-[550px] flex flex-col items-center justify-center bg-black">
+    <div className="min-h-[400px] sm:min-h-[500px] md:min-h-[550px] flex flex-col items-center justify-center bg-background">
       {/* Simple loading dots */}
       <div className="flex items-center gap-1.5 mb-3">
         <div
-          className="w-1.5 h-1.5 rounded-full bg-white/40 animate-pulse"
+          className="w-1.5 h-1.5 rounded-full bg-foreground/40 animate-pulse"
           style={{ animationDelay: "0ms", animationDuration: "1s" }}
         />
         <div
-          className="w-1.5 h-1.5 rounded-full bg-white/40 animate-pulse"
+          className="w-1.5 h-1.5 rounded-full bg-foreground/40 animate-pulse"
           style={{ animationDelay: "200ms", animationDuration: "1s" }}
         />
         <div
-          className="w-1.5 h-1.5 rounded-full bg-white/40 animate-pulse"
+          className="w-1.5 h-1.5 rounded-full bg-foreground/40 animate-pulse"
           style={{ animationDelay: "400ms", animationDuration: "1s" }}
         />
       </div>
       {/* Minimal text */}
-      <span className="text-white/40 text-sm">{label}</span>
+      <span className="text-foreground/40 text-sm">{label}</span>
     </div>
   );
 }
@@ -412,36 +412,37 @@ interface BentoCardProps {
   option: typeof dashboardOptions[0] | typeof workflowOptions[0];
   onClick: () => void;
   size?: "large" | "small";
+  description?: string;
 }
 
-function BentoCard({ option, onClick, size = "small" }: BentoCardProps) {
+function BentoCard({ option, onClick, size = "small", description }: BentoCardProps) {
   const Icon = option.icon;
 
   return (
     <button
       onClick={onClick}
       className={cn(
-        "group relative text-left p-5 rounded-xl bg-[#0a0a0a] border border-white/5 transition-all duration-200 hover:bg-[#111111] hover:border-white/10",
+        "group relative text-left p-5 rounded-xl bg-card border border-border transition-all duration-200 hover:bg-muted hover:border-foreground/10",
         size === "large" && "p-6"
       )}
     >
       <div className="flex items-start gap-3">
-        <div className="shrink-0 w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center">
-          <Icon className="w-4 h-4 text-white/60" />
+        <div className="shrink-0 w-9 h-9 rounded-lg bg-muted flex items-center justify-center">
+          <Icon className="w-4 h-4 text-muted-foreground" />
         </div>
         <div className="min-w-0 flex-1">
-          <h4 className="font-medium text-white text-sm mb-1">
+          <h4 className="font-medium text-foreground text-sm mb-1">
             {option.name}
           </h4>
-          <p className="text-xs text-white/40 line-clamp-2">
-            {option.description}
+          <p className="text-xs text-muted-foreground line-clamp-2">
+            {description || option.description}
           </p>
         </div>
       </div>
 
       {/* Minimal hover indicator */}
       <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-        <Play className="w-3.5 h-3.5 text-white/40" />
+        <Play className="w-3.5 h-3.5 text-muted-foreground" />
       </div>
     </button>
   );
@@ -460,12 +461,152 @@ export function InteractiveDemos() {
   const [selectedWorkflow, setSelectedWorkflow] = useState<string | null>(null);
   const [selectedVoice, setSelectedVoice] = useState<string | null>(null);
 
-  // Mode-specific intro text
+  // Mode-specific content
   const modeIntroText = {
     educate: "See what you'll learn to build in our hands-on courses",
     consult: "Interactive examples of what we can help you implement",
     build: "Production-ready components we can deliver for your team"
   };
+
+  const modeSectionTitle = {
+    educate: "What We Teach",
+    consult: "How We Consult",
+    build: "What We Build"
+  };
+
+  const modeBadgeText = {
+    educate: "CURRICULUM",
+    consult: "CONSULTING",
+    build: "SOLUTIONS"
+  };
+
+  // Mode-specific demo descriptions
+  const workflowDescriptions: Record<string, Record<string, string>> = {
+    educate: {
+      "voice-agent": "Learn to build AI voice agents from scratch",
+      "email-automation": "Master automated email workflows step by step",
+      "data-pipeline": "Understand ETL and data processing patterns",
+      "lead-qualifier": "Build AI-powered lead scoring systems",
+      "customer-support": "Create intelligent support automation",
+    },
+    consult: {
+      "voice-agent": "We help implement voice AI for your call center",
+      "email-automation": "Optimize your email operations with AI",
+      "data-pipeline": "Streamline your data infrastructure",
+      "lead-qualifier": "Improve lead quality and conversion rates",
+      "customer-support": "Reduce support costs with AI triage",
+    },
+    build: {
+      "voice-agent": "Production-ready voice agent for your team",
+      "email-automation": "Custom email automation solution",
+      "data-pipeline": "Scalable data processing pipeline",
+      "lead-qualifier": "Enterprise lead qualification system",
+      "customer-support": "Full-service AI support platform",
+    },
+  };
+
+  const dashboardDescriptions: Record<string, Record<string, string>> = {
+    educate: {
+      "overview": "Learn dashboard design fundamentals",
+      "voice-agent": "Understand call analytics dashboards",
+      "content-hub": "Build content management interfaces",
+      "analytics": "Master data visualization techniques",
+      "crm": "Create sales pipeline dashboards",
+      "sales": "Design e-commerce analytics views",
+    },
+    consult: {
+      "overview": "Audit and optimize your current dashboards",
+      "voice-agent": "Track voice AI performance metrics",
+      "content-hub": "Improve content team productivity",
+      "analytics": "Get actionable insights from your data",
+      "crm": "Optimize your sales process visibility",
+      "sales": "Increase revenue with better tracking",
+    },
+    build: {
+      "overview": "Custom analytics dashboard for your KPIs",
+      "voice-agent": "Real-time call center monitoring",
+      "content-hub": "Enterprise content management system",
+      "analytics": "Advanced BI dashboard with AI insights",
+      "crm": "Tailored CRM dashboard for your workflow",
+      "sales": "Complete e-commerce analytics suite",
+    },
+  };
+
+  const agentDescriptions: Record<string, Record<string, string>> = {
+    educate: {
+      "general": "Learn multi-agent orchestration patterns",
+      "research-project": "Build research automation workflows",
+      "code-review": "Create AI-powered code review systems",
+      "content-hub": "Master AI content generation tools",
+    },
+    consult: {
+      "general": "Evaluate AI agents for your use case",
+      "research-project": "Automate competitive research",
+      "code-review": "Improve code quality with AI review",
+      "content-hub": "Scale content creation with AI",
+    },
+    build: {
+      "general": "Custom multi-agent system for your team",
+      "research-project": "Enterprise research automation",
+      "code-review": "Production code review pipeline",
+      "content-hub": "AI content factory for your brand",
+    },
+  };
+
+  const voiceDescriptions: Record<string, Record<string, string>> = {
+    educate: {
+      "customer-support": "Learn AI voice agent fundamentals",
+      "sales-assistant": "Build sales conversation AI",
+      "appointment-booking": "Create scheduling voice bots",
+      "technical-support": "Design technical support flows",
+    },
+    consult: {
+      "customer-support": "Reduce call center costs with AI",
+      "sales-assistant": "Increase sales team efficiency",
+      "appointment-booking": "Automate appointment scheduling",
+      "technical-support": "First-line technical triage",
+    },
+    build: {
+      "customer-support": "24/7 AI customer support agent",
+      "sales-assistant": "Outbound sales AI assistant",
+      "appointment-booking": "Full scheduling automation",
+      "technical-support": "Intelligent tech support system",
+    },
+  };
+
+  const adminDescriptions: Record<string, Record<string, string>> = {
+    educate: {
+      "user-management": "Learn role-based access patterns",
+      "system-settings": "Understand config management",
+      "billing-admin": "Build subscription billing UIs",
+      "content-moderation": "Create moderation workflows",
+      "api-developer": "Design developer portals",
+      "support-tickets": "Build helpdesk systems",
+    },
+    consult: {
+      "user-management": "Optimize team permissions",
+      "system-settings": "Audit your integrations",
+      "billing-admin": "Improve billing operations",
+      "content-moderation": "Scale content review process",
+      "api-developer": "Better developer experience",
+      "support-tickets": "Streamline support workflow",
+    },
+    build: {
+      "user-management": "Enterprise user management system",
+      "system-settings": "Custom admin configuration panel",
+      "billing-admin": "Full billing administration suite",
+      "content-moderation": "AI-powered moderation platform",
+      "api-developer": "Complete developer portal",
+      "support-tickets": "Integrated helpdesk solution",
+    },
+  };
+
+  // Helper to get description based on mode
+  const getDescription = (
+    descriptions: Record<string, Record<string, string>>,
+    id: string,
+    fallback: string
+  ) => descriptions[mode]?.[id] || fallback;
 
   // Reset selection when tab changes
   const handleTabChange = (value: string) => {
@@ -478,14 +619,24 @@ export function InteractiveDemos() {
   };
 
   useEffect(() => {
+    // Make content visible immediately
+    const headerItems = headerRef.current?.querySelectorAll(".header-item");
+    const content = contentRef.current;
+
+    if (headerItems) {
+      headerItems.forEach(el => (el as HTMLElement).style.opacity = "1");
+    }
+    if (content) {
+      content.style.opacity = "1";
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            // Simple fade animations
+            // Simple entrance animations (no opacity change)
             anime({
               targets: headerRef.current?.querySelectorAll(".header-item"),
-              opacity: [0, 1],
               translateY: [10, 0],
               delay: anime.stagger(80),
               duration: 400,
@@ -494,7 +645,6 @@ export function InteractiveDemos() {
 
             anime({
               targets: contentRef.current,
-              opacity: [0, 1],
               translateY: [20, 0],
               duration: 600,
               delay: 200,
@@ -532,24 +682,24 @@ export function InteractiveDemos() {
     <section
       ref={sectionRef}
       id="demos"
-      className="py-32 relative overflow-hidden bg-black"
+      className="py-32 relative overflow-hidden"
     >
       <Container size="xl" className="relative z-10">
         {/* Header */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-16">
           <Badge
             variant="outline"
-            className="header-item mb-6 opacity-0 text-xs border-white/10 text-white/60 bg-white/5"
+            className="header-item mb-6 opacity-0 text-xs border-border text-muted-foreground bg-foreground/5"
           >
             <Play className="w-3 h-3 mr-1.5" />
-            LIVE DEMOS
+            {modeBadgeText[mode]}
           </Badge>
 
-          <h2 className="header-item text-5xl sm:text-6xl font-bold text-white mb-6 opacity-0">
-            Experience Our Solutions
+          <h2 className="header-item text-5xl sm:text-6xl font-bold text-foreground mb-6 opacity-0">
+            {modeSectionTitle[mode]}
           </h2>
 
-          <p className="header-item text-lg text-white/60 opacity-0 max-w-2xl mx-auto">
+          <p className="header-item text-lg text-muted-foreground opacity-0 max-w-2xl mx-auto">
             {modeIntroText[mode]}
           </p>
         </div>
@@ -557,7 +707,7 @@ export function InteractiveDemos() {
         {/* Content */}
         <div
           ref={contentRef}
-          className="opacity-0 rounded-2xl bg-[#0a0a0a] border border-white/10 overflow-hidden"
+          className="opacity-0 rounded-2xl bg-card border border-border overflow-hidden"
         >
           <Tabs
             value={activeTab}
@@ -565,7 +715,7 @@ export function InteractiveDemos() {
             className="w-full gap-0"
           >
             {/* Tab Navigation */}
-            <div className="flex items-center justify-center px-4 py-4 bg-black/50 border-b border-white/5 relative z-50">
+            <div className="flex items-center justify-center px-4 py-4 bg-background/50 border-b border-border relative z-50">
               {isViewingDemo ? (
                 /* When viewing a demo: show back button and demo name */
                 <div className={cn(
@@ -582,14 +732,14 @@ export function InteractiveDemos() {
                       setSelectedWorkflow(null);
                       setSelectedVoice(null);
                     }}
-                    className="bg-white/5 text-white border-white/10 hover:bg-white/10 hover:border-white/20 shrink-0"
+                    className="bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 shrink-0"
                   >
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     <span className="hidden sm:inline">Back to showcase</span>
                     <span className="sm:hidden">Back</span>
                   </Button>
 
-                  <span className="text-sm font-medium text-white/80 truncate">
+                  <span className="text-sm font-medium text-foreground/80 truncate">
                     {selectedDashboard
                       ? dashboardOptions.find((d) => d.id === selectedDashboard)?.name + " Dashboard"
                       : selectedAdminDashboard
@@ -611,60 +761,35 @@ export function InteractiveDemos() {
                 <TabsList className="bg-transparent p-0 h-auto gap-2">
                   <TabsTrigger
                     value="workflows"
-                    className={cn(
-                      "flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border",
-                      activeTab === "workflows"
-                        ? "bg-white text-black border-white"
-                        : "bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white/80"
-                    )}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
                   >
                     <GitBranch className="w-4 h-4" />
                     <span className="hidden sm:inline">Workflows</span>
                   </TabsTrigger>
                   <TabsTrigger
                     value="dashboards"
-                    className={cn(
-                      "flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border",
-                      activeTab === "dashboards"
-                        ? "bg-white text-black border-white"
-                        : "bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white/80"
-                    )}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
                   >
                     <BarChart3 className="w-4 h-4" />
                     <span className="hidden sm:inline">Dashboards</span>
                   </TabsTrigger>
                   <TabsTrigger
                     value="agents"
-                    className={cn(
-                      "flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border",
-                      activeTab === "agents"
-                        ? "bg-white text-black border-white"
-                        : "bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white/80"
-                    )}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
                   >
                     <Bot className="w-4 h-4" />
                     <span className="hidden sm:inline">Agents</span>
                   </TabsTrigger>
                   <TabsTrigger
                     value="voice"
-                    className={cn(
-                      "flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border",
-                      activeTab === "voice"
-                        ? "bg-white text-black border-white"
-                        : "bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white/80"
-                    )}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
                   >
                     <Phone className="w-4 h-4" />
                     <span className="hidden sm:inline">Voice AI</span>
                   </TabsTrigger>
                   <TabsTrigger
                     value="admin"
-                    className={cn(
-                      "flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border",
-                      activeTab === "admin"
-                        ? "bg-white text-black border-white"
-                        : "bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white/80"
-                    )}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
                   >
                     <Settings className="w-4 h-4" />
                     <span className="hidden sm:inline">Admin</span>
@@ -690,13 +815,14 @@ export function InteractiveDemos() {
                         option={option}
                         onClick={() => setSelectedWorkflow(option.id)}
                         size={option.featured ? "large" : "small"}
+                        description={getDescription(workflowDescriptions, option.id, option.description)}
                       />
                     ))}
                   </div>
 
                   {/* Hint */}
-                  <p className="text-center text-xs text-white/40 mt-8">
-                    Click any workflow to see it in the builder
+                  <p className="text-center text-xs text-muted-foreground mt-8">
+                    {mode === "educate" ? "Click any workflow to learn how to build it" : mode === "consult" ? "Click any workflow to see how we can help" : "Click any workflow to see our solution"}
                   </p>
                 </div>
               )}
@@ -719,13 +845,14 @@ export function InteractiveDemos() {
                         option={option}
                         onClick={() => setSelectedDashboard(option.id)}
                         size={option.featured ? "large" : "small"}
+                        description={getDescription(dashboardDescriptions, option.id, option.description)}
                       />
                     ))}
                   </div>
 
                   {/* Hint */}
-                  <p className="text-center text-xs text-white/40 mt-8">
-                    Click any dashboard to explore it interactively
+                  <p className="text-center text-xs text-muted-foreground mt-8">
+                    {mode === "educate" ? "Click any dashboard to learn the patterns" : mode === "consult" ? "Click any dashboard to see our approach" : "Click any dashboard to explore our solution"}
                   </p>
                 </div>
               )}
@@ -748,13 +875,14 @@ export function InteractiveDemos() {
                         option={option}
                         onClick={() => setSelectedAgent(option.id)}
                         size={option.featured ? "large" : "small"}
+                        description={getDescription(agentDescriptions, option.id, option.description)}
                       />
                     ))}
                   </div>
 
                   {/* Hint */}
-                  <p className="text-center text-xs text-white/40 mt-8">
-                    Click any workspace to chat with AI agents
+                  <p className="text-center text-xs text-muted-foreground mt-8">
+                    {mode === "educate" ? "Click any workspace to learn agent patterns" : mode === "consult" ? "Click any workspace to explore agent options" : "Click any workspace to see our agent solutions"}
                   </p>
                 </div>
               )}
@@ -777,13 +905,14 @@ export function InteractiveDemos() {
                         option={option}
                         onClick={() => setSelectedVoice(option.id)}
                         size={option.featured ? "large" : "small"}
+                        description={getDescription(voiceDescriptions, option.id, option.description)}
                       />
                     ))}
                   </div>
 
                   {/* Hint */}
-                  <p className="text-center text-xs text-white/40 mt-8">
-                    Click any scenario to start a voice AI demo call
+                  <p className="text-center text-xs text-muted-foreground mt-8">
+                    {mode === "educate" ? "Click any scenario to learn voice AI" : mode === "consult" ? "Click any scenario to explore voice options" : "Click any scenario to see our voice solutions"}
                   </p>
                 </div>
               )}
@@ -806,13 +935,14 @@ export function InteractiveDemos() {
                         option={option}
                         onClick={() => setSelectedAdminDashboard(option.id)}
                         size={option.featured ? "large" : "small"}
+                        description={getDescription(adminDescriptions, option.id, option.description)}
                       />
                     ))}
                   </div>
 
                   {/* Hint */}
-                  <p className="text-center text-xs text-white/40 mt-8">
-                    Click any admin panel to explore it interactively
+                  <p className="text-center text-xs text-muted-foreground mt-8">
+                    {mode === "educate" ? "Click any panel to learn admin patterns" : mode === "consult" ? "Click any panel to see our optimization approach" : "Click any panel to explore our admin solution"}
                   </p>
                 </div>
               )}

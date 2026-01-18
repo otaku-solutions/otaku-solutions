@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { confirmationId, decision, sessionId } = body as {
+    const { confirmationId, decision, sessionId: _sessionId } = body as {
       confirmationId: string;
       decision: ConfirmationDecision;
       sessionId?: string;
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
  *
  * Get user's saved tool confirmation preferences.
  */
-export async function GET(request: Request) {
+export async function GET(_request: Request) {
   try {
     // Authenticate user
     const session = await auth();

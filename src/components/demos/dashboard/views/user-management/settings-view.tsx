@@ -1,6 +1,6 @@
 "use client";
 
-import { Shield, Clock, Key, Bell } from "lucide-react";
+import { Shield, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function UserManagementSettingsView() {

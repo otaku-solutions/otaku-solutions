@@ -1,6 +1,6 @@
 "use client";
 
-import { useMode, type ViewMode } from "@/contexts/mode-context";
+import { useMode } from "@/contexts/mode-context";
 import { cn } from "@/lib/utils";
 import { BookOpen, Lightbulb, Wrench } from "lucide-react";
 

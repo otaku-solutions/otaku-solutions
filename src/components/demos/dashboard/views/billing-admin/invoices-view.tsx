@@ -2,7 +2,6 @@
 
 import { Download, Send, Search } from "lucide-react";
 import { invoices, invoiceStatusColors } from "@/lib/demo-data/billing-admin-data";
-import { Button } from "@/components/ui/button";
 
 export function InvoicesView() {
   return (

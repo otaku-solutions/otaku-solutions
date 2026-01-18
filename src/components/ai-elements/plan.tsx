@@ -135,7 +135,7 @@ export const PlanStep = ({
   children,
   ...props
 }: PlanStepProps) => {
-  const config = statusConfig[status];
+  const _config = statusConfig[status];
 
   return (
     <div

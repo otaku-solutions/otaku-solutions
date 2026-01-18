@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle, Clock, XCircle } from "lucide-react";
+import { Clock } from "lucide-react";
 import { moderators } from "@/lib/demo-data/content-moderation-data";
 
 export function ModerationUsersView() {

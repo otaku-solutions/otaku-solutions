@@ -11,7 +11,7 @@ import {
   ToolOutput,
 } from "@/components/ai-elements/tool";
 import { MessageActionsComponent } from "./message-actions";
-import { Bot, User, Sparkles, FileText, Image as ImageIcon, FileCode, FileArchive, File, Download } from "lucide-react";
+import { Bot, User, Sparkles, FileText, Image as ImageIcon, FileCode, FileArchive, File } from "lucide-react";
 import type { LLMProvider } from "../llm-selector";
 import type { ToolUIPart } from "ai";
 
@@ -68,10 +68,11 @@ export interface ChatMessage {
   agentName?: string;
 }
 
-// Get file icon based on mime type
-function getFileIcon(mimeType: string) {
-  if (mimeType.startsWith("image/")) return ImageIcon;
-  if (mimeType.startsWith("text/")) return FileText;
+// Render file icon based on mime type
+function renderFileIcon(mimeType: string) {
+  const className = "size-4";
+  if (mimeType.startsWith("image/")) return <ImageIcon className={className} />;
+  if (mimeType.startsWith("text/")) return <FileText className={className} />;
   if (
     mimeType.includes("javascript") ||
     mimeType.includes("typescript") ||
@@ -80,7 +81,7 @@ function getFileIcon(mimeType: string) {
     mimeType.includes("html") ||
     mimeType.includes("css")
   ) {
-    return FileCode;
+    return <FileCode className={className} />;
   }
   if (
     mimeType.includes("zip") ||
@@ -88,9 +89,9 @@ function getFileIcon(mimeType: string) {
     mimeType.includes("gzip") ||
     mimeType.includes("rar")
   ) {
-    return FileArchive;
+    return <FileArchive className={className} />;
   }
-  return File;
+  return <File className={className} />;
 }
 
 // Format file size
@@ -104,9 +105,6 @@ function formatFileSize(bytes: number): string {
 
 // Attachment chip component for displaying in messages
 function AttachmentChip({ attachment }: { attachment: MessageAttachment }) {
-  const FileIcon = getFileIcon(attachment.mimeType);
-  const isImage = attachment.mimeType.startsWith("image/");
-
   return (
     <a
       href={`/api/playground/upload?attachmentId=${attachment.id}`}
@@ -119,7 +117,7 @@ function AttachmentChip({ attachment }: { attachment: MessageAttachment }) {
         "text-sm text-primary-foreground"
       )}
     >
-      <FileIcon className="size-4" />
+      {renderFileIcon(attachment.mimeType)}
       <span className="truncate max-w-[150px]">{attachment.filename}</span>
       <span className="text-xs opacity-70">({formatFileSize(attachment.size)})</span>
       {attachment.sendToAI && (
@@ -176,7 +174,7 @@ export function MessageItem({ message, provider, className }: MessageItemProps) 
   const isUser = message.role === "user";
   const messageProvider = message.provider || provider;
 
-  const providerColors = {
+  const _providerColors = {
     openai: "text-emerald-400",
     anthropic: "text-orange-400",
   };

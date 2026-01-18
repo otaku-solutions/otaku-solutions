@@ -34,8 +34,8 @@ import { CALENDAR_AGENT_CONFIG } from "./calendar-agent";
 import { DRIVE_AGENT_CONFIG } from "./drive-agent";
 import { DOCS_AGENT_CONFIG } from "./docs-agent";
 import { SHEETS_AGENT_CONFIG } from "./sheets-agent";
-import { RESEARCH_AGENT_CONFIG, RESEARCH_TOOL_PREFIXES } from "./research-agent";
-import { WORKFLOW_AGENT_CONFIG, WORKFLOW_TOOL_PREFIXES } from "./workflow-agent";
+import { RESEARCH_AGENT_CONFIG } from "./research-agent";
+import { WORKFLOW_AGENT_CONFIG } from "./workflow-agent";
 
 // Re-export individual configs
 export { GMAIL_AGENT_CONFIG } from "./gmail-agent";

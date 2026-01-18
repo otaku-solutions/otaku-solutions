@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import MacOSMenuBar from "@/components/ui/mac-os-menu-bar";
-import { ModeSelector } from "@/components/mode-selector";
 
 interface NavLink {
   label: string;

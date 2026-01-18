@@ -323,11 +323,12 @@ export class MultiAgentExecutor {
     const model = getModel(this.config.llmProvider);
     const routeToAgentTool = createRouteToAgentTool();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const result = await generateText({
       model,
       system: ORCHESTRATOR_SYSTEM_PROMPT,
-      // Cast to any - AI SDK supports multimodal content but types are strict
+      // Cast for AI SDK - supports multimodal content but types are strict
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       messages: messages as any,
       tools: routeToAgentTool,
       stopWhen: stepCountIs(1),
@@ -428,11 +429,12 @@ export class MultiAgentExecutor {
     let fullResponse = "";
 
     // Stream the response
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const result = streamText({
       model,
       system: systemPrompt,
-      // Cast to any - AI SDK supports multimodal content but types are strict
+      // Cast for AI SDK - supports multimodal content but types are strict
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       messages: agentMessages as any,
       tools: agentTools as Parameters<typeof streamText>[0]["tools"],
       stopWhen: stepCountIs(5),

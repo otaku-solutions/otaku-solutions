@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { Calendar, RefreshCw, Menu } from "lucide-react";
+import { Calendar, RefreshCw } from "lucide-react";
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { OverviewSidebar, type OverviewView } from "../sidebars/overview-sidebar";

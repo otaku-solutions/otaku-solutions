@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { useMode, type ViewMode } from "@/contexts/mode-context";
 import { LearningVisual } from "@/components/hero-visuals/learning-visual";
 import { StrategyVisual } from "@/components/hero-visuals/strategy-visual";
@@ -53,7 +52,7 @@ export function Hero() {
   const VisualComponent = visualComponents[mode];
 
   return (
-    <section className="min-h-screen bg-background flex flex-col items-center justify-center p-8">
+    <section className="min-h-screen flex flex-col items-center justify-center p-8">
       <div className="max-w-7xl w-full">
         <div className="flex flex-col lg:flex-row gap-12 items-center">
           {/* Left Column: Content */}
@@ -71,7 +70,7 @@ export function Hero() {
                 <ToggleGroupItem
                   value="educate"
                   aria-label="Educate mode"
-                  className="h-14 px-8 text-base font-medium data-[state=on]:bg-primary data-[state=on]:text-white"
+                  className="h-14 px-8 text-base font-medium border border-border rounded-lg data-[state=on]:bg-primary data-[state=on]:text-white data-[state=on]:border-primary"
                 >
                   <BookOpen className="w-5 h-5 mr-2" />
                   Educate
@@ -79,7 +78,7 @@ export function Hero() {
                 <ToggleGroupItem
                   value="consult"
                   aria-label="Consult mode"
-                  className="h-14 px-8 text-base font-medium data-[state=on]:bg-primary data-[state=on]:text-white"
+                  className="h-14 px-8 text-base font-medium border border-border rounded-lg data-[state=on]:bg-primary data-[state=on]:text-white data-[state=on]:border-primary"
                 >
                   <Lightbulb className="w-5 h-5 mr-2" />
                   Consult
@@ -87,7 +86,7 @@ export function Hero() {
                 <ToggleGroupItem
                   value="build"
                   aria-label="Build mode"
-                  className="h-14 px-8 text-base font-medium data-[state=on]:bg-primary data-[state=on]:text-white"
+                  className="h-14 px-8 text-base font-medium border border-border rounded-lg data-[state=on]:bg-primary data-[state=on]:text-white data-[state=on]:border-primary"
                 >
                   <Wrench className="w-5 h-5 mr-2" />
                   Build
@@ -124,7 +123,7 @@ export function Hero() {
           <div className="flex-1 w-full max-w-lg lg:max-w-none">
             <div
               key={mode}
-              className="w-full h-[500px] lg:h-[600px] rounded-2xl bg-surface border border-border overflow-hidden animate-fade-in"
+              className="w-full h-[500px] lg:h-[600px] card-glow overflow-hidden animate-fade-in"
             >
               <VisualComponent />
             </div>

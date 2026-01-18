@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { Calendar, Download, Plus, DollarSign, CreditCard, FileText, Package, BarChart3, Settings } from "lucide-react";
+import { Calendar, Download, Plus, DollarSign, CreditCard, FileText, Package, BarChart3 } from "lucide-react";
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { BillingAdminSidebar, type BillingAdminView } from "../sidebars/billing-admin-sidebar";

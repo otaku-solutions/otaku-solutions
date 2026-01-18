@@ -35,6 +35,13 @@
   --border-light: #cbd5e1;
   --radius: 0.5rem;
 
+  /* Light mode background effects - softer glows */
+  --glow-primary: rgba(99, 102, 241, 0.15);
+  --glow-secondary: rgba(59, 130, 246, 0.12);
+  --glow-accent: rgba(236, 72, 153, 0.08);
+  --grid-line: rgba(0, 0, 0, 0.04);
+  --noise-opacity: 0.02;
+
   /* shadcn compatibility */
   --foreground: #09090b;
   --card: #ffffff;
@@ -65,16 +72,21 @@
 }
 
 .dark {
-  /* Linear-Style Minimalist Theme Color Palette */
-  --background: #000000; /* Pure Black */
-  --surface: #0f0f0f;    /* Very Subtle Gray */
-  --surface-light: #1a1a1a;
+  /* Linear-Style Near-Black Base */
+  --background: #0A0A0B;
+  --surface: #111113;
+  --surface-light: #18181B;
 
-  /* Minimal Primary (used sparingly) */
+  /* Dark mode background effects - more visible glows */
+  --glow-primary: rgba(94, 106, 210, 0.25);
+  --glow-secondary: rgba(59, 130, 246, 0.18);
+  --glow-accent: rgba(236, 72, 153, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.015);
+  --noise-opacity: 0.025;
+
+  /* Primary & Accent (kept) */
   --primary: #6366f1;
   --primary-glow: rgba(99, 102, 241, 0.2);
-
-  /* Accent (used only for status indicators) */
   --accent: #22d3ee;
   --accent-glow: rgba(34, 211, 238, 0.2);
 
@@ -85,36 +97,36 @@
   --text-secondary: #a0a0a0;
   --text-muted: #737373;
 
-  /* Barely Visible Borders */
-  --border: #1a1a1a;
-  --border-light: #262626;
+  /* Glass-style borders */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.12);
 
   /* shadcn compatibility */
   --foreground: #f8fafc;
-  --card: #0f0f0f;
+  --card: rgba(255, 255, 255, 0.03);
   --card-foreground: #f8fafc;
-  --popover: #0f0f0f;
+  --popover: #111113;
   --popover-foreground: #f8fafc;
   --primary-foreground: #ffffff;
-  --secondary: #1a1a1a;
+  --secondary: #18181B;
   --secondary-foreground: #f8fafc;
-  --muted: #1a1a1a;
+  --muted: #18181B;
   --muted-foreground: #737373;
-  --accent-foreground: #000000;
-  --input: #1a1a1a;
+  --accent-foreground: #0A0A0B;
+  --input: #18181B;
   --ring: #6366f1;
   --chart-1: #6366f1;
   --chart-2: #22d3ee;
   --chart-3: #34d399;
   --chart-4: #fbbf24;
   --chart-5: #f87171;
-  --sidebar: #0f0f0f;
+  --sidebar: #111113;
   --sidebar-foreground: #f8fafc;
   --sidebar-primary: #6366f1;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1a1a1a;
+  --sidebar-accent: #18181B;
   --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: #1a1a1a;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
   --sidebar-ring: #6366f1;
 }
 
@@ -297,4 +309,61 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* ============================================
+   LINEAR-STYLE CARD EFFECTS
+   ============================================ */
+
+/* Card with subtle glow on hover - Light mode */
+.card-glow {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-glow:hover {
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.08);
+}
+
+/* Card with subtle glow on hover - Dark mode */
+.dark .card-glow {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark .card-glow:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 30px rgba(94, 106, 210, 0.12);
+}
+
+/* Gradient border card - Light mode */
+.card-gradient-border {
+  position: relative;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 12px;
+}
+
+.card-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 13px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(59, 130, 246, 0.15), rgba(236, 72, 153, 0.08));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Gradient border card - Dark mode */
+.dark .card-gradient-border {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dark .card-gradient-border::before {
+  background: linear-gradient(135deg, rgba(94, 106, 210, 0.4), rgba(59, 130, 246, 0.2), rgba(236, 72, 153, 0.1));
 }

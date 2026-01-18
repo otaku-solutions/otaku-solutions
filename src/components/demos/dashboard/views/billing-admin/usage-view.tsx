@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Database, Zap, Users } from "lucide-react";
+import { Database, Zap, Users } from "lucide-react";
 import { AreaChartWidget } from "../../widgets/area-chart-widget";
 import { BarChartWidget } from "../../widgets/bar-chart-widget";
 import {

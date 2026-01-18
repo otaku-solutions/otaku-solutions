@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { RefreshCw, Plus, Puzzle, Key, Webhook, Settings, Cog, LayoutDashboard, Activity } from "lucide-react";
+import { RefreshCw, Plus, Puzzle, Key, Webhook, Settings, Cog, Activity } from "lucide-react";
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { SystemSettingsSidebar, type SystemSettingsView } from "../sidebars/system-settings-sidebar";

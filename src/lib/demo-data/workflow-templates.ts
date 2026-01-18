@@ -10,7 +10,6 @@ import {
   MessageSquare,
   Bell,
   Phone,
-  FileText,
   Users,
   type LucideIcon } from "lucide-react";
 import type { WorkflowNode, WorkflowEdge } from "./workflow";

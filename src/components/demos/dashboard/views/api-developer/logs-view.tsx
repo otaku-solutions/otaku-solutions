@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, Filter, Download } from "lucide-react";
+import { Search, Download } from "lucide-react";
 import { requestLogs, httpStatusColors, methodColors } from "@/lib/demo-data/api-developer-data";
 import { Button } from "@/components/ui/button";
 

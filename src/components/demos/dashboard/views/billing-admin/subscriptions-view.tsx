@@ -2,7 +2,6 @@
 
 import { MoreHorizontal, ArrowUp, Pause, XCircle } from "lucide-react";
 import { subscriptions, subscriptionStatusColors, planColors } from "@/lib/demo-data/billing-admin-data";
-import { Button } from "@/components/ui/button";
 
 export function SubscriptionsView() {
   return (

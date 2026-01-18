@@ -20,7 +20,7 @@ import { ExecutionPanel } from "./execution-panel";
 import {
   exampleWorkflow,
   simulateExecution as _simulateExecution,
-  nodeTypes as availableNodeTypes,
+  nodeTypes as _availableNodeTypes,
   type NodeType as _NodeType,
   type ExecutionLog,
   getNodeTypeFromLabel,

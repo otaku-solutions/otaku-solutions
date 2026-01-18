@@ -48,7 +48,7 @@ function mapStatus(status: PlanStepStatus): PlanStatus {
 }
 
 export function PlanDisplay({
-  planId,
+  planId: _planId,
   title,
   status,
   steps,

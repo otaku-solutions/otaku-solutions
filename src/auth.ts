@@ -24,7 +24,7 @@ declare module "next-auth" {
 }
 
 // Extended JWT type for token handling
-interface ExtendedJWT {
+interface _ExtendedJWT {
   accessToken?: string;
   refreshToken?: string;
   accessTokenExpires?: number;

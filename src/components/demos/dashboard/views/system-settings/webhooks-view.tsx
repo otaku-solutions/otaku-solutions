@@ -1,6 +1,6 @@
 "use client";
 
-import { Webhook, Plus, Edit, Trash2 } from "lucide-react";
+import { Plus, Edit, Trash2 } from "lucide-react";
 import { webhooks, webhookStatusColors } from "@/lib/demo-data/system-settings-data";
 import { Button } from "@/components/ui/button";
 

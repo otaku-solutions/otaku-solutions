@@ -357,7 +357,7 @@ export function TrainingTerminal() {
       {/* Module List */}
       <div className="flex-1 flex flex-col gap-1">
         {modules.map((module) => {
-          const Icon = module.icon;
+          const _Icon = module.icon;
           const isCompleted = module.status === "completed";
           const isInProgress = module.status === "in-progress";
           const isLocked = module.status === "locked";

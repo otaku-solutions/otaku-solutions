@@ -10,7 +10,6 @@ import {
   CheckCircleIcon,
   ChevronDownIcon,
   CircleIcon,
-  FileIcon,
   LoaderIcon,
   XCircleIcon,
 } from "lucide-react";

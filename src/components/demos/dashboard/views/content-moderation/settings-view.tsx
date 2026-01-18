@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, Filter, AlertTriangle, ArrowUp } from "lucide-react";
+import { Bot, Filter, ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function ModerationSettingsView() {

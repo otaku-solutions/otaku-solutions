@@ -2,9 +2,7 @@ import { prisma } from "@/lib/prisma";
 import type {
   ConfirmationDecision,
   ConfirmationRequiredEvent,
-  ConfirmationResolvedEvent,
   ToolRiskLevel,
-  createEvent,
 } from "../types/stream-events";
 
 /**
