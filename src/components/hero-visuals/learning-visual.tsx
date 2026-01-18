@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import anime from "animejs";
 import { BookOpen, Code, Zap, Award, TrendingUp, Terminal } from "lucide-react";
-import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -188,15 +187,28 @@ function DesktopLearningVisual() {
       easing: "easeOutCubic",
     });
 
-    // Animate progress bars with stagger
-    const progressBars = containerRef.current.querySelectorAll(".skill-progress");
+    // Animate progress cards with stagger
+    const progressCards = containerRef.current.querySelectorAll(".skill-progress");
     anime({
-      targets: progressBars,
+      targets: progressCards,
       opacity: [0, 1],
       translateY: [15, 0],
       delay: anime.stagger(80, { start: 200 }),
       duration: 400,
       easing: "easeOutCubic",
+    });
+
+    // Animate progress bar fills from 0 to their values
+    const progressBarFills = containerRef.current.querySelectorAll(".progress-bar-fill");
+    progressBarFills.forEach((bar, index) => {
+      const targetWidth = bar.getAttribute("data-value") || "0";
+      anime({
+        targets: bar,
+        width: ["0%", `${targetWidth}%`],
+        delay: 400 + (index * 100),
+        duration: 600,
+        easing: "easeOutCubic",
+      });
     });
 
     // Animate achievement cards
@@ -273,7 +285,13 @@ function DesktopLearningVisual() {
                   {skill.progress}%
                 </span>
               </div>
-              <Progress value={skill.progress} className="h-1.5 sm:h-2" />
+              <div className="h-1.5 sm:h-2 rounded-full bg-border overflow-hidden">
+                <div
+                  className="progress-bar-fill h-full rounded-full bg-primary"
+                  data-value={skill.progress}
+                  style={{ width: 0 }}
+                />
+              </div>
             </div>
           );
         })}
