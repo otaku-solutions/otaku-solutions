@@ -194,7 +194,7 @@ function DesktopBuildingVisual() {
       className="w-full h-full flex flex-col justify-between p-4 sm:p-5 lg:p-6"
     >
       {/* Header */}
-      <div className="build-header flex items-center justify-between">
+      <div className="build-header flex items-center justify-between opacity-0">
         <h3 className="text-sm font-semibold text-text-primary">
           Production Build Pipeline
         </h3>
@@ -205,7 +205,7 @@ function DesktopBuildingVisual() {
       </div>
 
       {/* Terminal Window */}
-      <div className="terminal-window flex-1 my-4 rounded-xl bg-[#0a0a0a] border border-border overflow-hidden">
+      <div className="terminal-window flex-1 my-4 rounded-xl bg-[#0a0a0a] border border-border overflow-hidden opacity-0">
         {/* Terminal header */}
         <div className="flex items-center gap-2 px-4 py-2.5 bg-surface border-b border-border">
           <div className="flex gap-1.5">
@@ -222,7 +222,7 @@ function DesktopBuildingVisual() {
         {/* Terminal content */}
         <div className="p-4 font-mono text-left space-y-2 overflow-y-auto max-h-[320px]">
           {desktopTerminalCommands.map((cmd, i) => (
-            <div key={i} className="terminal-line space-y-0.5">
+            <div key={i} className="terminal-line space-y-0.5 opacity-0">
               {cmd.status === "complete" ? (
                 <div className="text-success text-sm font-medium">{cmd.output}</div>
               ) : (
@@ -241,7 +241,7 @@ function DesktopBuildingVisual() {
       </div>
 
       {/* Tech Stack */}
-      <div className="tech-stack flex items-center justify-between p-3 rounded-xl bg-surface border border-border">
+      <div className="tech-stack flex items-center justify-between p-3 rounded-xl bg-surface border border-border opacity-0">
         <span className="text-sm font-medium text-text-primary">
           Tech Stack:
         </span>
@@ -264,7 +264,7 @@ function DesktopBuildingVisual() {
       </div>
 
       {/* Speed Indicator */}
-      <div className="speed-indicator flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20 mt-3">
+      <div className="speed-indicator flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20 mt-3 opacity-0">
         <div className="flex items-center gap-2 flex-1">
           <Zap className="w-4 h-4 text-primary shrink-0" />
           <span className="text-sm font-medium text-text-primary">

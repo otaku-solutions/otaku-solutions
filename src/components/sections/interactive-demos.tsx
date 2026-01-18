@@ -693,11 +693,11 @@ export function InteractiveDemos() {
     <section
       ref={sectionRef}
       id="demos"
-      className="py-32 relative overflow-hidden"
+      className="py-20 sm:py-24 relative overflow-hidden border-t border-border/50"
     >
       <Container size="xl" className="relative z-10">
         {/* Header */}
-        <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-16">
+        <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-10">
           <Badge
             variant="outline"
             className="header-item mb-6 opacity-0 text-xs border-border text-muted-foreground bg-foreground/5"

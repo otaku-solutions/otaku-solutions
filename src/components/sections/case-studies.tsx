@@ -130,12 +130,12 @@ export function CaseStudies() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="work" className="py-40 relative">
+    <section ref={sectionRef} id="work" className="py-20 sm:py-24 relative border-t border-border/50">
       <Container className="relative z-10">
         {/* Section Header - minimal */}
         <div
           ref={headerRef}
-          className="text-center max-w-3xl mx-auto mb-20"
+          className="text-center max-w-3xl mx-auto mb-12"
         >
           <h2 className="header-item text-5xl sm:text-6xl font-bold text-foreground mb-6 opacity-0">
             Case Studies

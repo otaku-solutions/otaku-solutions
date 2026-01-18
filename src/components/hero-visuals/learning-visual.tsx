@@ -229,14 +229,14 @@ function DesktopLearningVisual() {
       className="w-full h-full flex flex-col justify-between p-4 sm:p-5 lg:p-6"
     >
       {/* Header with Trophy */}
-      <div className="visual-header flex items-center justify-between">
+      <div className="visual-header flex items-center justify-between opacity-0">
         <div>
           <h3 className="text-base sm:text-lg font-semibold text-text-primary">
             Your Learning Journey
           </h3>
           <p className="text-xs sm:text-sm text-text-muted">Keep up the great work!</p>
         </div>
-        <div className="trophy-icon w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+        <div className="trophy-icon w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center opacity-0">
           <Award className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
         </div>
       </div>
@@ -248,7 +248,7 @@ function DesktopLearningVisual() {
           return (
             <div
               key={skill.name}
-              className="skill-progress p-3 sm:p-4 rounded-xl bg-surface border border-border"
+              className="skill-progress p-3 sm:p-4 rounded-xl bg-surface border border-border opacity-0"
             >
               <div className="flex items-center justify-between mb-2 sm:mb-3">
                 <div className="flex items-center gap-2 sm:gap-3">
@@ -284,7 +284,7 @@ function DesktopLearningVisual() {
         {achievements.map((achievement) => (
           <div
             key={achievement.label}
-            className="achievement-card p-2 sm:p-3 rounded-xl bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/10 text-center"
+            className="achievement-card p-2 sm:p-3 rounded-xl bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/10 text-center opacity-0"
           >
             <div className="text-lg sm:text-2xl font-bold text-primary mb-0.5 sm:mb-1">
               {achievement.value}
@@ -297,7 +297,7 @@ function DesktopLearningVisual() {
       </div>
 
       {/* Growth Indicator */}
-      <div className="growth-indicator flex items-center gap-2 text-xs sm:text-sm text-success p-2 sm:p-3 rounded-lg bg-success/5 border border-success/20">
+      <div className="growth-indicator flex items-center gap-2 text-xs sm:text-sm text-success p-2 sm:p-3 rounded-lg bg-success/5 border border-success/20 opacity-0">
         <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
         <span className="font-medium">+23% improvement this month</span>
       </div>

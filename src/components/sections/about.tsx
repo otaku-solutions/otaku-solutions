@@ -162,10 +162,10 @@ export function About() {
   }, [content]);
 
   return (
-    <section ref={sectionRef} id="about" className="py-40 relative">
+    <section ref={sectionRef} id="about" className="py-20 sm:py-24 relative border-t border-border/50">
       <Container className="relative z-10">
         {/* Badge + Header */}
-        <div ref={contentRef} className="max-w-4xl mx-auto text-center mb-16">
+        <div ref={contentRef} className="max-w-4xl mx-auto text-center mb-10">
           <Badge
             variant="outline"
             className="content-item mb-6 opacity-0 text-xs border-border text-muted-foreground bg-foreground/5"
@@ -193,7 +193,7 @@ export function About() {
         </div>
 
         {/* Lottie Animation */}
-        <div ref={lottieRef} className="mx-auto mb-16 text-center px-4">
+        <div ref={lottieRef} className="mx-auto mb-10 text-center px-4">
           <div className="w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] md:w-[450px] md:h-[450px] mx-auto">
             <DotLottieReact
               src={extras.lottie}

@@ -66,11 +66,11 @@ export function Integrations() {
     <section
       ref={sectionRef}
       id="integrations"
-      className="py-40 relative"
+      className="py-20 sm:py-24 relative border-t border-border/50"
     >
       <Container className="relative z-10">
         {/* Section Header - minimal */}
-        <div ref={titleRef} className="text-center mb-12 sm:mb-16 md:mb-20 px-4">
+        <div ref={titleRef} className="text-center mb-10 sm:mb-12 px-4">
           <h2 className="title-item text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 sm:mb-6 opacity-0 animate-[fade-in_0.5s_ease-out_forwards]">
             Powerful Integrations
           </h2>

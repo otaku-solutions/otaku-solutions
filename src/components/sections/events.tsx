@@ -48,7 +48,7 @@ export function Events() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="events" className="py-24 sm:py-32 md:py-40 relative">
+    <section ref={sectionRef} id="events" className="py-20 sm:py-24 relative border-t border-border/50">
       <Container className="relative z-10">
         {/* Section Header */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-12">
