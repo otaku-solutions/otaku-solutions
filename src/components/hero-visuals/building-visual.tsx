@@ -8,14 +8,9 @@ import {
   Box,
   Zap,
   CheckCircle2,
-  GitCommit,
-  Rocket,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const codeSnippet = `function buildComponent() {
-  return <Button />
-}`;
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const techStack = [
   { name: "React", icon: Code2, color: "text-accent" },
@@ -23,172 +18,240 @@ const techStack = [
   { name: "Tailwind", icon: Box, color: "text-success" },
 ];
 
-const commits = [
-  { message: "feat: Add authentication", time: "2m ago", status: "deployed" },
-  { message: "fix: Update API endpoints", time: "15m ago", status: "deployed" },
-  { message: "feat: Dashboard UI", time: "1h ago", status: "deployed" },
+// Terminal commands for build animation
+const terminalCommands = [
+  { command: "Setting up frontend", status: "success" },
+  { command: "Adding authentication", status: "success" },
+  { command: "Integrating Stripe", status: "success" },
+  { command: "Configuring database", status: "success" },
+  { command: "npm run build", status: "success" },
+  { command: "Deploying to prod", status: "success" },
+  { command: "✓ Live at app.io", status: "complete" },
 ];
 
-export function BuildingVisual() {
+// Mobile-specific visual - terminal style build output
+function MobileBuildingVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // Animate code block transformation
-    const codeBlock = containerRef.current.querySelector(".code-block");
+    // Simple staggered entrance animation
+    const elements = containerRef.current.querySelectorAll(".animate-item");
     anime({
-      targets: codeBlock,
+      targets: elements,
       opacity: [0, 1],
-      translateY: [20, 0],
-      duration: 600,
-      delay: 200,
-      easing: "easeOutExpo",
+      translateY: [15, 0],
+      delay: anime.stagger(80),
+      duration: 400,
+      easing: "easeOutCubic",
     });
 
-    // Animate code lines typing effect
-    const codeLines = containerRef.current.querySelectorAll(".code-line");
+    // Animate terminal lines with typewriter effect delay
+    const terminalLines = containerRef.current.querySelectorAll(".terminal-line");
     anime({
-      targets: codeLines,
+      targets: terminalLines,
       opacity: [0, 1],
       translateX: [-10, 0],
-      delay: anime.stagger(100, { start: 400 }),
-      duration: 400,
-      easing: "easeOutQuad",
-    });
-
-    // Animate arrow transformation
-    const arrow = containerRef.current.querySelector(".transform-arrow");
-    anime({
-      targets: arrow,
-      opacity: [0, 1],
-      scale: [0.8, 1],
-      delay: 800,
-      duration: 400,
-      easing: "easeOutBack",
-    });
-
-    // Pulse animation for arrow
-    anime({
-      targets: arrow,
-      scale: [1, 1.2, 1],
-      duration: 1500,
-      delay: 1200,
-      loop: true,
-      easing: "easeInOutQuad",
-    });
-
-    // Animate component result
-    const component = containerRef.current.querySelector(".component-result");
-    anime({
-      targets: component,
-      opacity: [0, 1],
-      scale: [0.9, 1],
-      delay: 1000,
-      duration: 600,
-      easing: "easeOutElastic(1, .6)",
-    });
-
-    // Animate tech stack
-    const techIcons = containerRef.current.querySelectorAll(".tech-icon");
-    anime({
-      targets: techIcons,
-      opacity: [0, 1],
-      scale: [0, 1],
-      rotate: [0, 360],
-      delay: anime.stagger(100, { start: 1200 }),
-      duration: 600,
-      easing: "easeOutBack",
-    });
-
-    // Animate commits
-    const commitItems = containerRef.current.querySelectorAll(".commit-item");
-    anime({
-      targets: commitItems,
-      opacity: [0, 1],
-      translateX: [-20, 0],
-      delay: anime.stagger(100, { start: 1400 }),
-      duration: 500,
-      easing: "easeOutQuad",
-    });
-
-    // Rocket pulse
-    const rocket = containerRef.current.querySelector(".rocket-icon");
-    anime({
-      targets: rocket,
-      translateY: [0, -3, 0],
-      duration: 2000,
-      delay: 1800,
-      loop: true,
-      easing: "easeInOutQuad",
+      delay: anime.stagger(150, { start: 400 }),
+      duration: 300,
+      easing: "easeOutCubic",
     });
   }, []);
 
   return (
     <div
       ref={containerRef}
-      className="w-full h-full flex flex-col gap-6 p-6 lg:p-8"
+      className="w-full h-full flex flex-col items-center justify-center p-5 text-center"
     >
-      {/* Code to Component Transformation */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-text-primary">
-            Production-Ready Components
-          </h3>
-          <div className="flex items-center gap-2 text-xs text-success font-medium">
-            <Zap className="w-3 h-3" />
-            <span>Fast Build</span>
+      {/* Big stat */}
+      <div className="animate-item text-4xl font-bold text-primary mb-1">&lt;4 weeks</div>
+      <div className="animate-item text-sm text-text-muted mb-5">To Production</div>
+
+      {/* Terminal window */}
+      <div className="animate-item w-full max-w-[260px] rounded-lg bg-[#0d0d0d] border border-border overflow-hidden mb-5">
+        {/* Terminal header */}
+        <div className="flex items-center gap-1.5 px-3 py-2 bg-surface border-b border-border">
+          <div className="w-2 h-2 rounded-full bg-destructive/60" />
+          <div className="w-2 h-2 rounded-full bg-yellow-500/60" />
+          <div className="w-2 h-2 rounded-full bg-success/60" />
+          <span className="ml-2 text-[10px] text-text-muted font-mono">terminal</span>
+        </div>
+        {/* Terminal content */}
+        <div className="p-3 font-mono text-left space-y-1.5">
+          {terminalCommands.map((cmd, i) => (
+            <div key={i} className="terminal-line flex items-center gap-2 text-[11px]">
+              {cmd.status === "complete" ? (
+                <span className="text-success">{cmd.command}</span>
+              ) : (
+                <>
+                  <span className="text-text-muted">$</span>
+                  <span className="text-accent">{cmd.command}</span>
+                  <CheckCircle2 className="w-3 h-3 text-success ml-auto shrink-0" />
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Tech stack badges */}
+      <div className="animate-item flex gap-2">
+        {techStack.map((tech) => {
+          const Icon = tech.icon;
+          return (
+            <span
+              key={tech.name}
+              className="px-3 py-1.5 rounded-full bg-surface border border-border flex items-center gap-1.5"
+            >
+              <Icon className={cn("w-4 h-4", tech.color)} />
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// Desktop terminal commands - more detailed
+const desktopTerminalCommands = [
+  { command: "npx create-next-app@latest", output: "Creating new Next.js app...", status: "success" },
+  { command: "npm install @prisma/client", output: "Installing database ORM...", status: "success" },
+  { command: "npm install stripe", output: "Adding payment processing...", status: "success" },
+  { command: "npx prisma generate", output: "Generating Prisma client...", status: "success" },
+  { command: "npm install next-auth", output: "Setting up authentication...", status: "success" },
+  { command: "npm run build", output: "Creating optimized build...", status: "success" },
+  { command: "vercel deploy --prod", output: "Deploying to production...", status: "success" },
+  { command: "", output: "✓ Deployed to https://app.vercel.app", status: "complete" },
+];
+
+// Desktop visual - terminal style build process
+function DesktopBuildingVisual() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    // Animate header
+    const header = containerRef.current.querySelector(".build-header");
+    anime({
+      targets: header,
+      opacity: [0, 1],
+      translateY: [10, 0],
+      duration: 400,
+      easing: "easeOutCubic",
+    });
+
+    // Animate terminal window
+    const terminal = containerRef.current.querySelector(".terminal-window");
+    anime({
+      targets: terminal,
+      opacity: [0, 1],
+      translateY: [15, 0],
+      duration: 400,
+      delay: 100,
+      easing: "easeOutCubic",
+    });
+
+    // Animate terminal lines with typewriter effect
+    const terminalLines = containerRef.current.querySelectorAll(".terminal-line");
+    anime({
+      targets: terminalLines,
+      opacity: [0, 1],
+      translateX: [-10, 0],
+      delay: anime.stagger(100, { start: 300 }),
+      duration: 300,
+      easing: "easeOutCubic",
+    });
+
+    // Animate tech stack
+    const techStackEl = containerRef.current.querySelector(".tech-stack");
+    anime({
+      targets: techStackEl,
+      opacity: [0, 1],
+      translateY: [10, 0],
+      delay: 1200,
+      duration: 400,
+      easing: "easeOutCubic",
+    });
+
+    // Animate speed indicator
+    const speedIndicator = containerRef.current.querySelector(".speed-indicator");
+    anime({
+      targets: speedIndicator,
+      opacity: [0, 1],
+      translateY: [10, 0],
+      scale: [0.95, 1],
+      delay: 1400,
+      duration: 450,
+      easing: "easeOutBack",
+    });
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="w-full h-full flex flex-col justify-between p-4 sm:p-5 lg:p-6"
+    >
+      {/* Header */}
+      <div className="build-header flex items-center justify-between">
+        <h3 className="text-sm font-semibold text-text-primary">
+          Production Build Pipeline
+        </h3>
+        <div className="flex items-center gap-1.5 text-xs text-success font-medium">
+          <Zap className="w-3.5 h-3.5" />
+          <span>Fast Delivery</span>
+        </div>
+      </div>
+
+      {/* Terminal Window */}
+      <div className="terminal-window flex-1 my-4 rounded-xl bg-[#0a0a0a] border border-border overflow-hidden">
+        {/* Terminal header */}
+        <div className="flex items-center gap-2 px-4 py-2.5 bg-surface border-b border-border">
+          <div className="flex gap-1.5">
+            <div className="w-3 h-3 rounded-full bg-destructive/60" />
+            <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
+            <div className="w-3 h-3 rounded-full bg-success/60" />
+          </div>
+          <span className="ml-2 text-xs text-text-muted font-mono">~/project</span>
+          <div className="ml-auto flex items-center gap-1.5 text-xs text-success">
+            <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
+            <span>building</span>
           </div>
         </div>
-
-        <div className="flex items-center gap-4">
-          {/* Code Block */}
-          <div className="code-block opacity-0 flex-1 p-4 rounded-xl bg-surface border border-border font-mono overflow-hidden">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="flex gap-1.5">
-                <div className="w-2 h-2 rounded-full bg-destructive/60" />
-                <div className="w-2 h-2 rounded-full bg-yellow-500/60" />
-                <div className="w-2 h-2 rounded-full bg-success/60" />
-              </div>
-              <span className="text-xs text-text-muted">component.tsx</span>
+        {/* Terminal content */}
+        <div className="p-4 font-mono text-left space-y-2 overflow-y-auto max-h-[320px]">
+          {desktopTerminalCommands.map((cmd, i) => (
+            <div key={i} className="terminal-line space-y-0.5">
+              {cmd.status === "complete" ? (
+                <div className="text-success text-sm font-medium">{cmd.output}</div>
+              ) : (
+                <>
+                  <div className="flex items-center gap-2 text-sm">
+                    <span className="text-primary">❯</span>
+                    <span className="text-accent">{cmd.command}</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-success ml-auto shrink-0" />
+                  </div>
+                  <div className="text-text-muted text-xs pl-5">{cmd.output}</div>
+                </>
+              )}
             </div>
-            {codeSnippet.split("\n").map((line, i) => (
-              <div
-                key={i}
-                className="code-line opacity-0 text-xs text-accent mb-1"
-              >
-                {line}
-              </div>
-            ))}
-          </div>
-
-          {/* Transform Arrow */}
-          <div className="transform-arrow opacity-0 flex flex-col items-center gap-1">
-            <Zap className="w-6 h-6 text-primary" />
-            <span className="text-xs text-text-muted font-medium">Build</span>
-          </div>
-
-          {/* Component Result */}
-          <div className="component-result opacity-0 flex-1 p-4 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/30 flex items-center justify-center">
-            <button className="px-6 py-2 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
-              Button
-            </button>
-          </div>
+          ))}
         </div>
       </div>
 
       {/* Tech Stack */}
-      <div className="flex items-center justify-between p-4 rounded-xl bg-surface border border-border">
+      <div className="tech-stack flex items-center justify-between p-3 rounded-xl bg-surface border border-border">
         <span className="text-sm font-medium text-text-primary">
           Tech Stack:
         </span>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {techStack.map((tech) => {
             const Icon = tech.icon;
             return (
               <div
                 key={tech.name}
-                className="tech-icon opacity-0 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-light border border-border"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-light border border-border"
               >
                 <Icon className={cn("w-4 h-4", tech.color)} />
                 <span className="text-xs font-medium text-text-primary">
@@ -200,59 +263,26 @@ export function BuildingVisual() {
         </div>
       </div>
 
-      {/* Git Timeline */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-text-primary">
-            Recent Deployments
-          </h3>
-          <div className="rocket-icon flex items-center gap-1 text-xs text-primary font-medium">
-            <Rocket className="w-3 h-3" />
-            <span>Live</span>
-          </div>
-        </div>
-
-        <div className="relative space-y-2">
-          {/* Timeline line */}
-          <div className="absolute left-2 top-2 bottom-2 w-0.5 bg-primary/20" />
-
-          {commits.map((commit, index) => (
-            <div
-              key={index}
-              className="commit-item opacity-0 flex items-start gap-3 relative"
-            >
-              <div className="relative z-10 w-4 h-4 rounded-full bg-success border-2 border-success flex items-center justify-center mt-1 shrink-0">
-                <GitCommit className="w-2 h-2 text-white" />
-              </div>
-              <div className="flex-1 p-3 rounded-lg bg-surface border border-border hover:border-success/30 transition-colors">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex-1">
-                    <p className="text-sm text-text-primary font-medium mb-1">
-                      {commit.message}
-                    </p>
-                    <p className="text-xs text-text-muted">{commit.time}</p>
-                  </div>
-                  <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-success/10 text-success text-xs font-medium">
-                    <CheckCircle2 className="w-3 h-3" />
-                    <span>{commit.status}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Speed Indicator */}
-      <div className="flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20">
+      <div className="speed-indicator flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20 mt-3">
         <div className="flex items-center gap-2 flex-1">
-          <Zap className="w-4 h-4 text-primary" />
+          <Zap className="w-4 h-4 text-primary shrink-0" />
           <span className="text-sm font-medium text-text-primary">
-            Average build time:
+            Average delivery time:
           </span>
         </div>
         <span className="text-xl font-bold text-primary">&lt;4 weeks</span>
       </div>
     </div>
   );
+}
+
+export function BuildingVisual() {
+  const isMobile = useIsMobile();
+
+  if (isMobile) {
+    return <MobileBuildingVisual />;
+  }
+
+  return <DesktopBuildingVisual />;
 }

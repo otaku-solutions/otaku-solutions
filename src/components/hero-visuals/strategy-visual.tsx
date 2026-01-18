@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface ProcessStep {
   label: string;
@@ -50,21 +51,111 @@ const checklist = [
   "ROI projections validated",
 ];
 
-export function StrategyVisual() {
+// Mobile metrics for display
+const mobileMetrics = [
+  { label: "AI Audit", value: 92, color: "bg-primary" },
+  { label: "Automation Audit", value: 87, color: "bg-accent" },
+  { label: "Efficiency Gain", value: 78, color: "bg-success" },
+];
+
+// Mobile-specific visual - enhanced with multiple bars
+function MobileStrategyVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // Animate process flow
+    // Simple staggered entrance animation
+    const elements = containerRef.current.querySelectorAll(".animate-item");
+    anime({
+      targets: elements,
+      opacity: [0, 1],
+      translateY: [15, 0],
+      delay: anime.stagger(80),
+      duration: 400,
+      easing: "easeOutCubic",
+    });
+
+    // Animate progress bars from 0 to their values
+    const progressBars = containerRef.current.querySelectorAll(".progress-bar-fill");
+    progressBars.forEach((bar, index) => {
+      const targetWidth = bar.getAttribute("data-value") || "0";
+      anime({
+        targets: bar,
+        width: [`0%`, `${targetWidth}%`],
+        delay: 400 + (index * 100),
+        duration: 600,
+        easing: "easeOutCubic",
+      });
+    });
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="w-full h-full flex flex-col items-center justify-center p-6 text-center"
+    >
+      {/* Big stat */}
+      <div className="animate-item text-5xl font-bold text-primary mb-1">+84%</div>
+      <div className="animate-item text-sm text-text-muted mb-6">Avg. Improvement</div>
+
+      {/* Multiple efficiency bars */}
+      <div className="animate-item w-full max-w-[220px] space-y-3 mb-6">
+        {mobileMetrics.map((metric) => (
+          <div key={metric.label}>
+            <div className="flex items-center justify-between text-xs mb-1.5">
+              <span className="text-text-primary font-medium">{metric.label}</span>
+              <span className="text-text-primary font-bold">{metric.value}%</span>
+            </div>
+            <div className="h-2 rounded-full bg-surface border border-border overflow-hidden">
+              <div
+                className={cn("progress-bar-fill h-full rounded-full", metric.color)}
+                data-value={metric.value}
+                style={{ width: 0 }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Process step dots */}
+      <div className="animate-item flex items-center gap-3">
+        <div className="w-3 h-3 rounded-full bg-success" />
+        <div className="w-3 h-3 rounded-full bg-success" />
+        <div className="w-3 h-3 rounded-full bg-success" />
+        <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
+      </div>
+      <div className="animate-item text-xs text-text-muted mt-2">Implementation in progress</div>
+    </div>
+  );
+}
+
+// Desktop visual - detailed strategy dashboard
+function DesktopStrategyVisual() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    // Animate section header
+    const header = containerRef.current.querySelector(".section-header");
+    anime({
+      targets: header,
+      opacity: [0, 1],
+      translateY: [10, 0],
+      duration: 400,
+      easing: "easeOutCubic",
+    });
+
+    // Animate process flow steps
     const steps = containerRef.current.querySelectorAll(".process-step");
     anime({
       targets: steps,
       opacity: [0, 1],
-      translateX: [-30, 0],
-      delay: anime.stagger(200, { start: 200 }),
-      duration: 600,
-      easing: "easeOutExpo",
+      translateX: [-15, 0],
+      delay: anime.stagger(80, { start: 100 }),
+      duration: 400,
+      easing: "easeOutCubic",
     });
 
     // Animate arrows
@@ -72,20 +163,30 @@ export function StrategyVisual() {
     anime({
       targets: arrows,
       opacity: [0, 1],
-      translateX: [-10, 0],
-      delay: anime.stagger(200, { start: 400 }),
-      duration: 400,
-      easing: "easeOutQuad",
+      delay: anime.stagger(80, { start: 200 }),
+      duration: 300,
+      easing: "easeOutCubic",
     });
 
-    // Animate metrics with counter effect
+    // Animate metrics section
+    const metricsHeader = containerRef.current.querySelector(".metrics-header");
+    anime({
+      targets: metricsHeader,
+      opacity: [0, 1],
+      translateY: [10, 0],
+      delay: 450,
+      duration: 400,
+      easing: "easeOutCubic",
+    });
+
+    // Animate metric bars
     const metricBars = containerRef.current.querySelectorAll(".metric-bar");
     anime({
       targets: metricBars,
       width: ["0%", "100%"],
-      delay: anime.stagger(150, { start: 1000 }),
-      duration: 1200,
-      easing: "easeOutExpo",
+      delay: anime.stagger(100, { start: 550 }),
+      duration: 800,
+      easing: "easeOutCubic",
     });
 
     // Animate checklist items
@@ -93,68 +194,64 @@ export function StrategyVisual() {
     anime({
       targets: checkItems,
       opacity: [0, 1],
-      translateX: [-20, 0],
-      delay: anime.stagger(100, { start: 1400 }),
-      duration: 500,
-      easing: "easeOutQuad",
+      translateX: [-10, 0],
+      delay: anime.stagger(80, { start: 750 }),
+      duration: 400,
+      easing: "easeOutCubic",
     });
 
-    // Pulse animation for active step
-    const activeStep = containerRef.current.querySelector(".active-step");
+    // Final completion signal on last checklist item
+    const lastCheck = containerRef.current.querySelector(".check-item:last-child");
     anime({
-      targets: activeStep,
-      scale: [1, 1.05, 1],
-      duration: 2000,
-      delay: 1000,
-      loop: true,
-      easing: "easeInOutQuad",
+      targets: lastCheck,
+      scale: [0.95, 1],
+      delay: 1100,
+      duration: 450,
+      easing: "easeOutBack",
     });
   }, []);
 
   return (
     <div
       ref={containerRef}
-      className="w-full h-full flex flex-col gap-6 p-6 lg:p-8"
+      className="w-full h-full flex flex-col justify-between p-4 sm:p-5 lg:p-6"
     >
       {/* Process Flow */}
-      <div className="space-y-3">
-        <h3 className="text-sm font-semibold text-text-primary mb-4">
+      <div className="space-y-2">
+        <h3 className="section-header text-xs sm:text-sm font-semibold text-text-primary">
           Strategic Process
         </h3>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           {processSteps.map((step, index) => {
             const Icon = step.icon;
             const isActive = step.status === "active";
             const isCompleted = step.status === "completed";
 
             return (
-              <div key={step.label} className="flex items-center gap-2 flex-1">
+              <div key={step.label} className="flex items-center gap-1 sm:gap-2 flex-1">
                 <div
                   className={cn(
-                    "process-step opacity-0 flex-1 p-3 rounded-xl border transition-all",
-                    isActive &&
-                      "active-step bg-primary/10 border-primary shadow-lg shadow-primary/20",
+                    "process-step flex-1 p-2 sm:p-3 rounded-lg sm:rounded-xl border transition-all",
+                    isActive && "bg-primary/10 border-primary",
                     isCompleted && "bg-success/5 border-success/30",
-                    !isActive &&
-                      !isCompleted &&
-                      "bg-surface border-border opacity-50"
+                    !isActive && !isCompleted && "bg-surface border-border"
                   )}
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     <div
                       className={cn(
-                        "w-8 h-8 rounded-lg flex items-center justify-center shrink-0",
+                        "w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg flex items-center justify-center shrink-0",
                         isActive && "bg-primary/20",
                         isCompleted && "bg-success/20",
                         !isActive && !isCompleted && "bg-surface-light"
                       )}
                     >
                       {isCompleted ? (
-                        <CheckCircle2 className="w-4 h-4 text-success" />
+                        <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-success" />
                       ) : (
                         <Icon
                           className={cn(
-                            "w-4 h-4",
+                            "w-3 h-3 sm:w-4 sm:h-4",
                             isActive && "text-primary",
                             !isActive && !isCompleted && "text-text-muted"
                           )}
@@ -163,7 +260,7 @@ export function StrategyVisual() {
                     </div>
                     <span
                       className={cn(
-                        "text-xs font-medium",
+                        "text-[10px] sm:text-xs font-medium hidden sm:inline",
                         isActive && "text-primary",
                         isCompleted && "text-success",
                         !isActive && !isCompleted && "text-text-muted"
@@ -174,7 +271,7 @@ export function StrategyVisual() {
                   </div>
                 </div>
                 {index < processSteps.length - 1 && (
-                  <ArrowRight className="arrow-icon opacity-0 w-4 h-4 text-border shrink-0" />
+                  <ArrowRight className="arrow-icon w-3 h-3 sm:w-4 sm:h-4 text-border shrink-0" />
                 )}
               </div>
             );
@@ -183,44 +280,39 @@ export function StrategyVisual() {
       </div>
 
       {/* Metrics Comparison */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold text-text-primary">
+      <div className="space-y-2 sm:space-y-3">
+        <div className="metrics-header flex items-center justify-between">
+          <h3 className="text-xs sm:text-sm font-semibold text-text-primary">
             Performance Improvements
           </h3>
-          <div className="flex items-center gap-1 text-xs text-success font-medium">
+          <div className="flex items-center gap-1 text-[10px] sm:text-xs text-success font-medium">
             <TrendingUp className="w-3 h-3" />
             <span>+84% avg</span>
           </div>
         </div>
 
         {metrics.map((metric) => (
-          <div key={metric.label} className="space-y-2">
-            <div className="flex items-center justify-between text-xs">
+          <div key={metric.label} className="space-y-1.5 sm:space-y-2">
+            <div className="flex items-center justify-between text-[10px] sm:text-xs">
               <span className="text-text-primary font-medium">
                 {metric.label}
               </span>
-              <div className="flex items-center gap-3">
-                <span className="text-text-muted">Before: {metric.before}%</span>
+              <div className="flex items-center gap-2 sm:gap-3">
+                <span className="text-text-muted hidden sm:inline">Before: {metric.before}%</span>
                 <span className={cn("font-bold", metric.color)}>
-                  After: {metric.after}%
+                  {metric.after}%
                 </span>
               </div>
             </div>
-            <div className="relative h-8 rounded-lg bg-surface border border-border overflow-hidden">
-              {/* Before bar */}
-              <div
-                className="absolute top-0 left-0 h-full bg-text-muted/20"
-                style={{ width: `${metric.before}%` }}
-              />
+            <div className="relative h-6 sm:h-8 rounded-md sm:rounded-lg bg-surface border border-border overflow-hidden">
               {/* After bar (animated) */}
               <div
                 className={cn("metric-bar absolute top-0 left-0 h-full", metric.bgColor)}
                 style={{ width: `${metric.after}%` }}
               />
               {/* Value label */}
-              <div className="absolute inset-0 flex items-center justify-end pr-3">
-                <span className={cn("text-xs font-bold", metric.color)}>
+              <div className="absolute inset-0 flex items-center justify-end pr-2 sm:pr-3">
+                <span className={cn("text-[10px] sm:text-xs font-bold", metric.color)}>
                   {metric.after}%
                 </span>
               </div>
@@ -230,22 +322,32 @@ export function StrategyVisual() {
       </div>
 
       {/* Strategic Checklist */}
-      <div className="space-y-2">
-        <h3 className="text-sm font-semibold text-text-primary mb-3">
+      <div className="space-y-1.5 sm:space-y-2">
+        <h3 className="text-xs sm:text-sm font-semibold text-text-primary">
           Strategic Deliverables
         </h3>
-        <div className="space-y-2">
+        <div className="space-y-1.5 sm:space-y-2">
           {checklist.map((item, index) => (
             <div
               key={index}
-              className="check-item opacity-0 flex items-start gap-3 p-3 rounded-lg bg-surface border border-border hover:border-success/30 transition-colors"
+              className="check-item flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-md sm:rounded-lg bg-surface border border-border"
             >
-              <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
-              <span className="text-sm text-text-secondary">{item}</span>
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-success shrink-0" />
+              <span className="text-xs sm:text-sm text-text-secondary">{item}</span>
             </div>
           ))}
         </div>
       </div>
     </div>
   );
+}
+
+export function StrategyVisual() {
+  const isMobile = useIsMobile();
+
+  if (isMobile) {
+    return <MobileStrategyVisual />;
+  }
+
+  return <DesktopStrategyVisual />;
 }

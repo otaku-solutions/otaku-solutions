@@ -211,15 +211,15 @@ export function About() {
         </div>
 
         {/* Stats Row */}
-        <div ref={statsRef} className="content-item opacity-0 grid grid-cols-1 sm:grid-cols-3 gap-12 max-w-5xl mx-auto">
+        <div ref={statsRef} className="content-item opacity-0 grid grid-cols-3 gap-2 sm:gap-6 md:gap-12 max-w-5xl mx-auto px-2 sm:px-4">
           {content.stats.map((stat) => (
-            <div key={stat.label} className="text-center p-8">
+            <div key={stat.label} className="text-center p-2 sm:p-4 md:p-8">
               <div
-                className="stat-value text-6xl sm:text-7xl font-bold mb-3 counter-animate text-foreground"
+                className="stat-value text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-1 sm:mb-3 counter-animate text-foreground"
               >
                 0
               </div>
-              <div className="text-sm text-muted-foreground font-medium">{stat.label}</div>
+              <div className="text-xs sm:text-sm text-muted-foreground font-medium">{stat.label}</div>
             </div>
           ))}
         </div>

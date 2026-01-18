@@ -6,6 +6,7 @@ import { About } from "@/components/sections/about";
 import { CaseStudies } from "@/components/sections/case-studies";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Integrations } from "@/components/sections/integrations";
+import { Events } from "@/components/sections/events";
 import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
         <Integrations />
         <CaseStudies />
         <Testimonials />
+        <Events />
         <Contact />
       </main>
       <Footer />

@@ -83,13 +83,13 @@ export function Contact() {
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-12">
           <h2
             key={content.headline}
-            className="header-item text-5xl sm:text-6xl font-bold text-foreground mb-6 opacity-0"
+            className="header-item text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-6 opacity-0"
           >
             {content.headline}
           </h2>
           <p
             key={content.description}
-            className="header-item text-lg text-muted-foreground opacity-0"
+            className="header-item text-base sm:text-lg text-muted-foreground opacity-0 px-4"
           >
             {content.description}
           </p>

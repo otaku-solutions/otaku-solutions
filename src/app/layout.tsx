@@ -14,19 +14,19 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Otaku Solutions | Master Automation & AI",
+  title: "Otaku Solutions | Educating, Consulting & Building",
   description: "Learn automation and AI with expert-led training programs. Master no-code tools, AI assistants, and automation workflows to transform your productivity.",
   keywords: ["automation", "AI", "artificial intelligence", "no-code", "training", "courses", "ChatGPT", "Make", "Zapier"],
   authors: [{ name: "Otaku Solutions" }],
   openGraph: {
-    title: "Otaku Solutions | Master Automation & AI",
+    title: "Otaku Solutions | Educating, Consulting & Building",
     description: "Learn automation and AI with expert-led training. Master no-code tools and AI assistants.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Otaku Solutions | Master Automation & AI",
+    title: "Otaku Solutions | Educating, Consulting & Building",
     description: "Learn automation and AI with expert-led training. Master no-code tools and AI assistants.",
   },
 };

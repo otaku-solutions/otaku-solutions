@@ -70,13 +70,13 @@ export function Integrations() {
     >
       <Container className="relative z-10">
         {/* Section Header - minimal */}
-        <div ref={titleRef} className="text-center mb-20">
-          <h2 className="title-item text-5xl sm:text-6xl font-bold text-foreground mb-6 opacity-0">
+        <div ref={titleRef} className="text-center mb-12 sm:mb-16 md:mb-20 px-4">
+          <h2 className="title-item text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 sm:mb-6 opacity-0 animate-[fade-in_0.5s_ease-out_forwards]">
             Powerful Integrations
           </h2>
           <p
             key={mode}
-            className="title-item text-lg text-muted-foreground max-w-2xl mx-auto opacity-0"
+            className="title-item text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto opacity-0 animate-[fade-in_0.5s_ease-out_0.1s_forwards]"
           >
             {content.description}
           </p>

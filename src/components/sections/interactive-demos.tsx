@@ -17,6 +17,8 @@ import {
   Users,
   MessageSquare,
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   Bot,
   Search,
   Code,
@@ -408,6 +410,15 @@ const adminDashboardComponents: Record<AdminDashboardId, React.ComponentType> = 
   "support-tickets": SupportTicketsDashboard,
 };
 
+// Tab configuration for mobile carousel
+const tabConfig = [
+  { id: "workflows", label: "Workflows", icon: GitBranch },
+  { id: "dashboards", label: "Dashboards", icon: BarChart3 },
+  { id: "agents", label: "Agents", icon: Bot },
+  { id: "voice", label: "Voice AI", icon: Phone },
+  { id: "admin", label: "Admin", icon: Settings },
+] as const;
+
 interface BentoCardProps {
   option: typeof dashboardOptions[0] | typeof workflowOptions[0];
   onClick: () => void;
@@ -758,43 +769,60 @@ export function InteractiveDemos() {
                 </div>
               ) : (
                 /* When showing showcase: show centered tabs */
-                <TabsList className="bg-transparent p-0 h-auto gap-2">
-                  <TabsTrigger
-                    value="workflows"
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
-                  >
-                    <GitBranch className="w-4 h-4" />
-                    <span className="hidden sm:inline">Workflows</span>
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="dashboards"
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
-                  >
-                    <BarChart3 className="w-4 h-4" />
-                    <span className="hidden sm:inline">Dashboards</span>
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="agents"
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
-                  >
-                    <Bot className="w-4 h-4" />
-                    <span className="hidden sm:inline">Agents</span>
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="voice"
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
-                  >
-                    <Phone className="w-4 h-4" />
-                    <span className="hidden sm:inline">Voice AI</span>
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="admin"
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
-                  >
-                    <Settings className="w-4 h-4" />
-                    <span className="hidden sm:inline">Admin</span>
-                  </TabsTrigger>
-                </TabsList>
+                <>
+                  {/* Mobile: Carousel with arrows */}
+                  <div className="flex sm:hidden items-center gap-3 w-full justify-center">
+                    <button
+                      onClick={() => {
+                        const currentIndex = tabConfig.findIndex(t => t.id === activeTab);
+                        const prevIndex = currentIndex === 0 ? tabConfig.length - 1 : currentIndex - 1;
+                        handleTabChange(tabConfig[prevIndex].id);
+                      }}
+                      className="w-10 h-10 rounded-full bg-muted border border-border flex items-center justify-center hover:bg-muted/80 transition-colors"
+                    >
+                      <ChevronLeft className="w-5 h-5 text-foreground" />
+                    </button>
+
+                    {(() => {
+                      const currentTab = tabConfig.find(t => t.id === activeTab);
+                      const Icon = currentTab?.icon || GitBranch;
+                      return (
+                        <div className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary text-primary-foreground border border-primary min-w-[140px] justify-center">
+                          <Icon className="w-4 h-4" />
+                          <span className="text-sm font-medium">{currentTab?.label}</span>
+                        </div>
+                      );
+                    })()}
+
+                    <button
+                      onClick={() => {
+                        const currentIndex = tabConfig.findIndex(t => t.id === activeTab);
+                        const nextIndex = currentIndex === tabConfig.length - 1 ? 0 : currentIndex + 1;
+                        handleTabChange(tabConfig[nextIndex].id);
+                      }}
+                      className="w-10 h-10 rounded-full bg-muted border border-border flex items-center justify-center hover:bg-muted/80 transition-colors"
+                    >
+                      <ChevronRight className="w-5 h-5 text-foreground" />
+                    </button>
+                  </div>
+
+                  {/* Desktop: Standard tabs */}
+                  <TabsList className="bg-transparent p-0 h-auto gap-2 hidden sm:flex">
+                    {tabConfig.map((tab) => {
+                      const Icon = tab.icon;
+                      return (
+                        <TabsTrigger
+                          key={tab.id}
+                          value={tab.id}
+                          className="flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 text-sm font-medium border bg-muted text-foreground border-border hover:bg-muted/80 hover:border-foreground/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary data-[state=active]:shadow-sm"
+                        >
+                          <Icon className="w-4 h-4" />
+                          <span>{tab.label}</span>
+                        </TabsTrigger>
+                      );
+                    })}
+                  </TabsList>
+                </>
               )}
             </div>
 
