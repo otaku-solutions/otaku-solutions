@@ -111,9 +111,13 @@ export async function POST(request: NextRequest) {
 
       // Execute the workflow
       const run = await workflow.createRun();
-      // Cast input to the expected type - validation is handled by Zod in the workflow
+      // Provide defaults for optional fields to satisfy type requirements
+      const inputData = {
+        query: (input as { query: string }).query,
+        maxResults: (input as { maxResults?: number }).maxResults ?? 5,
+      };
       const result = await run.start({
-        inputData: input as { query: string; maxResults?: number },
+        inputData,
         requestContext,
       });
 

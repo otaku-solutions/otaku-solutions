@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Message, MessageContent } from "@/components/ai-elements";
 import { MessageResponse } from "@/components/ai-elements/message";
@@ -10,10 +11,36 @@ import {
   ToolInput,
   ToolOutput,
 } from "@/components/ai-elements/tool";
+import {
+  ImageWithActions,
+  ImageGallery,
+  ImageLightbox,
+} from "@/components/ai-elements/image";
+import {
+  ChainOfThought,
+  ChainOfThoughtHeader,
+  ChainOfThoughtContent,
+  ChainOfThoughtSteps,
+  ChainOfThoughtStep,
+  ChainOfThoughtSummary,
+} from "@/components/ai-elements/chain-of-thought";
+import {
+  Queue,
+  QueueHeader,
+  QueueContent,
+  QueueItems,
+  QueueItem,
+} from "@/components/ai-elements/queue";
 import { MessageActionsComponent } from "./message-actions";
 import { Bot, User, Sparkles, FileText, Image as ImageIcon, FileCode, FileArchive, File } from "lucide-react";
-import type { LLMProvider } from "../llm-selector";
+import type { LLMProvider } from "./chat-interface-v2";
 import type { ToolUIPart } from "ai";
+import {
+  detectImages,
+  detectChainOfThought,
+  detectTaskQueue,
+  type DetectedImage,
+} from "../../utils/content-detection";
 
 // Tool call interface
 export interface InlineToolCall {
@@ -131,15 +158,18 @@ function AttachmentChip({ attachment }: { attachment: MessageAttachment }) {
 
 export interface MessageItemProps {
   message: ChatMessage;
+  messageIndex: number;
   provider: LLMProvider;
+  onSaveCheckpoint?: (messageIndex: number) => void;
   className?: string;
 }
 
 // Provider avatar component
 function ProviderAvatar({ provider }: { provider: LLMProvider }) {
-  const colors = {
+  const colors: Record<LLMProvider, string> = {
     openai: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
     anthropic: "border-orange-500/30 bg-orange-500/10 text-orange-400",
+    google: "border-blue-500/30 bg-blue-500/10 text-blue-400",
   };
 
   return (
@@ -154,7 +184,10 @@ function ProviderAvatar({ provider }: { provider: LLMProvider }) {
   );
 }
 
-export function MessageItem({ message, provider, className }: MessageItemProps) {
+export function MessageItem({ message, messageIndex, provider, onSaveCheckpoint, className }: MessageItemProps) {
+  // State for image lightbox
+  const [lightboxImage, setLightboxImage] = useState<DetectedImage | null>(null);
+
   // Handle handoff banner messages
   if (message.role === "system" && message.isHandoff) {
     return (
@@ -174,9 +207,15 @@ export function MessageItem({ message, provider, className }: MessageItemProps) 
   const isUser = message.role === "user";
   const messageProvider = message.provider || provider;
 
-  const _providerColors = {
+  // Detect special content patterns in assistant messages
+  const detectedImages = !isUser && message.content ? detectImages(message.content) : [];
+  const chainOfThought = !isUser && message.content ? detectChainOfThought(message.content, message.isStreaming) : null;
+  const taskQueue = !isUser && message.content ? detectTaskQueue(message.content, message.isStreaming) : null;
+
+  const _providerColors: Record<LLMProvider, string> = {
     openai: "text-emerald-400",
     anthropic: "text-orange-400",
+    google: "text-blue-400",
   };
 
   return (
@@ -226,9 +265,9 @@ export function MessageItem({ message, provider, className }: MessageItemProps) 
                 <span
                   className={cn(
                     "text-xs font-medium uppercase tracking-wide",
-                    messageProvider === "openai"
-                      ? "text-emerald-500 dark:text-emerald-400"
-                      : "text-orange-500 dark:text-orange-400"
+                    messageProvider === "openai" && "text-emerald-500 dark:text-emerald-400",
+                    messageProvider === "anthropic" && "text-orange-500 dark:text-orange-400",
+                    messageProvider === "google" && "text-blue-500 dark:text-blue-400"
                   )}
                 >
                   {messageProvider}
@@ -269,6 +308,56 @@ export function MessageItem({ message, provider, className }: MessageItemProps) 
                 </div>
               )}
 
+              {/* Chain of Thought / Reasoning Display */}
+              {chainOfThought && (
+                <ChainOfThought defaultOpen={chainOfThought.isStreaming} className="mb-3">
+                  <ChainOfThoughtHeader
+                    title={chainOfThought.title}
+                    isStreaming={chainOfThought.isStreaming}
+                  />
+                  <ChainOfThoughtContent>
+                    <ChainOfThoughtSteps>
+                      {chainOfThought.steps.map((step) => (
+                        <ChainOfThoughtStep
+                          key={`${chainOfThought.id}-step-${step.number}`}
+                          number={step.number}
+                          title={step.title}
+                          isActive={step.isActive}
+                        >
+                          {step.description}
+                        </ChainOfThoughtStep>
+                      ))}
+                    </ChainOfThoughtSteps>
+                    {chainOfThought.summary && (
+                      <ChainOfThoughtSummary>{chainOfThought.summary}</ChainOfThoughtSummary>
+                    )}
+                  </ChainOfThoughtContent>
+                </ChainOfThought>
+              )}
+
+              {/* Task Queue / Task List Display */}
+              {taskQueue && (
+                <Queue defaultOpen={taskQueue.isActive} className="mb-3">
+                  <QueueHeader
+                    title={taskQueue.title}
+                    completedCount={taskQueue.items.filter((i) => i.status === "completed").length}
+                    totalCount={taskQueue.items.length}
+                  />
+                  <QueueContent>
+                    <QueueItems>
+                      {taskQueue.items.map((item) => (
+                        <QueueItem
+                          key={item.id}
+                          title={item.title}
+                          subtitle={item.subtitle}
+                          status={item.status}
+                        />
+                      ))}
+                    </QueueItems>
+                  </QueueContent>
+                </Queue>
+              )}
+
               {/* Message text with streamdown rendering - use otaku's MessageResponse */}
               {message.content && (
                 <div className="bg-muted text-foreground rounded-lg border p-4 prose prose-sm dark:prose-invert max-w-none overflow-x-auto">
@@ -279,11 +368,56 @@ export function MessageItem({ message, provider, className }: MessageItemProps) 
                 </div>
               )}
 
+              {/* Detected Images - render after message content */}
+              {detectedImages.length > 0 && (
+                <div className="mt-3">
+                  {detectedImages.length === 1 ? (
+                    // Single image - use ImageWithActions
+                    <ImageWithActions
+                      url={detectedImages[0].url}
+                      base64={detectedImages[0].base64}
+                      mediaType={detectedImages[0].mediaType}
+                      alt={detectedImages[0].alt}
+                      onZoom={() => setLightboxImage(detectedImages[0])}
+                      className="max-w-md rounded-lg"
+                    />
+                  ) : (
+                    // Multiple images - use ImageGallery
+                    <ImageGallery
+                      images={detectedImages.map((img) => ({
+                        url: img.url,
+                        base64: img.base64,
+                        mediaType: img.mediaType,
+                        alt: img.alt,
+                      }))}
+                      columns={2}
+                      className="max-w-2xl"
+                      imageClassName="cursor-pointer hover:opacity-90 transition-opacity"
+                    />
+                  )}
+                </div>
+              )}
+
+              {/* Image Lightbox for fullscreen viewing */}
+              {lightboxImage && (
+                <ImageLightbox
+                  image={{
+                    url: lightboxImage.url,
+                    base64: lightboxImage.base64,
+                    mediaType: lightboxImage.mediaType,
+                    alt: lightboxImage.alt,
+                  }}
+                  isOpen={!!lightboxImage}
+                  onClose={() => setLightboxImage(null)}
+                />
+              )}
+
               {/* Message Actions */}
               {message.content && !message.isStreaming && (
                 <MessageActionsComponent
                   messageId={message.id}
                   content={message.content}
+                  onSaveCheckpoint={onSaveCheckpoint ? () => onSaveCheckpoint(messageIndex) : undefined}
                   className="opacity-0 transition-opacity duration-150 group-hover:opacity-100"
                 />
               )}

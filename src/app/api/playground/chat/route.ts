@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server";
+import { ConvexHttpClient } from "convex/browser";
 import { auth } from "@/auth";
-import { prisma } from "@/lib/prisma";
+import { api } from "../../../../../convex/_generated/api";
+import type { Id } from "../../../../../convex/_generated/dataModel";
 import {
   createMultiAgentExecutor,
   MultiAgentExecutor,
@@ -10,6 +12,20 @@ import {
   type Message,
 } from "@/mastra";
 import { checkRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
+
+// Convex client singleton
+let convexClient: ConvexHttpClient | null = null;
+
+function getConvexClient(): ConvexHttpClient {
+  if (!convexClient) {
+    const url = process.env.NEXT_PUBLIC_CONVEX_URL;
+    if (!url) {
+      throw new Error("NEXT_PUBLIC_CONVEX_URL is not set");
+    }
+    convexClient = new ConvexHttpClient(url);
+  }
+  return convexClient;
+}
 
 // Initialize Mastra storage on first request (creates mastra_* tables)
 let mastraStorageInitialized = false;
@@ -211,22 +227,29 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate and get playground session
-    const playgroundSession = await prisma.playgroundSession.findFirst({
-      where: {
-        id: sessionId,
-        userId: session.user.id,
-        endedAt: null,
-      },
-      include: {
-        messages: {
-          orderBy: { createdAt: "asc" },
-          take: 50, // Limit context window
-        },
-      },
+    const client = getConvexClient();
+
+    // Get playground session from Convex
+    const playgroundSession = await client.query(api.playgroundSessions.getSession, {
+      sessionId: sessionId as Id<"playgroundSessions">,
     });
 
     if (!playgroundSession) {
+      return new Response(
+        encodeSSE({ type: "error", error: "Session not found" }),
+        {
+          status: 404,
+          headers: {
+            "Content-Type": "text/event-stream",
+            "Cache-Control": "no-cache",
+            Connection: "keep-alive",
+          },
+        }
+      );
+    }
+
+    // Verify ownership
+    if (playgroundSession.userId !== session.user.id) {
       return new Response(
         encodeSSE({ type: "error", error: "Session not found or has ended" }),
         {
@@ -240,12 +263,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Check if session has ended
+    if (playgroundSession.endedAt !== undefined) {
+      return new Response(
+        encodeSSE({ type: "error", error: "Session has ended" }),
+        {
+          status: 410,
+          headers: {
+            "Content-Type": "text/event-stream",
+            "Cache-Control": "no-cache",
+            Connection: "keep-alive",
+          },
+        }
+      );
+    }
+
     // Check if session has expired
-    if (playgroundSession.expiresAt < new Date()) {
+    const now = Date.now();
+    if (playgroundSession.expiresAt < now) {
       // Mark session as ended
-      await prisma.playgroundSession.update({
-        where: { id: sessionId },
-        data: { endedAt: new Date() },
+      await client.mutation(api.playgroundSessions.endSession, {
+        sessionId: sessionId as Id<"playgroundSessions">,
+        reason: "expired",
       });
 
       return new Response(
@@ -270,23 +309,20 @@ export async function POST(request: NextRequest) {
       (playgroundSession.llmProvider as LLMProvider) ||
       "openai";
 
-    // Save user message to database
-    await prisma.playgroundMessage.create({
-      data: {
-        sessionId,
-        role: "user",
-        content: message,
-      },
+    // Save user message to Convex
+    await client.mutation(api.playgroundMessages.createUserMessage, {
+      sessionId: sessionId as Id<"playgroundSessions">,
+      content: message,
     });
 
-    // Update message count
-    await prisma.playgroundSession.update({
-      where: { id: sessionId },
-      data: { messageCount: { increment: 1 } },
+    // Get message history from Convex
+    const messages = await client.query(api.playgroundMessages.getMessages, {
+      sessionId: sessionId as Id<"playgroundSessions">,
+      limit: 50, // Limit context window
     });
 
-    // Build message history for context
-    const messageHistory: Message[] = playgroundSession.messages.map(
+    // Build message history for context (exclude the just-added user message)
+    const messageHistory: Message[] = messages.slice(0, -1).map(
       (msg: { role: string; content: string }) => ({
         role: msg.role as "user" | "assistant" | "system",
         content: msg.content,
@@ -301,41 +337,52 @@ export async function POST(request: NextRequest) {
       const aiAttachments = attachments.filter((a) => a.sendToAI);
 
       if (aiAttachments.length > 0) {
-        // Fetch attachment data from database
-        const attachmentData = await prisma.playgroundAttachment.findMany({
-          where: {
-            id: { in: aiAttachments.map((a) => a.id) },
-            session: { userId: session.user.id },
-          },
-        });
-
         // Build multimodal content parts
         const contentParts: ContentPart[] = [{ type: "text", text: message }];
         const textAttachments: string[] = [];
 
-        for (const att of attachmentData) {
-          // Convert Prisma Bytes to Buffer for proper handling
-          const dataBuffer = Buffer.from(att.data);
-
-          if (att.mimeType.startsWith("text/") ||
-              att.mimeType === "application/json" ||
-              att.mimeType === "application/xml") {
-            // Text-based files: include content in text part
-            const textContent = dataBuffer.toString("utf-8");
-            textAttachments.push(
-              `[Attached file: ${att.filename}]\n\`\`\`\n${textContent}\n\`\`\``
-            );
-          } else if (att.mimeType.startsWith("image/")) {
-            // Images: include as proper image parts for vision models
-            contentParts.push({
-              type: "image",
-              image: dataBuffer,
-              mimeType: att.mimeType,
+        // Fetch attachment data from Convex storage
+        for (const att of aiAttachments) {
+          try {
+            // Get attachment metadata from Convex
+            const attachment = await client.query(api.playgroundAttachments.getAttachment, {
+              attachmentId: att.id as Id<"playgroundAttachments">,
             });
-          } else {
-            // Other files: include metadata only in text
+
+            if (!attachment || !attachment.storageId) continue;
+
+            // Get file content as base64 using Convex action
+            const fileData = await client.action(api.playgroundAttachments.getFileAsBase64, {
+              storageId: attachment.storageId,
+            });
+
+            const dataBuffer = Buffer.from(fileData.base64, "base64");
+
+            if (attachment.mimeType.startsWith("text/") ||
+                attachment.mimeType === "application/json" ||
+                attachment.mimeType === "application/xml") {
+              // Text-based files: include content in text part
+              const textContent = dataBuffer.toString("utf-8");
+              textAttachments.push(
+                `[Attached file: ${attachment.filename}]\n\`\`\`\n${textContent}\n\`\`\``
+              );
+            } else if (attachment.mimeType.startsWith("image/")) {
+              // Images: include as proper image parts for vision models
+              contentParts.push({
+                type: "image",
+                image: dataBuffer,
+                mimeType: attachment.mimeType,
+              });
+            } else {
+              // Other files: include metadata only in text
+              textAttachments.push(
+                `[Attached file: ${attachment.filename}, type: ${attachment.mimeType}, size: ${attachment.size} bytes]`
+              );
+            }
+          } catch (error) {
+            console.error(`Error fetching attachment ${att.id}:`, error);
             textAttachments.push(
-              `[Attached file: ${att.filename}, type: ${att.mimeType}, size: ${att.size} bytes]`
+              `[Attached file: ${att.filename} - failed to load]`
             );
           }
         }
@@ -376,6 +423,7 @@ export async function POST(request: NextRequest) {
             accessToken: session.accessToken!,
             llmProvider,
             mcpServerUrl,
+            userEmail: session.user?.email || undefined,
           });
 
           console.log("Multi-agent executor initialized");
@@ -400,22 +448,11 @@ export async function POST(request: NextRequest) {
           // Use response from executor if available, otherwise use tracked text
           const finalResponse = response || fullText;
 
-          // Save assistant message to database
+          // Save assistant message to Convex
           if (finalResponse) {
-            await prisma.playgroundMessage.create({
-              data: {
-                sessionId,
-                role: "assistant",
-                content: finalResponse,
-              },
-            });
-
-            // Update session message count
-            await prisma.playgroundSession.update({
-              where: { id: sessionId },
-              data: {
-                messageCount: { increment: 1 },
-              },
+            await client.mutation(api.playgroundMessages.createAssistantMessage, {
+              sessionId: sessionId as Id<"playgroundSessions">,
+              content: finalResponse,
             });
           }
 

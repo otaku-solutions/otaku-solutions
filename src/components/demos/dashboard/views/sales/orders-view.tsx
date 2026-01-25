@@ -31,8 +31,8 @@ const weeklyOrders = [
 ];
 
 const ordersChartConfig = {
-  orders: { label: "Orders", color: "hsl(var(--primary))" },
-  revenue: { label: "Revenue", color: "hsl(var(--accent))" },
+  orders: { label: "Orders", color: "var(--primary)" },
+  revenue: { label: "Revenue", color: "var(--accent)" },
 };
 
 export function SalesOrdersView() {

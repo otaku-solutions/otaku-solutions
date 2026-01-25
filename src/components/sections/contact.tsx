@@ -40,28 +40,52 @@ export function Contact() {
   const ctaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const section = sectionRef.current;
+    const header = headerRef.current;
+    const cta = ctaRef.current;
+
+    if (!section || !header || !cta) return;
+
+    const animate = () => {
+      // Reset opacity first for mode changes
+      header.querySelectorAll(".header-item").forEach((el) => {
+        (el as HTMLElement).style.opacity = "0";
+      });
+      cta.style.opacity = "0";
+
+      anime({
+        targets: header.querySelectorAll(".header-item"),
+        opacity: [0, 1],
+        translateY: [15, 0],
+        delay: anime.stagger(80),
+        duration: 400,
+        easing: "easeOutCubic",
+      });
+
+      anime({
+        targets: cta,
+        opacity: [0, 1],
+        translateY: [20, 0],
+        duration: 400,
+        delay: 200,
+        easing: "easeOutCubic",
+      });
+    };
+
+    // Check if section is already in view (for mode changes while viewing)
+    const rect = section.getBoundingClientRect();
+    const isInView = rect.top < window.innerHeight && rect.bottom > 0;
+
+    if (isInView) {
+      animate();
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            anime({
-              targets: headerRef.current?.querySelectorAll(".header-item"),
-              opacity: [0, 1],
-              translateY: [15, 0],
-              delay: anime.stagger(80),
-              duration: 400,
-              easing: "easeOutCubic",
-            });
-
-            anime({
-              targets: ctaRef.current,
-              opacity: [0, 1],
-              translateY: [20, 0],
-              duration: 400,
-              delay: 200,
-              easing: "easeOutCubic",
-            });
-
+            animate();
             observer.disconnect();
           }
         });
@@ -69,28 +93,20 @@ export function Contact() {
       { threshold: 0.15 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    observer.observe(section);
 
     return () => observer.disconnect();
-  }, []);
+  }, [mode]);
 
   return (
     <section ref={sectionRef} id="contact" className="py-20 sm:py-24 relative border-t border-border/50">
       <Container className="relative z-10">
         {/* Section Header */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-12">
-          <h2
-            key={content.headline}
-            className="header-item text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-6 opacity-0"
-          >
+          <h2 className="header-item text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-6 opacity-0">
             {content.headline}
           </h2>
-          <p
-            key={content.description}
-            className="header-item text-base sm:text-lg text-muted-foreground opacity-0 px-4"
-          >
+          <p className="header-item text-base sm:text-lg text-muted-foreground opacity-0 px-4">
             {content.description}
           </p>
         </div>

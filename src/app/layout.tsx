@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { SessionProvider } from "@/components/session-provider";
 import { ModeProvider } from "@/contexts/mode-context";
 import { PageBackground } from "@/components/ui/page-background";
+import { ConvexClientProvider } from "./ConvexClientProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -39,19 +40,21 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} antialiased`}>
-        <SessionProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <ModeProvider>
-              <PageBackground />
-              {children}
-            </ModeProvider>
-          </ThemeProvider>
-        </SessionProvider>
+        <ConvexClientProvider>
+          <SessionProvider>
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
+            >
+              <ModeProvider>
+                <PageBackground />
+                {children}
+              </ModeProvider>
+            </ThemeProvider>
+          </SessionProvider>
+        </ConvexClientProvider>
       </body>
     </html>
   );

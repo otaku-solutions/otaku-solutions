@@ -258,9 +258,15 @@ export function createRouteToAgentTool() {
 
 /**
  * Get agent-specific system prompts for specialized agents
+ * @param agentId - The agent type
+ * @param userEmail - The authenticated user's Google email (required for tool calls)
  */
-export function getSpecializedAgentPrompt(agentId: AgentId): string {
-  const basePrompt = `You are a specialized assistant focused on ${agentId} operations. The user is ALREADY AUTHENTICATED - you can call tools directly without any authentication steps.`;
+export function getSpecializedAgentPrompt(agentId: AgentId, userEmail?: string): string {
+  const authInfo = userEmail
+    ? `The user is ALREADY AUTHENTICATED as ${userEmail}. ALWAYS use "${userEmail}" for the user_google_email parameter in ALL tool calls.`
+    : `The user is ALREADY AUTHENTICATED - you can call tools directly without any authentication steps.`;
+
+  const basePrompt = `You are a specialized assistant focused on ${agentId} operations. ${authInfo}`;
 
   const agentPrompts: Record<AgentId, string> = {
     gmail: `${basePrompt}

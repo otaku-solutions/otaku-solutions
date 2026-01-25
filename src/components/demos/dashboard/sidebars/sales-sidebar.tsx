@@ -11,18 +11,18 @@ import {
   CreditCard,
 } from "lucide-react";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarFooter,
-  SidebarSeparator,
-} from "@/components/ui/sidebar";
+  DemoSidebar,
+  DemoSidebarContent,
+  DemoSidebarGroup,
+  DemoSidebarGroupContent,
+  DemoSidebarGroupLabel,
+  DemoSidebarHeader,
+  DemoSidebarMenu,
+  DemoSidebarMenuButton,
+  DemoSidebarMenuItem,
+  DemoSidebarFooter,
+  DemoSidebarSeparator,
+} from "../demo-sidebar";
 
 export type SalesView = "Dashboard" | "Orders" | "Products" | "Customers" | "Shipping" | "Payments" | "Reports" | "Settings";
 
@@ -52,8 +52,8 @@ export function SalesSidebar({ activeView = "Dashboard", onViewChange }: SalesSi
   };
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-border">
-      <SidebarHeader className="p-4 group-data-[collapsible=icon]:hidden">
+    <DemoSidebar collapsible="icon" className="border-r border-border">
+      <DemoSidebarHeader className="p-4 group-data-[collapsible=icon]:hidden">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-warning to-destructive flex items-center justify-center">
             <ShoppingCart className="w-4 h-4 text-white" />
@@ -65,18 +65,18 @@ export function SalesSidebar({ activeView = "Dashboard", onViewChange }: SalesSi
             <p className="text-xs text-text-muted">E-commerce Store</p>
           </div>
         </div>
-      </SidebarHeader>
+      </DemoSidebarHeader>
 
-      <SidebarSeparator className="group-data-[collapsible=icon]:hidden" />
+      <DemoSidebarSeparator className="group-data-[collapsible=icon]:hidden" />
 
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Main</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
+      <DemoSidebarContent>
+        <DemoSidebarGroup>
+          <DemoSidebarGroupLabel>Main</DemoSidebarGroupLabel>
+          <DemoSidebarGroupContent>
+            <DemoSidebarMenu>
               {mainNavItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
+                <DemoSidebarMenuItem key={item.title}>
+                  <DemoSidebarMenuButton
                     isActive={activeView === item.title}
                     tooltip={item.title}
                     onClick={() => handleClick(item.title)}
@@ -84,20 +84,20 @@ export function SalesSidebar({ activeView = "Dashboard", onViewChange }: SalesSi
                   >
                     <item.icon className="w-4 h-4" />
                     <span>{item.title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                  </DemoSidebarMenuButton>
+                </DemoSidebarMenuItem>
               ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+            </DemoSidebarMenu>
+          </DemoSidebarGroupContent>
+        </DemoSidebarGroup>
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Management</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
+        <DemoSidebarGroup>
+          <DemoSidebarGroupLabel>Management</DemoSidebarGroupLabel>
+          <DemoSidebarGroupContent>
+            <DemoSidebarMenu>
               {managementItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
+                <DemoSidebarMenuItem key={item.title}>
+                  <DemoSidebarMenuButton
                     isActive={activeView === item.title}
                     tooltip={item.title}
                     onClick={() => handleClick(item.title)}
@@ -105,18 +105,18 @@ export function SalesSidebar({ activeView = "Dashboard", onViewChange }: SalesSi
                   >
                     <item.icon className="w-4 h-4" />
                     <span>{item.title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                  </DemoSidebarMenuButton>
+                </DemoSidebarMenuItem>
               ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
+            </DemoSidebarMenu>
+          </DemoSidebarGroupContent>
+        </DemoSidebarGroup>
+      </DemoSidebarContent>
 
-      <SidebarFooter className="p-2">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
+      <DemoSidebarFooter className="p-2">
+        <DemoSidebarMenu>
+          <DemoSidebarMenuItem>
+            <DemoSidebarMenuButton
               isActive={activeView === "Settings"}
               tooltip="Settings"
               onClick={() => handleClick("Settings")}
@@ -124,10 +124,10 @@ export function SalesSidebar({ activeView = "Dashboard", onViewChange }: SalesSi
             >
               <Settings className="w-4 h-4" />
               <span>Settings</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
-    </Sidebar>
+            </DemoSidebarMenuButton>
+          </DemoSidebarMenuItem>
+        </DemoSidebarMenu>
+      </DemoSidebarFooter>
+    </DemoSidebar>
   );
 }

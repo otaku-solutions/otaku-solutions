@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { Filter, Plus, Search } from "lucide-react";
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
+import { Filter, Plus, Search, Ticket, Clock, Star, Shield } from "lucide-react";
+import { DemoSidebarProvider, DemoSidebarInset, DemoSidebarTrigger } from "../demo-sidebar";
 import { Button } from "@/components/ui/button";
 import { SupportTicketsSidebar, type SupportTicketsView } from "../sidebars/support-tickets-sidebar";
+import { StatCard } from "../shared/stat-card";
 
 const viewTitles: Record<SupportTicketsView, { title: string; description: string }> = {
   Dashboard: { title: "Support Dashboard", description: "Overview of support operations" },
@@ -16,47 +17,124 @@ const viewTitles: Record<SupportTicketsView, { title: string; description: strin
   Settings: { title: "Settings", description: "Configure support preferences" },
 };
 
-// Placeholder view components (will be replaced in Round 2)
+// Dashboard metrics data
+const dashboardMetrics = [
+  { title: "Open Tickets", value: "127", change: 8.5, isPositive: false, icon: Ticket, variant: "warning" as const },
+  { title: "Avg Resolution", value: "4.2h", change: 12.3, isPositive: true, icon: Clock, variant: "primary" as const },
+  { title: "CSAT Score", value: "4.7/5", change: 3.2, isPositive: true, icon: Star, variant: "success" as const },
+  { title: "SLA Compliance", value: "94.2%", change: 2.1, isPositive: true, icon: Shield, variant: "accent" as const },
+];
+
+// Priority distribution data
+const priorityData = [
+  { label: "Critical", count: 12, color: "bg-red-500" },
+  { label: "High", count: 34, color: "bg-orange-500" },
+  { label: "Medium", count: 56, color: "bg-yellow-500" },
+  { label: "Low", count: 25, color: "bg-green-500" },
+];
+
 function SupportDashboardView() {
   return (
-    <div className="p-4 space-y-4">
+    <div className="p-3 space-y-3">
+      {/* Stats Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {[
-          { label: "Open Tickets", value: "127", change: "-8.5%" },
-          { label: "Avg Resolution", value: "4.2h", change: "-12.3%" },
-          { label: "CSAT Score", value: "4.7/5", change: "+3.2%" },
-          { label: "SLA Compliance", value: "94.2%", change: "+2.1%" },
-        ].map((metric) => (
-          <div key={metric.label} className="animate-item opacity-0 p-3 rounded-lg bg-surface border border-border">
-            <p className="text-xs text-text-muted">{metric.label}</p>
-            <p className="text-lg font-semibold text-text-primary">{metric.value}</p>
-            <p className="text-xs text-green-500">{metric.change}</p>
+        {dashboardMetrics.map((metric) => (
+          <div key={metric.title} className="animate-item opacity-0">
+            <StatCard
+              title={metric.title}
+              value={metric.value}
+              icon={metric.icon}
+              trend={{ value: metric.change, isPositive: metric.isPositive }}
+              variant={metric.variant}
+            />
           </div>
         ))}
       </div>
-      <div className="animate-item opacity-0 p-4 rounded-lg bg-surface border border-border">
-        <h3 className="text-sm font-medium text-text-primary mb-2">Ticket Volume</h3>
-        <div className="h-32 flex items-center justify-center text-text-muted text-sm">
-          Chart placeholder - Ticket volume over time
+
+      {/* Ticket Volume Chart */}
+      <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
+        <h3 className="text-sm font-medium text-text-primary mb-3">Ticket Volume</h3>
+        <div className="h-28 flex items-end justify-around gap-1">
+          {[65, 45, 80, 55, 90, 70, 85].map((h, i) => (
+            <div key={i} className="flex-1 flex flex-col items-center gap-1">
+              <div
+                className="w-full bg-primary rounded-t transition-all hover:bg-primary/80"
+                style={{ height: `${h}%` }}
+              />
+              <span className="text-[10px] text-text-muted">
+                {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i]}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
-      <div className="grid md:grid-cols-2 gap-4">
-        <div className="animate-item opacity-0 p-4 rounded-lg bg-surface border border-border">
-          <h3 className="text-sm font-medium text-text-primary mb-2">By Priority</h3>
-          <div className="h-24 flex items-center justify-center text-text-muted text-sm">
-            Donut chart placeholder
+
+      {/* Priority & Funnel */}
+      <div className="grid md:grid-cols-2 gap-3">
+        <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
+          <h3 className="text-sm font-medium text-text-primary mb-3">By Priority</h3>
+          <div className="space-y-2">
+            {priorityData.map((item) => (
+              <div key={item.label} className="flex items-center gap-3">
+                <div className={`w-3 h-3 rounded-full ${item.color}`} />
+                <span className="text-xs text-text-secondary flex-1">{item.label}</span>
+                <span className="text-xs font-medium text-text-primary">{item.count}</span>
+                <div className="w-16 h-1.5 bg-border rounded-full overflow-hidden">
+                  <div className={`h-full rounded-full ${item.color}`} style={{ width: `${(item.count / 56) * 100}%` }} />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-        <div className="animate-item opacity-0 p-4 rounded-lg bg-surface border border-border">
-          <h3 className="text-sm font-medium text-text-primary mb-2">Resolution Funnel</h3>
-          <div className="h-24 flex items-center justify-center text-text-muted text-sm">
-            Funnel chart placeholder
+        <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
+          <h3 className="text-sm font-medium text-text-primary mb-3">Resolution Funnel</h3>
+          <div className="space-y-2">
+            {[
+              { stage: "New", count: 127, color: "bg-primary" },
+              { stage: "In Progress", count: 89, color: "bg-accent" },
+              { stage: "Pending", count: 34, color: "bg-warning" },
+              { stage: "Resolved", count: 156, color: "bg-success" },
+            ].map((item, i) => (
+              <div key={item.stage} className="flex items-center gap-2">
+                <span className="text-xs text-text-muted w-20">{item.stage}</span>
+                <div className="flex-1 h-6 rounded overflow-hidden bg-border/50">
+                  <div
+                    className={`h-full ${item.color} flex items-center justify-end pr-2`}
+                    style={{ width: `${(item.count / 156) * 100}%` }}
+                  >
+                    <span className="text-[10px] font-medium text-white">{item.count}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </div>
   );
 }
+
+// Ticket data with varied statuses
+const ticketData = [
+  { id: "TKT-001234", subject: "Login issues with SSO", status: "open", priority: "high" },
+  { id: "TKT-001233", subject: "Payment not processing", status: "in_progress", priority: "critical" },
+  { id: "TKT-001232", subject: "Feature request: Dark mode", status: "pending", priority: "low" },
+  { id: "TKT-001231", subject: "API rate limiting errors", status: "resolved", priority: "medium" },
+];
+
+const statusStyles = {
+  open: "bg-blue-500/10 text-blue-500 border-blue-500/20",
+  in_progress: "bg-warning/10 text-warning border-warning/20",
+  pending: "bg-orange-500/10 text-orange-500 border-orange-500/20",
+  resolved: "bg-success/10 text-success border-success/20",
+};
+
+const priorityStyles = {
+  critical: "bg-red-500",
+  high: "bg-orange-500",
+  medium: "bg-yellow-500",
+  low: "bg-green-500",
+};
 
 function SupportTicketsView() {
   return (
@@ -67,7 +145,7 @@ function SupportTicketsView() {
           <input
             type="text"
             placeholder="Search tickets..."
-            className="w-full pl-9 pr-3 py-2 text-sm bg-surface border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-surface border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-text-primary placeholder:text-text-muted"
           />
         </div>
         <Button variant="outline" size="sm">
@@ -76,34 +154,62 @@ function SupportTicketsView() {
         </Button>
       </div>
       <div className="animate-item opacity-0 space-y-2">
-        {["TKT-001234", "TKT-001233", "TKT-001232", "TKT-001231"].map((ticket) => (
-          <div key={ticket} className="p-3 rounded-lg bg-surface border border-border flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-text-primary">{ticket}</p>
-              <p className="text-xs text-text-muted">Sample ticket subject</p>
+        {ticketData.map((ticket) => (
+          <div key={ticket.id} className="p-3 rounded-xl bg-surface border border-border flex items-center justify-between hover:border-primary/30 transition-colors">
+            <div className="flex items-center gap-3">
+              <div className={`w-2 h-2 rounded-full ${priorityStyles[ticket.priority as keyof typeof priorityStyles]}`} />
+              <div>
+                <p className="text-sm font-medium text-text-primary">{ticket.id}</p>
+                <p className="text-xs text-text-muted">{ticket.subject}</p>
+              </div>
             </div>
-            <span className="px-2 py-1 text-xs rounded-full bg-yellow-500/10 text-yellow-500">In Progress</span>
+            <span className={`px-2 py-1 text-xs rounded-full border ${statusStyles[ticket.status as keyof typeof statusStyles]}`}>
+              {ticket.status.replace("_", " ")}
+            </span>
           </div>
         ))}
       </div>
     </div>
   );
 }
+
+// Agent data with varied colors and statuses
+const agentData = [
+  { name: "Mike Chen", tickets: 8, status: "online", color: "primary" },
+  { name: "Emily Rodriguez", tickets: 12, status: "online", color: "accent" },
+  { name: "David Kim", tickets: 5, status: "busy", color: "success" },
+  { name: "Lisa Thompson", tickets: 3, status: "online", color: "warning" },
+  { name: "James Wilson", tickets: 7, status: "offline", color: "primary" },
+  { name: "Sarah Park", tickets: 10, status: "online", color: "accent" },
+];
+
+const agentColorStyles = {
+  primary: "bg-primary/10 text-primary",
+  accent: "bg-accent/10 text-accent",
+  success: "bg-success/10 text-success",
+  warning: "bg-warning/10 text-warning",
+};
+
+const statusIndicator = {
+  online: "bg-success",
+  busy: "bg-warning",
+  offline: "bg-gray-400",
+};
 
 function SupportAgentsView() {
   return (
     <div className="p-4 space-y-4">
       <div className="animate-item opacity-0 grid grid-cols-2 md:grid-cols-3 gap-3">
-        {["Mike Chen", "Emily Rodriguez", "David Kim", "Lisa Thompson", "James Wilson", "Sarah Park"].map((agent) => (
-          <div key={agent} className="p-3 rounded-lg bg-surface border border-border">
+        {agentData.map((agent) => (
+          <div key={agent.name} className="p-3 rounded-xl bg-surface border border-border hover:border-primary/30 transition-colors">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-medium text-primary">
-                {agent.split(" ").map(n => n[0]).join("")}
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium ${agentColorStyles[agent.color as keyof typeof agentColorStyles]}`}>
+                {agent.name.split(" ").map(n => n[0]).join("")}
               </div>
-              <div className="w-2 h-2 rounded-full bg-green-500" />
+              <div className={`w-2 h-2 rounded-full ${statusIndicator[agent.status as keyof typeof statusIndicator]}`} />
             </div>
-            <p className="text-sm font-medium text-text-primary">{agent}</p>
-            <p className="text-xs text-text-muted">8 open tickets</p>
+            <p className="text-sm font-medium text-text-primary">{agent.name}</p>
+            <p className="text-xs text-text-muted">{agent.tickets} open tickets</p>
           </div>
         ))}
       </div>
@@ -111,19 +217,43 @@ function SupportAgentsView() {
   );
 }
 
+// SLA tier data
+const slaTiers = [
+  { tier: "Standard", response: "4 hours", resolution: "24 hours", compliance: 94, variant: "default" },
+  { tier: "Priority", response: "2 hours", resolution: "8 hours", compliance: 97, variant: "primary" },
+  { tier: "Enterprise", response: "30 mins", resolution: "4 hours", compliance: 99, variant: "accent" },
+];
+
+const slaVariantStyles = {
+  default: "border-border",
+  primary: "border-primary/30 bg-primary/5",
+  accent: "border-accent/30 bg-accent/5",
+};
+
 function SupportSLAView() {
   return (
     <div className="p-4 space-y-4">
       <div className="animate-item opacity-0 space-y-3">
-        {["Standard", "Priority", "Enterprise"].map((tier) => (
-          <div key={tier} className="p-4 rounded-lg bg-surface border border-border">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-medium text-text-primary">{tier}</h3>
-              <span className="text-xs text-green-500">94% Compliance</span>
+        {slaTiers.map((sla) => (
+          <div key={sla.tier} className={`p-4 rounded-xl bg-surface border ${slaVariantStyles[sla.variant as keyof typeof slaVariantStyles]}`}>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-medium text-text-primary">{sla.tier}</h3>
+              <span className={`text-xs px-2 py-1 rounded-full ${sla.compliance >= 97 ? 'bg-success/10 text-success' : sla.compliance >= 90 ? 'bg-warning/10 text-warning' : 'bg-red-500/10 text-red-500'}`}>
+                {sla.compliance}% Compliance
+              </span>
             </div>
-            <div className="grid grid-cols-2 gap-4 text-xs text-text-muted">
-              <div>Response: 4 hours</div>
-              <div>Resolution: 24 hours</div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-2 rounded-lg bg-surface-light">
+                <p className="text-[10px] text-text-muted">Response Time</p>
+                <p className="text-sm font-medium text-text-primary">{sla.response}</p>
+              </div>
+              <div className="p-2 rounded-lg bg-surface-light">
+                <p className="text-[10px] text-text-muted">Resolution Time</p>
+                <p className="text-sm font-medium text-text-primary">{sla.resolution}</p>
+              </div>
+            </div>
+            <div className="mt-3 h-1.5 rounded-full bg-border overflow-hidden">
+              <div className="h-full bg-success rounded-full" style={{ width: `${sla.compliance}%` }} />
             </div>
           </div>
         ))}
@@ -232,15 +362,15 @@ export function SupportTicketsDashboard() {
   };
 
   return (
-    <SidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
+    <DemoSidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
       <SupportTicketsSidebar activeView={activeView} onViewChange={handleViewChange} />
-      <SidebarInset className="overflow-hidden">
+      <DemoSidebarInset className="overflow-hidden">
         <div ref={containerRef} className="flex flex-col h-full bg-background">
           {/* Header */}
           <header className="shrink-0 animate-item opacity-0 flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
             <div className="flex items-center gap-3">
               {/* Mobile sidebar trigger */}
-              <SidebarTrigger className="md:hidden h-9 w-9" />
+              <DemoSidebarTrigger className="md:hidden h-9 w-9" />
               <div>
                 <h1 className="text-lg font-semibold text-text-primary">
                   {currentViewInfo.title}
@@ -255,7 +385,7 @@ export function SupportTicketsDashboard() {
                 <Filter className="w-4 h-4" />
                 Filter
               </Button>
-              <Button size="sm" className="gap-2 bg-amber-500 hover:bg-amber-600">
+              <Button size="sm" className="gap-2 bg-primary hover:bg-primary/90">
                 <Plus className="w-4 h-4" />
                 New Ticket
               </Button>
@@ -267,7 +397,7 @@ export function SupportTicketsDashboard() {
             {renderContent()}
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </DemoSidebarInset>
+    </DemoSidebarProvider>
   );
 }

@@ -380,28 +380,28 @@ export const ticketVolumeData: TicketVolumeData[] = [
 
 // Tickets by priority for DonutChart
 export const ticketsByPriority: TicketsByPriority[] = [
-  { priority: "High", count: 32, percentage: 25, color: "hsl(var(--destructive))" },
-  { priority: "Medium", count: 58, percentage: 46, color: "hsl(var(--warning))" },
-  { priority: "Low", count: 37, percentage: 29, color: "hsl(var(--success))" },
+  { priority: "High", count: 32, percentage: 25, color: "var(--destructive)" },
+  { priority: "Medium", count: 58, percentage: 46, color: "var(--warning)" },
+  { priority: "Low", count: 37, percentage: 29, color: "var(--success)" },
 ];
 
 // Resolution funnel data for FunnelChart
 export const resolutionFunnel: ResolutionFunnel[] = [
-  { stage: "New", count: 127, value: 127, percentage: 100, color: "hsl(var(--primary))" },
-  { stage: "In Progress", count: 85, value: 85, percentage: 67, color: "hsl(var(--accent))" },
-  { stage: "Pending", count: 42, value: 42, percentage: 33, color: "hsl(var(--warning))" },
-  { stage: "Resolved", count: 892, value: 892, percentage: 100, color: "hsl(var(--success))" },
+  { stage: "New", count: 127, value: 127, percentage: 100, color: "var(--primary)" },
+  { stage: "In Progress", count: 85, value: 85, percentage: 67, color: "var(--accent)" },
+  { stage: "Pending", count: 42, value: 42, percentage: 33, color: "var(--warning)" },
+  { stage: "Resolved", count: 892, value: 892, percentage: 100, color: "var(--success)" },
 ];
 
 // Chart configs
 export const ticketVolumeChartConfig = {
   opened: {
     label: "Opened",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   resolved: {
     label: "Resolved",
-    color: "hsl(var(--success))",
+    color: "var(--success)",
   },
 };
 
@@ -411,15 +411,15 @@ export const priorityChartConfig = {
   },
   high: {
     label: "High",
-    color: "hsl(var(--destructive))",
+    color: "var(--destructive)",
   },
   medium: {
     label: "Medium",
-    color: "hsl(var(--warning))",
+    color: "var(--warning)",
   },
   low: {
     label: "Low",
-    color: "hsl(var(--success))",
+    color: "var(--success)",
   },
 };
 

@@ -14,19 +14,19 @@ const integrationStats = [
 
 // Integration categories for chart
 const categoryData = [
-  { name: "CRM", value: 35, color: "hsl(var(--primary))" },
-  { name: "Marketing", value: 25, color: "hsl(var(--accent))" },
-  { name: "Analytics", value: 20, color: "hsl(var(--success))" },
-  { name: "Communication", value: 15, color: "hsl(var(--warning))" },
-  { name: "Other", value: 5, color: "hsl(var(--destructive))" },
+  { name: "CRM", value: 35, color: "var(--primary)" },
+  { name: "Marketing", value: 25, color: "var(--accent)" },
+  { name: "Analytics", value: 20, color: "var(--success)" },
+  { name: "Communication", value: 15, color: "var(--warning)" },
+  { name: "Other", value: 5, color: "var(--destructive)" },
 ];
 
 const categoryConfig = {
-  CRM: { label: "CRM", color: "hsl(var(--primary))" },
-  Marketing: { label: "Marketing", color: "hsl(var(--accent))" },
-  Analytics: { label: "Analytics", color: "hsl(var(--success))" },
-  Communication: { label: "Communication", color: "hsl(var(--warning))" },
-  Other: { label: "Other", color: "hsl(var(--destructive))" },
+  CRM: { label: "CRM", color: "var(--primary)" },
+  Marketing: { label: "Marketing", color: "var(--accent)" },
+  Analytics: { label: "Analytics", color: "var(--success)" },
+  Communication: { label: "Communication", color: "var(--warning)" },
+  Other: { label: "Other", color: "var(--destructive)" },
 };
 
 // Connected integrations (reduced for compact view)

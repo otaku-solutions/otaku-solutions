@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import anime from "animejs";
 import {
   Code2,
@@ -13,25 +13,70 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 const techStack = [
-  { name: "React", icon: Code2, color: "text-accent" },
+  { name: "Next.js", icon: Code2, color: "text-text-primary" },
   { name: "TypeScript", icon: Terminal, color: "text-primary" },
-  { name: "Tailwind", icon: Box, color: "text-success" },
+  { name: "Mastra", icon: Box, color: "text-accent" },
+  { name: "AI SDK", icon: Zap, color: "text-success" },
 ];
 
-// Terminal commands for build animation
-const terminalCommands = [
-  { command: "Setting up frontend", status: "success" },
-  { command: "Adding authentication", status: "success" },
-  { command: "Integrating Stripe", status: "success" },
-  { command: "Configuring database", status: "success" },
-  { command: "npm run build", status: "success" },
-  { command: "Deploying to prod", status: "success" },
-  { command: "✓ Live at app.io", status: "complete" },
+// Project examples that loop through
+const projectExamples = [
+  {
+    name: "internal-company-tool",
+    commands: [
+      { text: "Scaffolding Next.js project...", isCommand: false },
+      { text: "Setting up admin dashboard...", isCommand: false },
+      { text: "Adding user management...", isCommand: false },
+      { text: "Configuring role permissions...", isCommand: false },
+      { text: "Connecting to PostgreSQL...", isCommand: false },
+      { text: "Integrating with Slack...", isCommand: false },
+      { text: "Adding email notifications...", isCommand: false },
+      { text: "npm run build", isCommand: true },
+      { text: "vercel deploy --prod", isCommand: true },
+      { text: "✓ Live at internal.company.io", isComplete: true },
+    ]
+  },
+  {
+    name: "content-creation-app",
+    commands: [
+      { text: "Scaffolding Next.js project...", isCommand: false },
+      { text: "Setting up media library...", isCommand: false },
+      { text: "Adding AI content generation...", isCommand: false },
+      { text: "Configuring post scheduling...", isCommand: false },
+      { text: "Integrating Twitter API...", isCommand: false },
+      { text: "Integrating LinkedIn API...", isCommand: false },
+      { text: "Adding analytics dashboard...", isCommand: false },
+      { text: "npm run build", isCommand: true },
+      { text: "vercel deploy --prod", isCommand: true },
+      { text: "✓ Live at content.app", isComplete: true },
+    ]
+  },
+  {
+    name: "saas-application",
+    commands: [
+      { text: "Scaffolding Next.js project...", isCommand: false },
+      { text: "Setting up multi-tenancy...", isCommand: false },
+      { text: "Adding Stripe subscriptions...", isCommand: false },
+      { text: "Configuring OAuth providers...", isCommand: false },
+      { text: "Setting up usage analytics...", isCommand: false },
+      { text: "Adding team management...", isCommand: false },
+      { text: "Configuring webhooks...", isCommand: false },
+      { text: "npm run build", isCommand: true },
+      { text: "vercel deploy --prod", isCommand: true },
+      { text: "✓ Live at app.saas.io", isComplete: true },
+    ]
+  }
 ];
 
-// Mobile-specific visual - terminal style build output
+// Mobile-specific visual - terminal style build output with looping examples
 function MobileBuildingVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
+  const [visibleLines, setVisibleLines] = useState<number>(0);
+  const [showCommand, setShowCommand] = useState(false);
+  const [isInitialized, setIsInitialized] = useState(false);
+
+  const currentProject = projectExamples[currentProjectIndex];
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -45,19 +90,44 @@ function MobileBuildingVisual() {
       delay: anime.stagger(80),
       duration: 400,
       easing: "easeOutCubic",
-    });
-
-    // Animate terminal lines with typewriter effect delay
-    const terminalLines = containerRef.current.querySelectorAll(".terminal-line");
-    anime({
-      targets: terminalLines,
-      opacity: [0, 1],
-      translateX: [-10, 0],
-      delay: anime.stagger(150, { start: 400 }),
-      duration: 300,
-      easing: "easeOutCubic",
+      complete: () => setIsInitialized(true),
     });
   }, []);
+
+  // Looping terminal animation
+  useEffect(() => {
+    if (!isInitialized) return;
+
+    setVisibleLines(0);
+    setShowCommand(false);
+
+    const commandTimeout = setTimeout(() => {
+      setShowCommand(true);
+    }, 300);
+
+    return () => clearTimeout(commandTimeout);
+  }, [currentProjectIndex, isInitialized]);
+
+  // Progress through command outputs
+  useEffect(() => {
+    if (!isInitialized || !showCommand) return;
+
+    const totalLines = currentProject.commands.length;
+
+    if (visibleLines < totalLines) {
+      const timeout = setTimeout(() => {
+        setVisibleLines(prev => prev + 1);
+      }, 500); // 500ms between each line on mobile
+
+      return () => clearTimeout(timeout);
+    } else {
+      const nextProjectTimeout = setTimeout(() => {
+        setCurrentProjectIndex(prev => (prev + 1) % projectExamples.length);
+      }, 2000); // Wait 2s before next project on mobile
+
+      return () => clearTimeout(nextProjectTimeout);
+    }
+  }, [visibleLines, showCommand, isInitialized, currentProject.commands.length]);
 
   return (
     <div
@@ -69,24 +139,41 @@ function MobileBuildingVisual() {
       <div className="animate-item text-sm text-text-muted mb-5">To Production</div>
 
       {/* Terminal window */}
-      <div className="animate-item w-full max-w-[260px] rounded-lg bg-[#0d0d0d] border border-border overflow-hidden mb-5">
+      <div className="animate-item w-full max-w-[280px] rounded-lg bg-[#0d0d0d] border border-border overflow-hidden mb-5">
         {/* Terminal header */}
         <div className="flex items-center gap-1.5 px-3 py-2 bg-surface border-b border-border">
           <div className="w-2 h-2 rounded-full bg-destructive/60" />
           <div className="w-2 h-2 rounded-full bg-yellow-500/60" />
           <div className="w-2 h-2 rounded-full bg-success/60" />
           <span className="ml-2 text-[10px] text-text-muted font-mono">terminal</span>
+          <div className="ml-auto flex items-center gap-1 text-[10px] text-success">
+            <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
+          </div>
         </div>
         {/* Terminal content */}
-        <div className="p-3 font-mono text-left space-y-1.5">
-          {terminalCommands.map((cmd, i) => (
-            <div key={i} className="terminal-line flex items-center gap-2 text-[11px]">
-              {cmd.status === "complete" ? (
-                <span className="text-success">{cmd.command}</span>
-              ) : (
+        <div className="p-3 font-mono text-left space-y-1.5 min-h-[140px]">
+          {/* Main npx create command */}
+          {showCommand && (
+            <div className="terminal-line flex items-center gap-2 text-[11px] animate-fade-in">
+              <span className="text-text-muted">$</span>
+              <span className="text-accent">npx create {currentProject.name}</span>
+            </div>
+          )}
+
+          {/* Output lines */}
+          {currentProject.commands.slice(0, visibleLines).map((cmd, i) => (
+            <div key={`${currentProjectIndex}-${i}`} className="terminal-line flex items-center gap-2 text-[11px] animate-fade-in">
+              {cmd.isComplete ? (
+                <span className="text-success">{cmd.text}</span>
+              ) : cmd.isCommand ? (
                 <>
                   <span className="text-text-muted">$</span>
-                  <span className="text-accent">{cmd.command}</span>
+                  <span className="text-accent">{cmd.text}</span>
+                  <CheckCircle2 className="w-3 h-3 text-success ml-auto shrink-0" />
+                </>
+              ) : (
+                <>
+                  <span className="text-text-muted pl-3">{cmd.text}</span>
                   <CheckCircle2 className="w-3 h-3 text-success ml-auto shrink-0" />
                 </>
               )}
@@ -113,80 +200,60 @@ function MobileBuildingVisual() {
   );
 }
 
-// Desktop terminal commands - more detailed
-const desktopTerminalCommands = [
-  { command: "npx create-next-app@latest", output: "Creating new Next.js app...", status: "success" },
-  { command: "npm install @prisma/client", output: "Installing database ORM...", status: "success" },
-  { command: "npm install stripe", output: "Adding payment processing...", status: "success" },
-  { command: "npx prisma generate", output: "Generating Prisma client...", status: "success" },
-  { command: "npm install next-auth", output: "Setting up authentication...", status: "success" },
-  { command: "npm run build", output: "Creating optimized build...", status: "success" },
-  { command: "vercel deploy --prod", output: "Deploying to production...", status: "success" },
-  { command: "", output: "✓ Deployed to https://app.vercel.app", status: "complete" },
-];
-
-// Desktop visual - terminal style build process
+// Desktop visual - terminal style build process with looping examples
 function DesktopBuildingVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
+  const [visibleLines, setVisibleLines] = useState<number>(0);
+  const [showCommand, setShowCommand] = useState(false);
+  const [isInitialized, setIsInitialized] = useState(false);
 
+  const currentProject = projectExamples[currentProjectIndex];
+
+  // Initialize the terminal animation after mount
   useEffect(() => {
-    if (!containerRef.current) return;
-
-    // Animate header
-    const header = containerRef.current.querySelector(".build-header");
-    anime({
-      targets: header,
-      opacity: [0, 1],
-      translateY: [10, 0],
-      duration: 400,
-      easing: "easeOutCubic",
-    });
-
-    // Animate terminal window
-    const terminal = containerRef.current.querySelector(".terminal-window");
-    anime({
-      targets: terminal,
-      opacity: [0, 1],
-      translateY: [15, 0],
-      duration: 400,
-      delay: 100,
-      easing: "easeOutCubic",
-    });
-
-    // Animate terminal lines with typewriter effect
-    const terminalLines = containerRef.current.querySelectorAll(".terminal-line");
-    anime({
-      targets: terminalLines,
-      opacity: [0, 1],
-      translateX: [-10, 0],
-      delay: anime.stagger(100, { start: 300 }),
-      duration: 300,
-      easing: "easeOutCubic",
-    });
-
-    // Animate tech stack
-    const techStackEl = containerRef.current.querySelector(".tech-stack");
-    anime({
-      targets: techStackEl,
-      opacity: [0, 1],
-      translateY: [10, 0],
-      delay: 1200,
-      duration: 400,
-      easing: "easeOutCubic",
-    });
-
-    // Animate speed indicator
-    const speedIndicator = containerRef.current.querySelector(".speed-indicator");
-    anime({
-      targets: speedIndicator,
-      opacity: [0, 1],
-      translateY: [10, 0],
-      scale: [0.95, 1],
-      delay: 1400,
-      duration: 450,
-      easing: "easeOutBack",
-    });
+    // Small delay to let the component mount, then start terminal animation
+    const timer = setTimeout(() => setIsInitialized(true), 300);
+    return () => clearTimeout(timer);
   }, []);
+
+  // Looping terminal animation
+  useEffect(() => {
+    if (!isInitialized) return;
+
+    // Reset state for new project
+    setVisibleLines(0);
+    setShowCommand(false);
+
+    // Show the npx create command first
+    const commandTimeout = setTimeout(() => {
+      setShowCommand(true);
+    }, 300);
+
+    return () => clearTimeout(commandTimeout);
+  }, [currentProjectIndex, isInitialized]);
+
+  // Progress through command outputs
+  useEffect(() => {
+    if (!isInitialized || !showCommand) return;
+
+    const totalLines = currentProject.commands.length;
+
+    if (visibleLines < totalLines) {
+      const timeout = setTimeout(() => {
+        setVisibleLines(prev => prev + 1);
+      }, 600); // 600ms between each line
+
+      return () => clearTimeout(timeout);
+    } else {
+      // All lines shown, wait then move to next project
+      const nextProjectTimeout = setTimeout(() => {
+        setCurrentProjectIndex(prev => (prev + 1) % projectExamples.length);
+      }, 2500); // Wait 2.5s before next project
+
+      return () => clearTimeout(nextProjectTimeout);
+    }
+  }, [visibleLines, showCommand, isInitialized, currentProject.commands.length]);
 
   return (
     <div
@@ -194,7 +261,7 @@ function DesktopBuildingVisual() {
       className="w-full h-full flex flex-col justify-between p-4 sm:p-5 lg:p-6"
     >
       {/* Header */}
-      <div className="build-header flex items-center justify-between opacity-0">
+      <div className="build-header flex items-center justify-between">
         <h3 className="text-sm font-semibold text-text-primary">
           Production Build Pipeline
         </h3>
@@ -205,7 +272,7 @@ function DesktopBuildingVisual() {
       </div>
 
       {/* Terminal Window */}
-      <div className="terminal-window flex-1 my-4 rounded-xl bg-[#0a0a0a] border border-border overflow-hidden opacity-0">
+      <div className="terminal-window flex-1 my-4 rounded-xl bg-[#0a0a0a] border border-border overflow-hidden">
         {/* Terminal header */}
         <div className="flex items-center gap-2 px-4 py-2.5 bg-surface border-b border-border">
           <div className="flex gap-1.5">
@@ -221,19 +288,32 @@ function DesktopBuildingVisual() {
         </div>
         {/* Terminal content */}
         <div className="p-4 font-mono text-left space-y-2 overflow-y-auto max-h-[320px]">
-          {desktopTerminalCommands.map((cmd, i) => (
-            <div key={i} className="terminal-line space-y-0.5 opacity-0">
-              {cmd.status === "complete" ? (
-                <div className="text-success text-sm font-medium">{cmd.output}</div>
+          {/* Main npx create command */}
+          {showCommand && (
+            <div className="terminal-line space-y-0.5 animate-fade-in">
+              <div className="flex items-center gap-2 text-sm">
+                <span className="text-primary">❯</span>
+                <span className="text-accent">npx create {currentProject.name}</span>
+              </div>
+            </div>
+          )}
+
+          {/* Output lines */}
+          {currentProject.commands.slice(0, visibleLines).map((cmd, i) => (
+            <div key={`${currentProjectIndex}-${i}`} className="terminal-line space-y-0.5 animate-fade-in">
+              {cmd.isComplete ? (
+                <div className="text-success text-sm font-medium">{cmd.text}</div>
+              ) : cmd.isCommand ? (
+                <div className="flex items-center gap-2 text-sm">
+                  <span className="text-primary">❯</span>
+                  <span className="text-accent">{cmd.text}</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-success ml-auto shrink-0" />
+                </div>
               ) : (
-                <>
-                  <div className="flex items-center gap-2 text-sm">
-                    <span className="text-primary">❯</span>
-                    <span className="text-accent">{cmd.command}</span>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-success ml-auto shrink-0" />
-                  </div>
-                  <div className="text-text-muted text-xs pl-5">{cmd.output}</div>
-                </>
+                <div className="flex items-center gap-2 text-sm">
+                  <span className="text-text-muted pl-4">{cmd.text}</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-success ml-auto shrink-0" />
+                </div>
               )}
             </div>
           ))}
@@ -241,7 +321,7 @@ function DesktopBuildingVisual() {
       </div>
 
       {/* Tech Stack */}
-      <div className="tech-stack flex items-center justify-between p-3 rounded-xl bg-surface border border-border opacity-0">
+      <div className="tech-stack flex items-center justify-between p-3 rounded-xl bg-surface border border-border">
         <span className="text-sm font-medium text-text-primary">
           Tech Stack:
         </span>
@@ -264,7 +344,7 @@ function DesktopBuildingVisual() {
       </div>
 
       {/* Speed Indicator */}
-      <div className="speed-indicator flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20 mt-3 opacity-0">
+      <div className="speed-indicator flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20 mt-3">
         <div className="flex items-center gap-2 flex-1">
           <Zap className="w-4 h-4 text-primary shrink-0" />
           <span className="text-sm font-medium text-text-primary">

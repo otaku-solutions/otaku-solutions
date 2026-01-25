@@ -19,7 +19,13 @@ import {
 
 const pageNames: Record<string, string> = {
   "/admin": "Dashboard",
+  "/admin/demos": "Demos",
+  "/admin/demos/dashboard": "Dashboard Demo",
+  "/admin/demos/workflow": "Workflow Demo",
+  "/admin/demos/chat": "Chat Demo",
   "/admin/studio": "Database",
+  "/admin/testimonials": "Testimonials",
+  "/admin/ideas": "Ideas",
 };
 
 export default function AdminLayout({

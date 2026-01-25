@@ -56,10 +56,10 @@ const upcomingDeadlines = [
 ];
 
 const categoryStats = [
-  { category: "Sales", count: 18, color: "hsl(var(--primary))" },
-  { category: "Marketing", count: 12, color: "hsl(var(--accent))" },
-  { category: "Onboarding", count: 8, color: "hsl(var(--success))" },
-  { category: "Support", count: 10, color: "hsl(var(--warning))" },
+  { category: "Sales", count: 18, color: "var(--primary)" },
+  { category: "Marketing", count: 12, color: "var(--accent)" },
+  { category: "Onboarding", count: 8, color: "var(--success)" },
+  { category: "Support", count: 10, color: "var(--warning)" },
 ];
 
 const priorityColors = {

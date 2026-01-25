@@ -8,7 +8,14 @@ interface NavLink {
   children?: Array<{ label: string; href: string }>;
 }
 
-const navLinks: NavLink[] = [];
+const navLinks: NavLink[] = [
+  {
+    label: "Resources",
+    children: [
+      { label: "Tutorials", href: "/resources/tutorials" },
+    ],
+  },
+];
 
 export function Navigation() {
   const router = useRouter();

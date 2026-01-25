@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BarChart3, Briefcase, ShoppingCart, LayoutDashboard, Phone, FileText } from "lucide-react";
+import { BarChart3, Briefcase, ShoppingCart, LayoutDashboard, Phone, FileText, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AnalyticsDashboard } from "./layouts/analytics-dashboard";
 import { CRMDashboard } from "./layouts/crm-dashboard";
@@ -9,8 +9,9 @@ import { SalesDashboard } from "./layouts/sales-dashboard";
 import { OverviewDashboard } from "./layouts/overview-dashboard";
 import { VoiceAgentDashboard } from "./layouts/voice-agent-dashboard";
 import { ContentHubDashboard } from "./layouts/content-hub-dashboard";
+import { AdminDashboard } from "./layouts/admin-dashboard";
 
-type DashboardType = "overview" | "voice-agent" | "content-hub" | "analytics" | "crm" | "sales";
+type DashboardType = "overview" | "voice-agent" | "content-hub" | "analytics" | "crm" | "sales" | "admin";
 
 interface DashboardOption {
   id: DashboardType;
@@ -71,6 +72,13 @@ const dashboardOptions: DashboardOption[] = [
     icon: ShoppingCart,
     gradient: "from-warning to-destructive",
   },
+  {
+    id: "admin",
+    name: "Admin",
+    description: "Platform administration",
+    icon: Shield,
+    gradient: "from-amber-500 to-orange-500",
+  },
 ];
 
 interface DashboardSelectorProps {
@@ -119,6 +127,7 @@ export function DashboardSelector({
         {activeDashboard === "analytics" && <AnalyticsDashboard />}
         {activeDashboard === "crm" && <CRMDashboard />}
         {activeDashboard === "sales" && <SalesDashboard />}
+        {activeDashboard === "admin" && <AdminDashboard />}
       </div>
     </div>
   );

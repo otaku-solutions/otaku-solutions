@@ -26,8 +26,8 @@ const pageViewsData = [
 ];
 
 const pageViewsConfig = {
-  views: { label: "Page Views", color: "hsl(var(--primary))" },
-  sessions: { label: "Sessions", color: "hsl(var(--accent))" },
+  views: { label: "Page Views", color: "var(--primary)" },
+  sessions: { label: "Sessions", color: "var(--accent)" },
 };
 
 interface TopPage {

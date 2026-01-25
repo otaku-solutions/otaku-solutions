@@ -25,17 +25,17 @@ const monthlyDeals = [
 ];
 
 const dealChartConfig = {
-  won: { label: "Won", color: "hsl(var(--success))" },
-  lost: { label: "Lost", color: "hsl(var(--destructive))" },
-  pending: { label: "Pending", color: "hsl(var(--accent))" },
+  won: { label: "Won", color: "var(--success)" },
+  lost: { label: "Lost", color: "var(--destructive)" },
+  pending: { label: "Pending", color: "var(--accent)" },
 };
 
 // Deals by stage
 const dealsByStage = [
-  { stage: "Negotiation", deals: 8, value: 245000, color: "hsl(var(--warning))" },
-  { stage: "Proposal", deals: 12, value: 380000, color: "hsl(var(--accent))" },
-  { stage: "Qualified", deals: 24, value: 520000, color: "hsl(var(--primary))" },
-  { stage: "Discovery", deals: 18, value: 290000, color: "hsl(var(--info))" },
+  { stage: "Negotiation", deals: 8, value: 245000, color: "var(--warning)" },
+  { stage: "Proposal", deals: 12, value: 380000, color: "var(--accent)" },
+  { stage: "Qualified", deals: 24, value: 520000, color: "var(--primary)" },
+  { stage: "Discovery", deals: 18, value: 290000, color: "var(--info)" },
 ];
 
 export function CRMDealsView() {

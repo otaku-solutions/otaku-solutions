@@ -1,12 +1,15 @@
-import NextAuth from "next-auth";
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import { prisma } from "@/lib/prisma";
-import { authConfig } from "./auth.config";
-
 /**
- * Main Auth.js v5 configuration
- * Includes Prisma adapter for database persistence
+ * Auth.js v5 configuration with Convex adapter
+ *
+ * This replaces the Prisma-based auth.ts
+ * Rename this file to auth.ts once Convex migration is complete
  */
+
+import NextAuth from "next-auth";
+import { ConvexAdapter, getConvexClient } from "@/lib/convex-adapter";
+import { authConfig } from "./auth.config";
+import { api } from "../convex/_generated/api";
+import type { Id } from "../convex/_generated/dataModel";
 
 declare module "next-auth" {
   interface Session {
@@ -33,19 +36,21 @@ interface _ExtendedJWT {
   role?: string;
 }
 
+// Get Convex client for auth operations
+const convexClient = getConvexClient();
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
   ...authConfig,
-  adapter: PrismaAdapter(prisma),
+  adapter: ConvexAdapter(convexClient),
   trustHost: true,
   callbacks: {
     ...authConfig.callbacks,
     async jwt({ token, account, user }) {
       // Initial sign in
       if (account && user) {
-        // Fetch user role from database
-        const dbUser = await prisma.user.findUnique({
-          where: { id: user.id },
-          select: { role: true },
+        // Fetch user role from Convex
+        const dbUser = await convexClient.query(api.authAdapter.getUser, {
+          id: user.id as Id<"users">,
         });
 
         return {
@@ -85,7 +90,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
     async signIn() {
       // Allow sign-in - the adapter handles user/account creation
-      // Post-login updates are handled in the signIn event
       return true;
     },
   },
@@ -95,9 +99,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       // Update last login timestamp after successful sign-in
       if (user.id) {
         try {
-          await prisma.user.update({
-            where: { id: user.id },
-            data: { lastLoginAt: new Date() },
+          await convexClient.mutation(api.authAdapter.updateUser, {
+            id: user.id as Id<"users">,
+            lastLoginAt: Date.now(),
           });
         } catch {
           // Ignore if user doesn't exist yet (first login)

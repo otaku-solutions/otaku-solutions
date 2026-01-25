@@ -231,11 +231,11 @@ export const systemHealth: SystemHealthItem[] = [
 export const apiUsageChartConfig = {
   requests: {
     label: "Requests",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   errors: {
     label: "Errors",
-    color: "hsl(var(--destructive))",
+    color: "var(--destructive)",
   },
 };
 

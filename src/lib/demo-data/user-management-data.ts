@@ -306,22 +306,22 @@ export const userGrowthData: UserGrowthData[] = [
 
 // Role distribution for DonutChart
 export const roleDistribution: RoleDistribution[] = [
-  { role: "Viewer", count: 892, color: "hsl(var(--primary))" },
-  { role: "Guest", count: 176, color: "hsl(var(--accent))" },
-  { role: "Editor", count: 156, color: "hsl(var(--success))" },
-  { role: "Manager", count: 18, color: "hsl(var(--warning))" },
-  { role: "Admin", count: 5, color: "hsl(var(--info))" },
+  { role: "Viewer", count: 892, color: "var(--primary)" },
+  { role: "Guest", count: 176, color: "var(--accent)" },
+  { role: "Editor", count: 156, color: "var(--success)" },
+  { role: "Manager", count: 18, color: "var(--warning))" },
+  { role: "Admin", count: 5, color: "var(--info))" },
 ];
 
 // Chart configs
 export const userGrowthChartConfig = {
   users: {
     label: "Total Users",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   active: {
     label: "Active Users",
-    color: "hsl(var(--accent))",
+    color: "var(--accent)",
   },
 };
 
@@ -331,23 +331,23 @@ export const roleDistributionChartConfig = {
   },
   viewer: {
     label: "Viewer",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   guest: {
     label: "Guest",
-    color: "hsl(var(--accent))",
+    color: "var(--accent)",
   },
   editor: {
     label: "Editor",
-    color: "hsl(var(--success))",
+    color: "var(--success)",
   },
   manager: {
     label: "Manager",
-    color: "hsl(var(--warning))",
+    color: "var(--warning))",
   },
   admin: {
     label: "Admin",
-    color: "hsl(var(--info))",
+    color: "var(--info))",
   },
 };
 

@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { Calendar, RefreshCw } from "lucide-react";
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
+import { Calendar } from "lucide-react";
+import { DemoSidebarProvider, DemoSidebarInset, DemoSidebarTrigger } from "../demo-sidebar";
 import { Button } from "@/components/ui/button";
 import { OverviewSidebar, type OverviewView } from "../sidebars/overview-sidebar";
 import {
@@ -67,15 +67,15 @@ export function OverviewDashboard() {
   };
 
   return (
-    <SidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
+    <DemoSidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
       <OverviewSidebar activeView={activeView} onViewChange={handleViewChange} />
-      <SidebarInset className="overflow-hidden">
+      <DemoSidebarInset className="overflow-hidden">
         <div className="flex flex-col h-full bg-background">
           {/* Header */}
           <header className="shrink-0 flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
             <div className="flex items-center gap-3">
               {/* Mobile sidebar trigger */}
-              <SidebarTrigger className="md:hidden h-9 w-9" />
+              <DemoSidebarTrigger className="md:hidden h-9 w-9" />
               <div>
                 <h1 className="text-lg font-semibold text-text-primary">
                   {viewTitles[activeView].title}
@@ -85,16 +85,10 @@ export function OverviewDashboard() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" className="gap-2">
-                <Calendar className="w-4 h-4" />
-                Today
-              </Button>
-              <Button variant="outline" size="sm" className="gap-2">
-                <RefreshCw className="w-4 h-4" />
-                Refresh
-              </Button>
-            </div>
+            <Button variant="outline" size="sm" className="gap-2">
+              <Calendar className="w-4 h-4" />
+              Today
+            </Button>
           </header>
 
           {/* Main Content */}
@@ -102,7 +96,7 @@ export function OverviewDashboard() {
             {renderContent()}
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </DemoSidebarInset>
+    </DemoSidebarProvider>
   );
 }

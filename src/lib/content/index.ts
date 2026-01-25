@@ -17,4 +17,3 @@
 export * from "./types";
 export * from "./hero-content";
 export * from "./services-content";
-export * from "./testimonials-content";

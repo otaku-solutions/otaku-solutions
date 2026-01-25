@@ -31,6 +31,34 @@ export function ModeProvider({ children }: ModeProviderProps) {
     setIsInitialized(true);
   }, []);
 
+  // Keyboard shortcuts: Shift+E/C/B for mode switching
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      // Ignore if typing in an input field
+      const target = event.target as HTMLElement;
+      if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) {
+        return;
+      }
+
+      if (event.shiftKey && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        const key = event.key.toLowerCase();
+        if (key === "e") {
+          event.preventDefault();
+          setMode("educate");
+        } else if (key === "c") {
+          event.preventDefault();
+          setMode("consult");
+        } else if (key === "b") {
+          event.preventDefault();
+          setMode("build");
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   // Update localStorage when mode changes
   const setMode = (newMode: ViewMode) => {
     setModeState(newMode);

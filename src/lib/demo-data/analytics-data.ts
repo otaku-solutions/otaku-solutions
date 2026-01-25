@@ -64,11 +64,11 @@ export const earningsTotals = {
 
 // Traffic sources donut chart
 export const trafficSources: TrafficSource[] = [
-  { source: "Organic Search", visitors: 45200, percentage: 42, color: "hsl(var(--primary))" },
-  { source: "Direct", visitors: 28100, percentage: 26, color: "hsl(var(--accent))" },
-  { source: "Referral", visitors: 18700, percentage: 17, color: "hsl(var(--success))" },
-  { source: "Social", visitors: 10800, percentage: 10, color: "hsl(var(--warning))" },
-  { source: "Email", visitors: 5400, percentage: 5, color: "hsl(var(--info))" },
+  { source: "Organic Search", visitors: 45200, percentage: 42, color: "var(--primary)" },
+  { source: "Direct", visitors: 28100, percentage: 26, color: "var(--accent)" },
+  { source: "Referral", visitors: 18700, percentage: 17, color: "var(--success)" },
+  { source: "Social", visitors: 10800, percentage: 10, color: "var(--warning)" },
+  { source: "Email", visitors: 5400, percentage: 5, color: "var(--info)" },
 ];
 
 // Sales by country
@@ -96,15 +96,15 @@ export const dailySales: DailySale[] = [
 export const earningsChartConfig = {
   earnings: {
     label: "Earnings",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   profit: {
     label: "Profit",
-    color: "hsl(var(--success))",
+    color: "var(--success)",
   },
   expense: {
     label: "Expense",
-    color: "hsl(var(--destructive))",
+    color: "var(--destructive)",
   },
 };
 
@@ -114,22 +114,22 @@ export const trafficChartConfig = {
   },
   organic: {
     label: "Organic Search",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   direct: {
     label: "Direct",
-    color: "hsl(var(--accent))",
+    color: "var(--accent)",
   },
   referral: {
     label: "Referral",
-    color: "hsl(var(--success))",
+    color: "var(--success)",
   },
   social: {
     label: "Social",
-    color: "hsl(var(--warning))",
+    color: "var(--warning)",
   },
   email: {
     label: "Email",
-    color: "hsl(var(--info))",
+    color: "var(--info)",
   },
 };

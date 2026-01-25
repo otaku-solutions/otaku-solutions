@@ -1,12 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ConvexHttpClient } from "convex/browser";
 import bcrypt from "bcrypt";
-import { prisma } from "@/lib/prisma";
+import { api } from "../../../../../convex/_generated/api";
 import {
   createAdminToken,
   setAdminCookie,
   clearAdminCookie,
   getAdminSession,
 } from "@/lib/admin-auth";
+
+// Convex client singleton
+let convexClient: ConvexHttpClient | null = null;
+
+function getConvexClient(): ConvexHttpClient {
+  if (!convexClient) {
+    const url = process.env.NEXT_PUBLIC_CONVEX_URL;
+    if (!url) {
+      throw new Error("NEXT_PUBLIC_CONVEX_URL is not set");
+    }
+    convexClient = new ConvexHttpClient(url);
+  }
+  return convexClient;
+}
 
 interface LoginRequest {
   email: string;
@@ -28,16 +43,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const client = getConvexClient();
+
     // Find user by email
-    const user = await prisma.user.findUnique({
-      where: { email: email.toLowerCase() },
-      select: {
-        id: true,
-        email: true,
-        name: true,
-        role: true,
-        password: true,
-      },
+    const user = await client.query(api.authAdapter.getUserByEmail, {
+      email: email.toLowerCase(),
     });
 
     // Check if user exists and is admin
@@ -67,7 +77,7 @@ export async function POST(request: NextRequest) {
 
     // Create token and set cookie
     const token = await createAdminToken({
-      userId: user.id,
+      userId: user._id,
       email: user.email!,
       role: user.role,
     });
@@ -75,15 +85,15 @@ export async function POST(request: NextRequest) {
     await setAdminCookie(token);
 
     // Update last login
-    await prisma.user.update({
-      where: { id: user.id },
-      data: { lastLoginAt: new Date() },
+    await client.mutation(api.authAdapter.updateUser, {
+      id: user._id,
+      lastLoginAt: Date.now(),
     });
 
     return NextResponse.json({
       success: true,
       user: {
-        id: user.id,
+        id: user._id,
         email: user.email,
         name: user.name,
         role: user.role,

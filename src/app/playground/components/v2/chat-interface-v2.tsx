@@ -7,16 +7,46 @@ import { Input, PromptInputTextarea, PromptInputActions } from "@/components/ai-
 import { MessageItem, type ChatMessage } from "./message-item";
 import { LoaderDots } from "@/components/ai-elements/loader";
 import { ShimmerLoading } from "@/components/ai-elements/shimmer";
-import { ArrowUp, Square, Bot, Mic, Brain, Code, Palette, Search } from "lucide-react";
+import { ArrowUp, Square, Bot, Mic, Brain, Code, Palette, Search, ListTodo } from "lucide-react";
 import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
 import { StickToBottom } from "use-stick-to-bottom";
-import { LLMSelector, type LLMProvider } from "../llm-selector";
-import { Suggestion } from "@/components/ai-elements";
+import { ModelSelector, type Model, Suggestion } from "@/components/ai-elements";
+
+// LLM Provider type for backward compatibility
+export type LLMProvider = "openai" | "anthropic" | "google";
+
+// Available models with full metadata
+const AVAILABLE_MODELS: Model[] = [
+  {
+    id: "anthropic",
+    name: "Claude 3.5 Sonnet",
+    provider: "Anthropic",
+    description: "Advanced reasoning and analysis with extended thinking capabilities",
+    contextLength: 200000,
+    capabilities: ["reasoning", "coding", "vision"],
+  },
+  {
+    id: "openai",
+    name: "GPT-4o",
+    provider: "OpenAI",
+    description: "Fast, intelligent responses with multimodal understanding",
+    contextLength: 128000,
+    capabilities: ["reasoning", "coding", "vision"],
+  },
+  {
+    id: "google",
+    name: "Gemini 2.0 Flash",
+    provider: "Google",
+    description: "Ultra-fast responses with strong multilingual support",
+    contextLength: 1000000,
+    capabilities: ["reasoning", "coding", "vision"],
+  },
+];
 import { FileUploadButton, type UploadedFile } from "./file-upload-button";
 import { AttachmentList } from "./attachment-list";
+import { CheckpointList, type ConversationCheckpoint } from "../checkpoint-list";
 import Lottie from "lottie-react";
 import aiSphereAnimation from "../../assets/ai-sphere-animation.json";
-import Link from "next/link";
 
 // Attachment data sent with messages
 export interface MessageAttachment {
@@ -37,6 +67,11 @@ interface ChatInterfaceV2Props {
   onProviderChange?: (provider: LLMProvider) => void;
   className?: string;
   userName?: string | null;
+  // Checkpoint props
+  checkpoints?: ConversationCheckpoint[];
+  onCreateCheckpoint?: (messageIndex: number, isAutoSave?: boolean) => Promise<ConversationCheckpoint | null | undefined>;
+  onRestoreCheckpoint?: (checkpointId: string) => void;
+  onDeleteCheckpoint?: (checkpointId: string) => void;
 }
 
 // Suggestion groups data
@@ -89,9 +124,10 @@ const suggestionGroups = [
 
 // Provider avatar component
 function ProviderAvatar({ provider }: { provider: LLMProvider }) {
-  const colors = {
+  const colors: Record<LLMProvider, string> = {
     openai: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
     anthropic: "border-orange-500/30 bg-orange-500/10 text-orange-400",
+    google: "border-blue-500/30 bg-blue-500/10 text-blue-400",
   };
 
   return (
@@ -116,11 +152,18 @@ export function ChatInterfaceV2({
   onProviderChange,
   className,
   userName,
+  checkpoints = [],
+  onCreateCheckpoint,
+  onRestoreCheckpoint,
+  onDeleteCheckpoint,
 }: ChatInterfaceV2Props) {
   const [input, setInput] = useState("");
   const [activeCategory, setActiveCategory] = useState("");
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [attachments, setAttachments] = useState<UploadedFile[]>([]);
+  // Toggle states for reasoning and task modes
+  const [reasoningEnabled, setReasoningEnabled] = useState(false);
+  const [taskModeEnabled, setTaskModeEnabled] = useState(false);
 
   // Speech recognition hook
   const {
@@ -323,8 +366,23 @@ export function ChatInterfaceV2({
           role="log"
         >
           <StickToBottom.Content className="mx-auto flex w-full max-w-4xl flex-col gap-4 p-6">
-            {displayMessages.map((message) => (
-              <MessageItem key={message.id} message={message} provider={provider} />
+            {/* Checkpoint List Panel */}
+            {checkpoints.length > 0 && onRestoreCheckpoint && onDeleteCheckpoint && (
+              <CheckpointList
+                checkpoints={checkpoints}
+                onRestore={onRestoreCheckpoint}
+                onDelete={onDeleteCheckpoint}
+                className="mb-4"
+              />
+            )}
+            {displayMessages.map((message, index) => (
+              <MessageItem
+                key={message.id}
+                message={message}
+                messageIndex={index}
+                provider={provider}
+                onSaveCheckpoint={onCreateCheckpoint ? (idx) => onCreateCheckpoint(idx, false) : undefined}
+              />
             ))}
 
             {/* Loading indicator for new response */}
@@ -405,13 +463,7 @@ export function ChatInterfaceV2({
         )}
 
         {/* Input Area */}
-        <div className="bg-primary/10 w-full rounded-2xl p-1 pt-0">
-          {/* Upgrade Banner */}
-          <div className="flex gap-2 px-4 py-2 text-xs text-muted-foreground">
-            Use our faster AI on Pro Plan <span>•</span>
-            <Link href="#" className="text-primary hover:underline">Upgrade</Link>
-          </div>
-
+        <div className="bg-primary/10 w-full rounded-2xl p-1 border border-primary/30 shadow-[0_0_20px_rgba(99,102,241,0.15)]">
           <Input
             value={input}
             onValueChange={setInput}
@@ -436,12 +488,48 @@ export function ChatInterfaceV2({
 
                 {/* Model selector */}
                 {onProviderChange && (
-                  <LLMSelector
-                    provider={provider}
-                    onChange={onProviderChange}
+                  <ModelSelector
+                    models={AVAILABLE_MODELS}
+                    value={provider}
+                    onChange={(modelId) => onProviderChange(modelId as LLMProvider)}
                     disabled={isLoading}
+                    className="w-[220px]"
                   />
                 )}
+
+                {/* Reasoning mode toggle */}
+                <Button
+                  type="button"
+                  variant={reasoningEnabled ? "default" : "outline"}
+                  size="icon"
+                  className={cn(
+                    "size-9 rounded-full transition-all",
+                    reasoningEnabled && "bg-purple-500 hover:bg-purple-600"
+                  )}
+                  aria-label={reasoningEnabled ? "Disable reasoning mode" : "Enable reasoning mode"}
+                  onClick={() => setReasoningEnabled(!reasoningEnabled)}
+                  disabled={isDisabled || isLoading}
+                  title="Request reasoning - AI will show its thinking process"
+                >
+                  <Brain className="size-4" />
+                </Button>
+
+                {/* Task mode toggle */}
+                <Button
+                  type="button"
+                  variant={taskModeEnabled ? "default" : "outline"}
+                  size="icon"
+                  className={cn(
+                    "size-9 rounded-full transition-all",
+                    taskModeEnabled && "bg-blue-500 hover:bg-blue-600"
+                  )}
+                  aria-label={taskModeEnabled ? "Disable task mode" : "Enable task mode"}
+                  onClick={() => setTaskModeEnabled(!taskModeEnabled)}
+                  disabled={isDisabled || isLoading}
+                  title="Task mode - AI will structure responses as task lists"
+                >
+                  <ListTodo className="size-4" />
+                </Button>
               </div>
 
               <div className="flex gap-2">

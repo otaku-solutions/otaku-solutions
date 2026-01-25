@@ -10,18 +10,18 @@ import {
   TrendingUp,
 } from "lucide-react";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarFooter,
-  SidebarSeparator,
-} from "@/components/ui/sidebar";
+  DemoSidebar,
+  DemoSidebarContent,
+  DemoSidebarGroup,
+  DemoSidebarGroupContent,
+  DemoSidebarGroupLabel,
+  DemoSidebarHeader,
+  DemoSidebarMenu,
+  DemoSidebarMenuButton,
+  DemoSidebarMenuItem,
+  DemoSidebarFooter,
+  DemoSidebarSeparator,
+} from "../demo-sidebar";
 
 export type AnalyticsView = "Dashboard" | "Analytics" | "Audience" | "Traffic" | "Performance" | "Reports" | "Settings";
 
@@ -50,8 +50,8 @@ export function AnalyticsSidebar({ activeView = "Dashboard", onViewChange }: Ana
   };
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-border">
-      <SidebarHeader className="p-4 group-data-[collapsible=icon]:hidden">
+    <DemoSidebar collapsible="icon" className="border-r border-border">
+      <DemoSidebarHeader className="p-4 group-data-[collapsible=icon]:hidden">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
             <BarChart3 className="w-4 h-4 text-white" />
@@ -63,18 +63,18 @@ export function AnalyticsSidebar({ activeView = "Dashboard", onViewChange }: Ana
             <p className="text-xs text-text-muted">Website Insights</p>
           </div>
         </div>
-      </SidebarHeader>
+      </DemoSidebarHeader>
 
-      <SidebarSeparator className="group-data-[collapsible=icon]:hidden" />
+      <DemoSidebarSeparator className="group-data-[collapsible=icon]:hidden" />
 
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Main</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
+      <DemoSidebarContent>
+        <DemoSidebarGroup>
+          <DemoSidebarGroupLabel>Main</DemoSidebarGroupLabel>
+          <DemoSidebarGroupContent>
+            <DemoSidebarMenu>
               {mainNavItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
+                <DemoSidebarMenuItem key={item.title}>
+                  <DemoSidebarMenuButton
                     isActive={activeView === item.title}
                     tooltip={item.title}
                     onClick={() => handleClick(item.title)}
@@ -82,20 +82,20 @@ export function AnalyticsSidebar({ activeView = "Dashboard", onViewChange }: Ana
                   >
                     <item.icon className="w-4 h-4" />
                     <span>{item.title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                  </DemoSidebarMenuButton>
+                </DemoSidebarMenuItem>
               ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+            </DemoSidebarMenu>
+          </DemoSidebarGroupContent>
+        </DemoSidebarGroup>
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Reports</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
+        <DemoSidebarGroup>
+          <DemoSidebarGroupLabel>Reports</DemoSidebarGroupLabel>
+          <DemoSidebarGroupContent>
+            <DemoSidebarMenu>
               {reportItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
+                <DemoSidebarMenuItem key={item.title}>
+                  <DemoSidebarMenuButton
                     isActive={activeView === item.title}
                     tooltip={item.title}
                     onClick={() => handleClick(item.title)}
@@ -103,18 +103,18 @@ export function AnalyticsSidebar({ activeView = "Dashboard", onViewChange }: Ana
                   >
                     <item.icon className="w-4 h-4" />
                     <span>{item.title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                  </DemoSidebarMenuButton>
+                </DemoSidebarMenuItem>
               ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
+            </DemoSidebarMenu>
+          </DemoSidebarGroupContent>
+        </DemoSidebarGroup>
+      </DemoSidebarContent>
 
-      <SidebarFooter className="p-2">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
+      <DemoSidebarFooter className="p-2">
+        <DemoSidebarMenu>
+          <DemoSidebarMenuItem>
+            <DemoSidebarMenuButton
               isActive={activeView === "Settings"}
               tooltip="Settings"
               onClick={() => handleClick("Settings")}
@@ -122,10 +122,10 @@ export function AnalyticsSidebar({ activeView = "Dashboard", onViewChange }: Ana
             >
               <Settings className="w-4 h-4" />
               <span>Settings</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
-    </Sidebar>
+            </DemoSidebarMenuButton>
+          </DemoSidebarMenuItem>
+        </DemoSidebarMenu>
+      </DemoSidebarFooter>
+    </DemoSidebar>
   );
 }

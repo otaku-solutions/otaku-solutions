@@ -23,7 +23,6 @@ const INTEGRATIONS = [
   { name: "Discord", logo: "/integrations/discord.svg" },
   { name: "Vapi", logo: "/integrations/vapi.svg" },
   { name: "LiveKit", logo: "/integrations/livekit.svg" },
-  { name: "Pipecat", logo: "/integrations/pipecat.svg" },
   { name: "Retell", logo: "/integrations/retell.png" },
   { name: "Hume", logo: "/integrations/hume.png" },
   { name: "Stripe", logo: "https://www.vectorlogo.zone/logos/stripe/stripe-icon.svg" },
@@ -199,7 +198,7 @@ export default function MultiOrbitSemiCircle() {
 
         {/* Mobile: Single orbit with 6 items */}
         {isMobile ? (
-          <OrbitPath radius={baseWidth * 0.28} iconSize={iconSize} items={mobileOrbit} duration={40} />
+          <OrbitPath radius={baseWidth * 0.44} iconSize={iconSize} items={mobileOrbit} duration={40} />
         ) : (
           <>
             {/* Tablet & Desktop: Inner orbit with 8 items */}

@@ -55,7 +55,7 @@ export function BarChartWidget({
           <CartesianGrid
             strokeDasharray="3 3"
             vertical={false}
-            stroke="hsl(var(--border))"
+            stroke="var(--chart-grid)"
           />
           <XAxis
             dataKey={xAxisKey}
@@ -63,18 +63,18 @@ export function BarChartWidget({
             axisLine={false}
             tickMargin={8}
             fontSize={12}
-            stroke="hsl(var(--text-muted))"
+            stroke="var(--chart-axis)"
           />
           <YAxis
             tickLine={false}
             axisLine={false}
             tickMargin={8}
             fontSize={12}
-            stroke="hsl(var(--text-muted))"
+            stroke="var(--chart-axis)"
             tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`}
           />
           <ChartTooltip
-            cursor={{ fill: "hsl(var(--surface-light))" }}
+            cursor={{ fill: "var(--surface-light)" }}
             content={<ChartTooltipContent />}
           />
           <ChartLegend content={<ChartLegendContent />} />

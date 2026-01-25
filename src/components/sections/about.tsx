@@ -68,8 +68,8 @@ const modeExtras: Record<ViewMode, {
   educate: {
     badge: "EDUCATE",
     lottie: "https://lottie.host/d3206870-f536-440c-a439-1d2e9ca61511/zHEco8C7fp.lottie",
-    actionText: "Join free course",
-    actionLink: "/individual/starter",
+    actionText: "Book a call",
+    actionLink: "/book",
   },
   consult: {
     badge: "STRATEGIZE",

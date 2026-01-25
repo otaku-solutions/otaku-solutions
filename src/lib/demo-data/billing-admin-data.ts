@@ -256,7 +256,7 @@ export const plans: Plan[] = [
     interval: "monthly",
     features: ["Up to 3 users", "Basic analytics", "Email support", "1GB storage"],
     activeCount: 1245,
-    color: "hsl(var(--text-muted))",
+    color: "var(--text-muted)",
   },
   {
     id: "plan_starter",
@@ -265,7 +265,7 @@ export const plans: Plan[] = [
     interval: "monthly",
     features: ["Up to 10 users", "Advanced analytics", "Priority support", "10GB storage", "API access"],
     activeCount: 456,
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   {
     id: "plan_pro",
@@ -274,7 +274,7 @@ export const plans: Plan[] = [
     interval: "monthly",
     features: ["Up to 50 users", "Full analytics suite", "24/7 support", "100GB storage", "API access", "Custom integrations"],
     activeCount: 312,
-    color: "hsl(var(--accent))",
+    color: "var(--accent)",
   },
   {
     id: "plan_enterprise",
@@ -283,7 +283,7 @@ export const plans: Plan[] = [
     interval: "monthly",
     features: ["Unlimited users", "Enterprise analytics", "Dedicated support", "Unlimited storage", "Full API access", "Custom integrations", "SLA guarantee"],
     activeCount: 124,
-    color: "hsl(var(--warning))",
+    color: "var(--warning)",
   },
 ];
 
@@ -305,48 +305,48 @@ export const revenueData: RevenueDataPoint[] = [
 
 // Revenue by plan for DonutChart
 export const revenueByPlan: RevenueByPlan[] = [
-  { plan: "Enterprise", revenue: 61876, percentage: 52, color: "hsl(var(--warning))" },
-  { plan: "Pro", revenue: 24648, percentage: 21, color: "hsl(var(--accent))" },
-  { plan: "Starter", revenue: 13224, percentage: 11, color: "hsl(var(--primary))" },
-  { plan: "Free", revenue: 0, percentage: 0, color: "hsl(var(--text-muted))" },
+  { plan: "Enterprise", revenue: 61876, percentage: 52, color: "var(--warning)" },
+  { plan: "Pro", revenue: 24648, percentage: 21, color: "var(--accent)" },
+  { plan: "Starter", revenue: 13224, percentage: 11, color: "var(--primary)" },
+  { plan: "Free", revenue: 0, percentage: 0, color: "var(--text-muted)" },
 ];
 
 // Conversion funnel for FunnelChart
 export const conversionFunnel: ConversionFunnelStep[] = [
-  { stage: "Trial Started", count: 1250, value: 1250, percentage: 100, color: "hsl(var(--text-muted))" },
-  { stage: "Trial Active", count: 875, value: 875, percentage: 70, color: "hsl(var(--primary))" },
-  { stage: "Converted to Paid", count: 456, value: 456, percentage: 36, color: "hsl(var(--accent))" },
-  { stage: "Upgraded Plan", count: 189, value: 189, percentage: 15, color: "hsl(var(--success))" },
+  { stage: "Trial Started", count: 1250, value: 1250, percentage: 100, color: "var(--text-muted)" },
+  { stage: "Trial Active", count: 875, value: 875, percentage: 70, color: "var(--primary)" },
+  { stage: "Converted to Paid", count: 456, value: 456, percentage: 36, color: "var(--accent)" },
+  { stage: "Upgraded Plan", count: 189, value: 189, percentage: 15, color: "var(--success)" },
 ];
 
 // Chart configs
 export const revenueChartConfig = {
   revenue: {
     label: "Revenue",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   subscriptions: {
     label: "Subscriptions",
-    color: "hsl(var(--accent))",
+    color: "var(--accent)",
   },
 };
 
 export const planChartConfig = {
   enterprise: {
     label: "Enterprise",
-    color: "hsl(var(--warning))",
+    color: "var(--warning)",
   },
   pro: {
     label: "Pro",
-    color: "hsl(var(--accent))",
+    color: "var(--accent)",
   },
   starter: {
     label: "Starter",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   free: {
     label: "Free",
-    color: "hsl(var(--text-muted))",
+    color: "var(--text-muted)",
   },
 };
 

@@ -24,8 +24,8 @@ const performanceData = [
 ];
 
 const chartConfig = {
-  value: { label: "Revenue", color: "hsl(var(--primary))" },
-  automations: { label: "Automations", color: "hsl(var(--accent))" } };
+  value: { label: "Revenue", color: "var(--primary)" },
+  automations: { label: "Automations", color: "var(--accent)" } };
 
 // Activity feed (reduced for compact view)
 const recentActivity = [

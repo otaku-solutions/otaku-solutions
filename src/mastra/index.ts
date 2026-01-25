@@ -9,6 +9,7 @@
 export {
   getModel,
   PLAYGROUND_SYSTEM_PROMPT,
+  getPlaygroundSystemPrompt,
   GATEWAY_MODELS,
   MODEL_DISPLAY_NAMES,
   getModelDisplayName,

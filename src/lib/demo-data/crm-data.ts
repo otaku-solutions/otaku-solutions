@@ -65,11 +65,11 @@ export const crmMetrics: CRMMetric[] = [
 
 // Leads by source
 export const leadsBySource: LeadSource[] = [
-  { source: "Website", count: 245, percentage: 35, color: "hsl(var(--primary))" },
-  { source: "Referral", count: 168, percentage: 24, color: "hsl(var(--accent))" },
-  { source: "LinkedIn", count: 126, percentage: 18, color: "hsl(var(--success))" },
-  { source: "Cold Outreach", count: 98, percentage: 14, color: "hsl(var(--warning))" },
-  { source: "Events", count: 63, percentage: 9, color: "hsl(var(--info))" },
+  { source: "Website", count: 245, percentage: 35, color: "var(--primary)" },
+  { source: "Referral", count: 168, percentage: 24, color: "var(--accent)" },
+  { source: "LinkedIn", count: 126, percentage: 18, color: "var(--success)" },
+  { source: "Cold Outreach", count: 98, percentage: 14, color: "var(--warning)" },
+  { source: "Events", count: 63, percentage: 9, color: "var(--info)" },
 ];
 
 // Task list
@@ -118,11 +118,11 @@ export const tasks: Task[] = [
 
 // Sales pipeline
 export const pipeline: PipelineStage[] = [
-  { stage: "Lead", count: 245, value: 1225000, percentage: 100, color: "hsl(var(--text-muted))" },
-  { stage: "Qualified", count: 156, value: 780000, percentage: 64, color: "hsl(var(--primary))" },
-  { stage: "Proposal", count: 89, value: 445000, percentage: 36, color: "hsl(var(--accent))" },
-  { stage: "Negotiation", count: 42, value: 210000, percentage: 17, color: "hsl(var(--warning))" },
-  { stage: "Won", count: 28, value: 140000, percentage: 11, color: "hsl(var(--success))" },
+  { stage: "Lead", count: 245, value: 1225000, percentage: 100, color: "var(--text-muted)" },
+  { stage: "Qualified", count: 156, value: 780000, percentage: 64, color: "var(--primary)" },
+  { stage: "Proposal", count: 89, value: 445000, percentage: 36, color: "var(--accent)" },
+  { stage: "Negotiation", count: 42, value: 210000, percentage: 17, color: "var(--warning)" },
+  { stage: "Won", count: 28, value: 140000, percentage: 11, color: "var(--success)" },
 ];
 
 // Leads table data
@@ -190,23 +190,23 @@ export const leadsChartConfig = {
   },
   website: {
     label: "Website",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   referral: {
     label: "Referral",
-    color: "hsl(var(--accent))",
+    color: "var(--accent)",
   },
   linkedin: {
     label: "LinkedIn",
-    color: "hsl(var(--success))",
+    color: "var(--success)",
   },
   coldOutreach: {
     label: "Cold Outreach",
-    color: "hsl(var(--warning))",
+    color: "var(--warning)",
   },
   events: {
     label: "Events",
-    color: "hsl(var(--info))",
+    color: "var(--info)",
   },
 };
 

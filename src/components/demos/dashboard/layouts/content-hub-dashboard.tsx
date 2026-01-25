@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { DemoSidebarInset, DemoSidebarProvider, DemoSidebarTrigger } from "../demo-sidebar";
 import { ContentHubSidebar, type ContentHubView } from "../sidebars/content-hub-sidebar";
 import {
   ContentHubDashboardView,
@@ -51,13 +51,13 @@ export function ContentHubDashboard() {
   };
 
   return (
-    <SidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
+    <DemoSidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
       <ContentHubSidebar activeView={activeView} onViewChange={setActiveView} />
-      <SidebarInset className="overflow-hidden">
+      <DemoSidebarInset className="overflow-hidden">
         <div className="flex flex-col h-full">
           <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-4 bg-surface">
             {/* Mobile sidebar trigger */}
-            <SidebarTrigger className="md:hidden h-9 w-9" />
+            <DemoSidebarTrigger className="md:hidden h-9 w-9" />
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-success" />
               <span className="font-medium text-text-primary">{activeView}</span>
@@ -67,7 +67,7 @@ export function ContentHubDashboard() {
             {renderContent()}
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </DemoSidebarInset>
+    </DemoSidebarProvider>
   );
 }

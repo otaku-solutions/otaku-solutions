@@ -20,7 +20,7 @@ const content: Record<ViewMode, ViewContent> = {
     description:
       "From fundamentals to advanced workflows — hands-on training for individuals and teams. No-code, AI agents, and automation platforms demystified.",
     cta: "Explore Courses",
-    ctaLink: "/individual",
+    ctaLink: "/book",
   },
   consult: {
     headline: "Strategic Guidance for Your Operations",

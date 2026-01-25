@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import anime from "animejs";
-import { BookOpen, Code, Zap, Award, TrendingUp, Terminal } from "lucide-react";
+import { BookOpen, Code, Award, Bot, Blocks, Webhook, Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -11,34 +11,53 @@ interface SkillProgress {
   progress: number;
   icon: typeof BookOpen;
   color: string;
+  bgColor: string;
+  barColor: string;
 }
 
 const skills: SkillProgress[] = [
+  {
+    name: "No-Code Tools",
+    progress: 94,
+    icon: Blocks,
+    color: "text-success",
+    bgColor: "bg-success/10",
+    barColor: "bg-success",
+  },
+  {
+    name: "Automation Workflows",
+    progress: 72,
+    icon: Webhook,
+    color: "text-amber-400",
+    bgColor: "bg-amber-400/10",
+    barColor: "bg-amber-400",
+  },
   {
     name: "AI Fundamentals",
     progress: 85,
     icon: BookOpen,
     color: "text-primary",
+    bgColor: "bg-primary/10",
+    barColor: "bg-primary",
   },
   {
-    name: "Automation Workflows",
-    progress: 72,
-    icon: Zap,
+    name: "A.I Agents",
+    progress: 78,
+    icon: Bot,
     color: "text-accent",
+    bgColor: "bg-accent/10",
+    barColor: "bg-accent",
   },
   {
-    name: "No-Code Tools",
-    progress: 94,
+    name: "Vibe Coding",
+    progress: 65,
     icon: Code,
-    color: "text-success",
+    color: "text-rose-400",
+    bgColor: "bg-rose-400/10",
+    barColor: "bg-rose-400",
   },
 ];
 
-const achievements = [
-  { label: "Courses Completed", value: "12" },
-  { label: "Skills Mastered", value: "8" },
-  { label: "Hours Learned", value: "156" },
-];
 
 // Mobile-specific visual - enhanced with tool logos
 function MobileLearningVisual() {
@@ -145,14 +164,20 @@ function MobileLearningVisual() {
 
       {/* Skill badges */}
       <div className="animate-item flex flex-wrap justify-center gap-2">
-        <span className="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium border border-primary/20">
-          AI Agents
-        </span>
-        <span className="px-3 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-medium border border-accent/20">
-          Automation
-        </span>
         <span className="px-3 py-1.5 rounded-full bg-success/10 text-success text-xs font-medium border border-success/20">
           No-Code
+        </span>
+        <span className="px-3 py-1.5 rounded-full bg-amber-400/10 text-amber-400 text-xs font-medium border border-amber-400/20">
+          Automation
+        </span>
+        <span className="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium border border-primary/20">
+          AI Fundamentals
+        </span>
+        <span className="px-3 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-medium border border-accent/20">
+          A.I Agents
+        </span>
+        <span className="px-3 py-1.5 rounded-full bg-rose-400/10 text-rose-400 text-xs font-medium border border-rose-400/20">
+          Vibe Coding
         </span>
       </div>
     </div>
@@ -166,72 +191,17 @@ function DesktopLearningVisual() {
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // Animate header
-    const header = containerRef.current.querySelector(".visual-header");
-    anime({
-      targets: header,
-      opacity: [0, 1],
-      translateY: [10, 0],
-      duration: 400,
-      easing: "easeOutCubic",
-    });
-
-    // Animate trophy icon
-    const trophy = containerRef.current.querySelector(".trophy-icon");
-    anime({
-      targets: trophy,
-      opacity: [0, 1],
-      scale: [0.8, 1],
-      delay: 100,
-      duration: 400,
-      easing: "easeOutCubic",
-    });
-
-    // Animate progress cards with stagger
-    const progressCards = containerRef.current.querySelectorAll(".skill-progress");
-    anime({
-      targets: progressCards,
-      opacity: [0, 1],
-      translateY: [15, 0],
-      delay: anime.stagger(80, { start: 200 }),
-      duration: 400,
-      easing: "easeOutCubic",
-    });
-
-    // Animate progress bar fills from 0 to their values
+    // Only animate progress bar fills - visible content shows immediately
     const progressBarFills = containerRef.current.querySelectorAll(".progress-bar-fill");
     progressBarFills.forEach((bar, index) => {
       const targetWidth = bar.getAttribute("data-value") || "0";
       anime({
         targets: bar,
         width: ["0%", `${targetWidth}%`],
-        delay: 400 + (index * 100),
+        delay: 200 + index * 100,
         duration: 600,
         easing: "easeOutCubic",
       });
-    });
-
-    // Animate achievement cards
-    const cards = containerRef.current.querySelectorAll(".achievement-card");
-    anime({
-      targets: cards,
-      opacity: [0, 1],
-      translateY: [10, 0],
-      delay: anime.stagger(80, { start: 520 }),
-      duration: 400,
-      easing: "easeOutCubic",
-    });
-
-    // Final element - growth indicator with completion feel
-    const growth = containerRef.current.querySelector(".growth-indicator");
-    anime({
-      targets: growth,
-      opacity: [0, 1],
-      translateY: [10, 0],
-      scale: [0.95, 1],
-      delay: 800,
-      duration: 450,
-      easing: "easeOutBack",
     });
   }, []);
 
@@ -241,35 +211,33 @@ function DesktopLearningVisual() {
       className="w-full h-full flex flex-col justify-between p-4 sm:p-5 lg:p-6"
     >
       {/* Header with Trophy */}
-      <div className="visual-header flex items-center justify-between opacity-0">
+      <div className="visual-header flex items-center justify-between">
         <div>
           <h3 className="text-base sm:text-lg font-semibold text-text-primary">
             Your Learning Journey
           </h3>
           <p className="text-xs sm:text-sm text-text-muted">Keep up the great work!</p>
         </div>
-        <div className="trophy-icon w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center opacity-0">
+        <div className="trophy-icon w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
           <Award className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
         </div>
       </div>
 
       {/* Skills Progress */}
       <div className="space-y-2 sm:space-y-3">
-        {skills.map((skill, index) => {
+        {skills.map((skill) => {
           const Icon = skill.icon;
           return (
             <div
               key={skill.name}
-              className="skill-progress p-3 sm:p-4 rounded-xl bg-surface border border-border opacity-0"
+              className="skill-progress p-3 sm:p-4 rounded-xl bg-surface border border-border"
             >
               <div className="flex items-center justify-between mb-2 sm:mb-3">
                 <div className="flex items-center gap-2 sm:gap-3">
                   <div
                     className={cn(
                       "w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center shrink-0",
-                      index === 0 && "bg-primary/10",
-                      index === 1 && "bg-accent/10",
-                      index === 2 && "bg-success/10"
+                      skill.bgColor
                     )}
                   >
                     <Icon className={cn("w-4 h-4 sm:w-5 sm:h-5", skill.color)} />
@@ -281,13 +249,13 @@ function DesktopLearningVisual() {
                     <p className="text-[10px] sm:text-xs text-text-muted">In progress</p>
                   </div>
                 </div>
-                <span className="text-base sm:text-lg font-bold text-primary">
+                <span className={cn("text-base sm:text-lg font-bold", skill.color)}>
                   {skill.progress}%
                 </span>
               </div>
               <div className="h-1.5 sm:h-2 rounded-full bg-border overflow-hidden">
                 <div
-                  className="progress-bar-fill h-full rounded-full bg-primary"
+                  className={cn("progress-bar-fill h-full rounded-full", skill.barColor)}
                   data-value={skill.progress}
                   style={{ width: 0 }}
                 />
@@ -297,28 +265,6 @@ function DesktopLearningVisual() {
         })}
       </div>
 
-      {/* Achievement Stats */}
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        {achievements.map((achievement) => (
-          <div
-            key={achievement.label}
-            className="achievement-card p-2 sm:p-3 rounded-xl bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/10 text-center opacity-0"
-          >
-            <div className="text-lg sm:text-2xl font-bold text-primary mb-0.5 sm:mb-1">
-              {achievement.value}
-            </div>
-            <div className="text-[10px] sm:text-xs text-text-muted leading-tight">
-              {achievement.label}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Growth Indicator */}
-      <div className="growth-indicator flex items-center gap-2 text-xs sm:text-sm text-success p-2 sm:p-3 rounded-lg bg-success/5 border border-success/20 opacity-0">
-        <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-        <span className="font-medium">+23% improvement this month</span>
-      </div>
     </div>
   );
 }

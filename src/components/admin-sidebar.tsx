@@ -7,7 +7,10 @@ import {
   ChevronsUpDown,
   Database,
   LayoutDashboard,
+  Lightbulb,
   LogOut,
+  MessageSquare,
+  Play,
   Shield,
 } from "lucide-react";
 
@@ -44,6 +47,21 @@ const navItems = [
     title: "Database",
     url: "/admin/studio",
     icon: Database,
+  },
+  {
+    title: "Demos",
+    url: "/admin/demos",
+    icon: Play,
+  },
+  {
+    title: "Ideas",
+    url: "/admin/ideas",
+    icon: Lightbulb,
+  },
+  {
+    title: "Testimonials",
+    url: "/admin/testimonials",
+    icon: MessageSquare,
   },
 ];
 

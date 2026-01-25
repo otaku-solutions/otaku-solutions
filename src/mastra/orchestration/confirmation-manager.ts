@@ -1,9 +1,24 @@
-import { prisma } from "@/lib/prisma";
+import { ConvexHttpClient } from "convex/browser";
+import { api } from "../../../convex/_generated/api";
 import type {
   ConfirmationDecision,
   ConfirmationRequiredEvent,
   ToolRiskLevel,
 } from "../types/stream-events";
+
+// Convex client singleton
+let convexClient: ConvexHttpClient | null = null;
+
+function getConvexClient(): ConvexHttpClient {
+  if (!convexClient) {
+    const url = process.env.NEXT_PUBLIC_CONVEX_URL;
+    if (!url) {
+      throw new Error("NEXT_PUBLIC_CONVEX_URL is not set");
+    }
+    convexClient = new ConvexHttpClient(url);
+  }
+  return convexClient;
+}
 
 /**
  * Tool confirmation configuration
@@ -227,30 +242,22 @@ export class ConfirmationManager {
     category: string
   ): Promise<{ decision: string } | null> {
     try {
-      // First check for specific tool preference
-      const toolPref = await prisma.toolConfirmationPreference.findUnique({
-        where: {
-          userId_toolName: {
-            userId: this.userId,
-            toolName,
-          },
-        },
+      const client = getConvexClient();
+
+      // Use the shouldAutoApprove query which checks both tool and category preferences
+      const result = await client.query(api.toolConfirmation.shouldAutoApprove, {
+        userId: this.userId,
+        toolName,
+        category,
       });
 
-      if (toolPref) {
-        return { decision: toolPref.decision };
+      if (result.autoAction === "approve") {
+        return { decision: "always_approve" };
+      } else if (result.autoAction === "deny") {
+        return { decision: "always_deny" };
       }
 
-      // Then check for category-wide preference
-      const categoryPref = await prisma.toolConfirmationPreference.findFirst({
-        where: {
-          userId: this.userId,
-          category,
-          toolName: null,
-        },
-      });
-
-      return categoryPref ? { decision: categoryPref.decision } : null;
+      return null;
     } catch (error) {
       console.error("Error getting user preference:", error);
       return null;
@@ -266,24 +273,13 @@ export class ConfirmationManager {
     decision: ConfirmationDecision
   ): Promise<void> {
     try {
-      await prisma.toolConfirmationPreference.upsert({
-        where: {
-          userId_toolName: {
-            userId: this.userId,
-            toolName,
-          },
-        },
-        update: {
-          decision,
-          category,
-          updatedAt: new Date(),
-        },
-        create: {
-          userId: this.userId,
-          toolName,
-          category,
-          decision,
-        },
+      const client = getConvexClient();
+
+      await client.mutation(api.toolConfirmation.savePreference, {
+        userId: this.userId,
+        toolName,
+        category,
+        decision,
       });
     } catch (error) {
       console.error("Error saving user preference:", error);
@@ -300,15 +296,15 @@ export class ConfirmationManager {
     responseTime: number
   ): Promise<void> {
     try {
-      await prisma.toolConfirmationEvent.create({
-        data: {
-          sessionId: this.sessionId,
-          userId: this.userId,
-          toolName,
-          args: args as object,
-          decision,
-          responseTime,
-        },
+      const client = getConvexClient();
+
+      await client.mutation(api.toolConfirmation.logConfirmationEvent, {
+        sessionId: this.sessionId,
+        userId: this.userId,
+        toolName,
+        args,
+        decision,
+        responseTime,
       });
     } catch (error) {
       console.error("Error logging confirmation event:", error);
@@ -326,16 +322,17 @@ export class ConfirmationManager {
     }>
   > {
     try {
-      const preferences = await prisma.toolConfirmationPreference.findMany({
-        where: { userId: this.userId },
-        select: {
-          toolName: true,
-          category: true,
-          decision: true,
-        },
+      const client = getConvexClient();
+
+      const preferences = await client.query(api.toolConfirmation.getUserPreferences, {
+        userId: this.userId,
       });
 
-      return preferences;
+      return preferences.map((p) => ({
+        toolName: p.toolName ?? null,
+        category: p.category ?? null,
+        decision: p.decision,
+      }));
     } catch (error) {
       console.error("Error getting user preferences:", error);
       return [];
@@ -347,13 +344,11 @@ export class ConfirmationManager {
    */
   async deletePreference(toolName: string): Promise<void> {
     try {
-      await prisma.toolConfirmationPreference.delete({
-        where: {
-          userId_toolName: {
-            userId: this.userId,
-            toolName,
-          },
-        },
+      const client = getConvexClient();
+
+      await client.mutation(api.toolConfirmation.deletePreferenceByTool, {
+        userId: this.userId,
+        toolName,
       });
     } catch (error) {
       console.error("Error deleting preference:", error);

@@ -14,15 +14,15 @@ const audienceStats = [
 ];
 
 const deviceData = [
-  { name: "Desktop", value: 58, color: "hsl(var(--primary))" },
-  { name: "Mobile", value: 35, color: "hsl(var(--accent))" },
-  { name: "Tablet", value: 7, color: "hsl(var(--success))" },
+  { name: "Desktop", value: 58, color: "var(--primary)" },
+  { name: "Mobile", value: 35, color: "var(--accent)" },
+  { name: "Tablet", value: 7, color: "var(--success)" },
 ];
 
 const deviceConfig = {
-  Desktop: { label: "Desktop", color: "hsl(var(--primary))" },
-  Mobile: { label: "Mobile", color: "hsl(var(--accent))" },
-  Tablet: { label: "Tablet", color: "hsl(var(--success))" },
+  Desktop: { label: "Desktop", color: "var(--primary)" },
+  Mobile: { label: "Mobile", color: "var(--accent)" },
+  Tablet: { label: "Tablet", color: "var(--success)" },
 };
 
 const ageData = [
@@ -35,7 +35,7 @@ const ageData = [
 ];
 
 const ageChartConfig = {
-  users: { label: "Users", color: "hsl(var(--primary))" },
+  users: { label: "Users", color: "var(--primary)" },
 };
 
 const geoData = [

@@ -25,8 +25,8 @@ const trafficData = [
 ];
 
 const trafficConfig = {
-  views: { label: "Page Views", color: "hsl(var(--primary))" },
-  visitors: { label: "Visitors", color: "hsl(var(--accent))" } };
+  views: { label: "Page Views", color: "var(--primary)" },
+  visitors: { label: "Visitors", color: "var(--accent)" } };
 
 // Traffic sources (reduced for compact view)
 const sourceData = [
@@ -37,15 +37,15 @@ const sourceData = [
 
 // Device breakdown
 const deviceData = [
-  { name: "Desktop", value: 58, color: "hsl(var(--primary))" },
-  { name: "Mobile", value: 35, color: "hsl(var(--accent))" },
-  { name: "Tablet", value: 7, color: "hsl(var(--success))" },
+  { name: "Desktop", value: 58, color: "var(--primary)" },
+  { name: "Mobile", value: 35, color: "var(--accent)" },
+  { name: "Tablet", value: 7, color: "var(--success)" },
 ];
 
 const deviceConfig = {
-  Desktop: { label: "Desktop", color: "hsl(var(--primary))" },
-  Mobile: { label: "Mobile", color: "hsl(var(--accent))" },
-  Tablet: { label: "Tablet", color: "hsl(var(--success))" } };
+  Desktop: { label: "Desktop", color: "var(--primary)" },
+  Mobile: { label: "Mobile", color: "var(--accent)" },
+  Tablet: { label: "Tablet", color: "var(--success)" } };
 
 // Page performance (reduced for compact view)
 const topPages = [
@@ -65,7 +65,7 @@ const realtimeData = [
 ];
 
 const realtimeConfig = {
-  visitors: { label: "Active Visitors", color: "hsl(var(--success))" } };
+  visitors: { label: "Active Visitors", color: "var(--success)" } };
 
 export function OverviewAnalyticsView() {
   return (

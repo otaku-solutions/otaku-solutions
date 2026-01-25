@@ -137,77 +137,18 @@ function DesktopStrategyVisual() {
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // Animate section header
-    const header = containerRef.current.querySelector(".section-header");
-    anime({
-      targets: header,
-      opacity: [0, 1],
-      translateY: [10, 0],
-      duration: 400,
-      easing: "easeOutCubic",
-    });
-
-    // Animate process flow steps
-    const steps = containerRef.current.querySelectorAll(".process-step");
-    anime({
-      targets: steps,
-      opacity: [0, 1],
-      translateX: [-15, 0],
-      delay: anime.stagger(80, { start: 100 }),
-      duration: 400,
-      easing: "easeOutCubic",
-    });
-
-    // Animate arrows
-    const arrows = containerRef.current.querySelectorAll(".arrow-icon");
-    anime({
-      targets: arrows,
-      opacity: [0, 1],
-      delay: anime.stagger(80, { start: 200 }),
-      duration: 300,
-      easing: "easeOutCubic",
-    });
-
-    // Animate metrics section
-    const metricsHeader = containerRef.current.querySelector(".metrics-header");
-    anime({
-      targets: metricsHeader,
-      opacity: [0, 1],
-      translateY: [10, 0],
-      delay: 450,
-      duration: 400,
-      easing: "easeOutCubic",
-    });
-
-    // Animate metric bars
+    // Only animate metric bars - visible content shows immediately
     const metricBars = containerRef.current.querySelectorAll(".metric-bar");
-    anime({
-      targets: metricBars,
-      width: ["0%", "100%"],
-      delay: anime.stagger(100, { start: 550 }),
-      duration: 800,
-      easing: "easeOutCubic",
-    });
-
-    // Animate checklist items
-    const checkItems = containerRef.current.querySelectorAll(".check-item");
-    anime({
-      targets: checkItems,
-      opacity: [0, 1],
-      translateX: [-10, 0],
-      delay: anime.stagger(80, { start: 750 }),
-      duration: 400,
-      easing: "easeOutCubic",
-    });
-
-    // Final completion signal on last checklist item
-    const lastCheck = containerRef.current.querySelector(".check-item:last-child");
-    anime({
-      targets: lastCheck,
-      scale: [0.95, 1],
-      delay: 1100,
-      duration: 450,
-      easing: "easeOutBack",
+    metricBars.forEach((bar, index) => {
+      const parent = bar.closest('[class*="space-y"]');
+      const afterValue = parent?.querySelector('[class*="font-bold"]')?.textContent?.replace('%', '') || '0';
+      anime({
+        targets: bar,
+        width: ["0%", `${afterValue}%`],
+        delay: 200 + index * 150,
+        duration: 800,
+        easing: "easeOutCubic",
+      });
     });
   }, []);
 
@@ -218,7 +159,7 @@ function DesktopStrategyVisual() {
     >
       {/* Process Flow */}
       <div className="space-y-2">
-        <h3 className="section-header text-xs sm:text-sm font-semibold text-text-primary opacity-0">
+        <h3 className="section-header text-xs sm:text-sm font-semibold text-text-primary">
           Strategic Process
         </h3>
         <div className="flex items-center gap-1 sm:gap-2">
@@ -231,7 +172,7 @@ function DesktopStrategyVisual() {
               <div key={step.label} className="flex items-center gap-1 sm:gap-2 flex-1">
                 <div
                   className={cn(
-                    "process-step flex-1 p-2 sm:p-3 rounded-lg sm:rounded-xl border transition-all opacity-0",
+                    "process-step flex-1 p-2 sm:p-3 rounded-lg sm:rounded-xl border transition-all",
                     isActive && "bg-primary/10 border-primary",
                     isCompleted && "bg-success/5 border-success/30",
                     !isActive && !isCompleted && "bg-surface border-border"
@@ -271,7 +212,7 @@ function DesktopStrategyVisual() {
                   </div>
                 </div>
                 {index < processSteps.length - 1 && (
-                  <ArrowRight className="arrow-icon w-3 h-3 sm:w-4 sm:h-4 text-border shrink-0 opacity-0" />
+                  <ArrowRight className="arrow-icon w-3 h-3 sm:w-4 sm:h-4 text-border shrink-0" />
                 )}
               </div>
             );
@@ -281,7 +222,7 @@ function DesktopStrategyVisual() {
 
       {/* Metrics Comparison */}
       <div className="space-y-2 sm:space-y-3">
-        <div className="metrics-header flex items-center justify-between opacity-0">
+        <div className="metrics-header flex items-center justify-between">
           <h3 className="text-xs sm:text-sm font-semibold text-text-primary">
             Performance Improvements
           </h3>
@@ -330,7 +271,7 @@ function DesktopStrategyVisual() {
           {checklist.map((item, index) => (
             <div
               key={index}
-              className="check-item flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-md sm:rounded-lg bg-surface border border-border opacity-0"
+              className="check-item flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-md sm:rounded-lg bg-surface border border-border"
             >
               <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-success shrink-0" />
               <span className="text-xs sm:text-sm text-text-secondary">{item}</span>

@@ -136,12 +136,12 @@ export const apiCallsData: ApiCallsData[] = [
 
 // Calls by endpoint (for donut chart)
 export const callsByEndpoint: CallsByEndpoint[] = [
-  { endpoint: "/auth/login", calls: 312400, percentage: 26, color: "hsl(var(--primary))" },
-  { endpoint: "/users", calls: 290880, percentage: 24, color: "hsl(var(--accent))" },
-  { endpoint: "/products", calls: 212500, percentage: 18, color: "hsl(var(--success))" },
-  { endpoint: "/orders", calls: 235600, percentage: 20, color: "hsl(var(--warning))" },
-  { endpoint: "/analytics", calls: 67300, percentage: 6, color: "hsl(var(--info))" },
-  { endpoint: "Other", calls: 81320, percentage: 6, color: "hsl(var(--text-muted))" },
+  { endpoint: "/auth/login", calls: 312400, percentage: 26, color: "var(--primary)" },
+  { endpoint: "/users", calls: 290880, percentage: 24, color: "var(--accent)" },
+  { endpoint: "/products", calls: 212500, percentage: 18, color: "var(--success)" },
+  { endpoint: "/orders", calls: 235600, percentage: 20, color: "var(--warning)" },
+  { endpoint: "/analytics", calls: 67300, percentage: 6, color: "var(--info)" },
+  { endpoint: "Other", calls: 81320, percentage: 6, color: "var(--text-muted)" },
 ];
 
 // Latency by endpoint (for bar chart)
@@ -160,11 +160,11 @@ export const latencyByEndpoint: LatencyByEndpoint[] = [
 export const apiCallsChartConfig = {
   calls: {
     label: "API Calls",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   errors: {
     label: "Errors",
-    color: "hsl(var(--destructive))",
+    color: "var(--destructive)",
   },
 };
 
@@ -174,34 +174,34 @@ export const callsByEndpointChartConfig = {
   },
   authLogin: {
     label: "/auth/login",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   users: {
     label: "/users",
-    color: "hsl(var(--accent))",
+    color: "var(--accent)",
   },
   products: {
     label: "/products",
-    color: "hsl(var(--success))",
+    color: "var(--success)",
   },
   orders: {
     label: "/orders",
-    color: "hsl(var(--warning))",
+    color: "var(--warning)",
   },
   analytics: {
     label: "/analytics",
-    color: "hsl(var(--info))",
+    color: "var(--info)",
   },
   other: {
     label: "Other",
-    color: "hsl(var(--text-muted))",
+    color: "var(--text-muted)",
   },
 };
 
 export const latencyChartConfig = {
   latency: {
     label: "Latency (ms)",
-    color: "hsl(var(--warning))",
+    color: "var(--warning)",
   },
 };
 

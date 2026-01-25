@@ -23,8 +23,8 @@ const runHistory = [
 ];
 
 const chartConfig = {
-  success: { label: "Successful", color: "hsl(var(--success))" },
-  failed: { label: "Failed", color: "hsl(var(--destructive))" } };
+  success: { label: "Successful", color: "var(--success)" },
+  failed: { label: "Failed", color: "var(--destructive)" } };
 
 // Active automations (reduced for compact view)
 const activeAutomations = [

@@ -2,10 +2,39 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { RefreshCw, Filter, Shield, AlertTriangle, CheckCircle, Clock } from "lucide-react";
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
+import { Filter, Shield, AlertTriangle, CheckCircle, Clock } from "lucide-react";
+import { DemoSidebarProvider, DemoSidebarInset, DemoSidebarTrigger } from "../demo-sidebar";
 import { Button } from "@/components/ui/button";
 import { ContentModerationSidebar, type ContentModerationView } from "../sidebars/content-moderation-sidebar";
+import { StatCard } from "../shared/stat-card";
+
+// Dashboard metrics with StatCard-compatible format
+const moderationMetrics = [
+  { title: "Pending Review", value: "47", change: 5.2, isPositive: false, icon: Clock, variant: "warning" as const },
+  { title: "Flagged Today", value: "23", change: 12.3, isPositive: false, icon: AlertTriangle, variant: "warning" as const },
+  { title: "Resolved", value: "312", change: 18.5, isPositive: true, icon: CheckCircle, variant: "success" as const },
+  { title: "Avg Response", value: "4.2m", change: 8.2, isPositive: true, icon: Shield, variant: "primary" as const },
+];
+
+// Moderation volume chart data
+const volumeData = [65, 45, 80, 55, 70, 40, 60];
+const volumeDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+// Content type breakdown
+const contentTypes = [
+  { type: "Images", value: 45, color: "bg-primary" },
+  { type: "Text", value: 30, color: "bg-accent" },
+  { type: "Videos", value: 15, color: "bg-success" },
+  { type: "Links", value: 10, color: "bg-warning" },
+];
+
+// Avatar color palette for moderators
+const avatarColors = [
+  { bg: "bg-primary/10", text: "text-primary" },
+  { bg: "bg-accent/10", text: "text-accent" },
+  { bg: "bg-success/10", text: "text-success" },
+  { bg: "bg-warning/10", text: "text-warning" },
+];
 
 const viewTitles: Record<ContentModerationView, { title: string; description: string }> = {
   Dashboard: { title: "Moderation Overview", description: "Monitor content moderation activity" },
@@ -16,59 +45,79 @@ const viewTitles: Record<ContentModerationView, { title: string; description: st
   Settings: { title: "Settings", description: "Configure moderation rules" },
 };
 
-// Placeholder Dashboard View
 function ModerationDashboardView() {
   return (
-    <div className="p-4 space-y-4">
-      {/* Stats Cards */}
+    <div className="p-3 space-y-3">
+      {/* Stats Row with StatCard */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {[
-          { label: "Pending Review", value: "47", icon: Clock, color: "text-yellow-500" },
-          { label: "Flagged Today", value: "23", icon: AlertTriangle, color: "text-red-500" },
-          { label: "Resolved", value: "312", icon: CheckCircle, color: "text-green-500" },
-          { label: "Avg Response", value: "4.2m", icon: Shield, color: "text-blue-500" },
-        ].map((stat, i) => (
-          <div key={i} className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
-            <div className="flex items-center gap-2 mb-2">
-              <stat.icon className={`w-4 h-4 ${stat.color}`} />
-              <span className="text-xs text-text-muted">{stat.label}</span>
-            </div>
-            <p className="text-2xl font-bold text-text-primary">{stat.value}</p>
+        {moderationMetrics.map((metric) => (
+          <div key={metric.title} className="animate-item opacity-0">
+            <StatCard
+              title={metric.title}
+              value={metric.value}
+              icon={metric.icon}
+              trend={{ value: metric.change, isPositive: metric.isPositive }}
+              variant={metric.variant}
+            />
           </div>
         ))}
       </div>
 
-      {/* Placeholder Charts */}
-      <div className="grid md:grid-cols-2 gap-4">
-        <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border h-48">
-          <h3 className="text-sm font-medium text-text-primary mb-4">Moderation Volume</h3>
-          <div className="h-32 flex items-end justify-around gap-2">
-            {[65, 45, 80, 55, 70, 40, 60].map((h, i) => (
-              <div key={i} className="flex-1 bg-primary/20 rounded-t" style={{ height: `${h}%` }} />
+      {/* Charts Row */}
+      <div className="grid md:grid-cols-2 gap-3">
+        <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
+          <h3 className="text-sm font-medium text-text-primary mb-3">Moderation Volume</h3>
+          <div className="h-28 flex items-end justify-around gap-2">
+            {volumeData.map((h, i) => (
+              <div key={i} className="flex-1 flex flex-col items-center gap-1">
+                <div
+                  className="w-full bg-gradient-to-t from-primary to-primary/60 rounded-t transition-all hover:opacity-80"
+                  style={{ height: `${h}%` }}
+                />
+                <span className="text-[10px] text-text-muted">{volumeDays[i]}</span>
+              </div>
             ))}
           </div>
         </div>
-        <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border h-48">
-          <h3 className="text-sm font-medium text-text-primary mb-4">Content Types</h3>
-          <div className="flex items-center justify-center h-32">
-            <div className="w-24 h-24 rounded-full border-8 border-primary/30 border-t-primary border-r-accent" />
+        <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
+          <h3 className="text-sm font-medium text-text-primary mb-3">Content Types</h3>
+          <div className="space-y-2">
+            {contentTypes.map((item) => (
+              <div key={item.type} className="flex items-center gap-2">
+                <span className="text-xs text-text-secondary w-16">{item.type}</span>
+                <div className="flex-1 h-2 bg-border rounded-full overflow-hidden">
+                  <div className={`h-full ${item.color} rounded-full`} style={{ width: `${item.value}%` }} />
+                </div>
+                <span className="text-xs font-medium text-text-primary w-8">{item.value}%</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
       {/* Recent Queue Items */}
       <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
-        <h3 className="text-sm font-medium text-text-primary mb-4">Recent Queue Items</h3>
+        <h3 className="text-sm font-medium text-text-primary mb-3">Recent Queue Items</h3>
         <div className="space-y-2">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-background border border-border">
+          {[
+            { id: 1, type: "Image", priority: "High", color: "warning" },
+            { id: 2, type: "Text", priority: "Medium", color: "primary" },
+            { id: 3, type: "Video", priority: "Low", color: "accent" },
+          ].map((item) => (
+            <div key={item.id} className="flex items-center justify-between p-3 rounded-lg bg-background border border-border">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded bg-primary/10 flex items-center justify-center">
-                  <AlertTriangle className="w-4 h-4 text-primary" />
+                <div className={`w-8 h-8 rounded ${
+                  item.color === 'warning' ? 'bg-warning/10' :
+                  item.color === 'primary' ? 'bg-primary/10' : 'bg-accent/10'
+                } flex items-center justify-center`}>
+                  <AlertTriangle className={`w-4 h-4 ${
+                    item.color === 'warning' ? 'text-warning' :
+                    item.color === 'primary' ? 'text-primary' : 'text-accent'
+                  }`} />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-text-primary">Content item #{i}</p>
-                  <p className="text-xs text-text-muted">Flagged for review</p>
+                  <p className="text-sm font-medium text-text-primary">Content item #{item.id}</p>
+                  <p className="text-xs text-text-muted">{item.type} • {item.priority} Priority</p>
                 </div>
               </div>
               <Button size="sm" variant="outline">Review</Button>
@@ -176,8 +225,8 @@ function ModerationReportsView() {
   );
 }
 
-// Placeholder Users View
 function ModerationUsersView() {
+  const moderators = ["Jordan Mitchell", "Casey Williams", "Riley Anderson", "Morgan Davis"];
   return (
     <div className="p-4 space-y-4">
       <div className="animate-item opacity-0 flex items-center justify-between">
@@ -186,20 +235,24 @@ function ModerationUsersView() {
       <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
         <h3 className="text-sm font-medium text-text-primary mb-4">Moderator Team</h3>
         <div className="space-y-3">
-          {["Jordan Mitchell", "Casey Williams", "Riley Anderson", "Morgan Davis"].map((name, i) => (
-            <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-background border border-border">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-medium text-primary">
-                  {name.split(" ").map(n => n[0]).join("")}
+          {moderators.map((name, i) => {
+            const colorIndex = i % avatarColors.length;
+            const color = avatarColors[colorIndex];
+            return (
+              <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-background border border-border">
+                <div className="flex items-center gap-3">
+                  <div className={`w-8 h-8 rounded-full ${color.bg} flex items-center justify-center text-xs font-medium ${color.text}`}>
+                    {name.split(" ").map(n => n[0]).join("")}
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-text-primary">{name}</p>
+                    <p className="text-xs text-text-muted">Reviewed: {150 - i * 20} items</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm font-medium text-text-primary">{name}</p>
-                  <p className="text-xs text-text-muted">Reviewed: {150 - i * 20} items</p>
-                </div>
+                <span className="text-xs text-text-muted">{(2.5 + i * 0.5).toFixed(1)}m avg</span>
               </div>
-              <span className="text-xs text-text-muted">{(2.5 + i * 0.5).toFixed(1)}m avg</span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
@@ -292,15 +345,15 @@ export function ContentModerationDashboard() {
   };
 
   return (
-    <SidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
+    <DemoSidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
       <ContentModerationSidebar activeView={activeView} onViewChange={handleViewChange} />
-      <SidebarInset className="overflow-hidden">
+      <DemoSidebarInset className="overflow-hidden">
         <div ref={containerRef} className="flex flex-col h-full bg-background">
           {/* Header */}
           <header className="shrink-0 animate-item opacity-0 flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
             <div className="flex items-center gap-3">
               {/* Mobile sidebar trigger */}
-              <SidebarTrigger className="md:hidden h-9 w-9" />
+              <DemoSidebarTrigger className="md:hidden h-9 w-9" />
               <div>
                 <h1 className="text-lg font-semibold text-text-primary">
                   {currentViewInfo.title}
@@ -310,16 +363,10 @@ export function ContentModerationDashboard() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" className="gap-2">
-                <Filter className="w-4 h-4" />
-                Filter
-              </Button>
-              <Button variant="outline" size="sm" className="gap-2">
-                <RefreshCw className="w-4 h-4" />
-                Refresh
-              </Button>
-            </div>
+            <Button variant="outline" size="sm" className="gap-2">
+              <Filter className="w-4 h-4" />
+              Filter
+            </Button>
           </header>
 
           {/* Main Content - Dynamic based on activeView */}
@@ -327,7 +374,7 @@ export function ContentModerationDashboard() {
             {renderContent()}
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </DemoSidebarInset>
+    </DemoSidebarProvider>
   );
 }

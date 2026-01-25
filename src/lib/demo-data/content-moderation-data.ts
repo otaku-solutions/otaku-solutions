@@ -405,10 +405,10 @@ export const moderationVolumeData: ModerationVolumeData[] = [
 
 // Content type distribution for donut chart
 export const contentTypeDistribution: ContentTypeData[] = [
-  { type: "Image", count: 156, percentage: 42, color: "hsl(var(--primary))" },
-  { type: "Text", count: 134, percentage: 36, color: "hsl(var(--accent))" },
-  { type: "Video", count: 56, percentage: 15, color: "hsl(var(--warning))" },
-  { type: "Link", count: 26, percentage: 7, color: "hsl(var(--success))" },
+  { type: "Image", count: 156, percentage: 42, color: "var(--primary)" },
+  { type: "Text", count: 134, percentage: 36, color: "var(--accent)" },
+  { type: "Video", count: 56, percentage: 15, color: "var(--warning)" },
+  { type: "Link", count: 26, percentage: 7, color: "var(--success)" },
 ];
 
 // Priority badge colors
@@ -444,15 +444,15 @@ export const contentTypeIcons: Record<ModerationItem["type"], string> = {
 export const moderationVolumeChartConfig = {
   flagged: {
     label: "Flagged",
-    color: "hsl(var(--warning))",
+    color: "var(--warning)",
   },
   resolved: {
     label: "Resolved",
-    color: "hsl(var(--success))",
+    color: "var(--success)",
   },
   escalated: {
     label: "Escalated",
-    color: "hsl(var(--destructive))",
+    color: "var(--destructive)",
   },
 };
 
@@ -462,18 +462,18 @@ export const contentTypeChartConfig = {
   },
   image: {
     label: "Image",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   text: {
     label: "Text",
-    color: "hsl(var(--accent))",
+    color: "var(--accent)",
   },
   video: {
     label: "Video",
-    color: "hsl(var(--warning))",
+    color: "var(--warning)",
   },
   link: {
     label: "Link",
-    color: "hsl(var(--success))",
+    color: "var(--success)",
   },
 };

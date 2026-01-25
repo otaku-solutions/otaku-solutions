@@ -25,22 +25,22 @@ const engagementData = [
 ];
 
 const engagementConfig = {
-  views: { label: "Views", color: "hsl(var(--primary))" },
-  likes: { label: "Likes", color: "hsl(var(--accent))" } };
+  views: { label: "Views", color: "var(--primary)" },
+  likes: { label: "Likes", color: "var(--accent)" } };
 
 // Content types
 const contentTypes = [
-  { name: "Articles", value: 45, color: "hsl(var(--primary))" },
-  { name: "Videos", value: 25, color: "hsl(var(--accent))" },
-  { name: "Infographics", value: 18, color: "hsl(var(--success))" },
-  { name: "Podcasts", value: 12, color: "hsl(var(--warning))" },
+  { name: "Articles", value: 45, color: "var(--primary)" },
+  { name: "Videos", value: 25, color: "var(--accent)" },
+  { name: "Infographics", value: 18, color: "var(--success)" },
+  { name: "Podcasts", value: 12, color: "var(--warning)" },
 ];
 
 const typesConfig = {
-  Articles: { label: "Articles", color: "hsl(var(--primary))" },
-  Videos: { label: "Videos", color: "hsl(var(--accent))" },
-  Infographics: { label: "Infographics", color: "hsl(var(--success))" },
-  Podcasts: { label: "Podcasts", color: "hsl(var(--warning))" } };
+  Articles: { label: "Articles", color: "var(--primary)" },
+  Videos: { label: "Videos", color: "var(--accent)" },
+  Infographics: { label: "Infographics", color: "var(--success)" },
+  Podcasts: { label: "Podcasts", color: "var(--warning)" } };
 
 // Recent posts (reduced for compact view)
 const recentPosts = [

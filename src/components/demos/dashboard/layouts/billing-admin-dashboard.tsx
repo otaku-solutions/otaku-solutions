@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { Calendar, Download, Plus, DollarSign, CreditCard, FileText, Package, BarChart3 } from "lucide-react";
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
+import { Calendar, Download, Plus, DollarSign, CreditCard, FileText, Package, TrendingUp, TrendingDown } from "lucide-react";
+import { DemoSidebarProvider, DemoSidebarInset, DemoSidebarTrigger } from "../demo-sidebar";
 import { Button } from "@/components/ui/button";
 import { BillingAdminSidebar, type BillingAdminView } from "../sidebars/billing-admin-sidebar";
+import { StatCard } from "../shared/stat-card";
 
 const viewTitles: Record<BillingAdminView, { title: string; description: string }> = {
   Dashboard: { title: "Billing Overview", description: "Monitor revenue and subscriptions" },
@@ -16,35 +17,123 @@ const viewTitles: Record<BillingAdminView, { title: string; description: string 
   Settings: { title: "Billing Settings", description: "Configure billing preferences" },
 };
 
-// Placeholder view components (to be replaced in Round 2)
+// Dashboard metrics with color variants
+const billingMetrics = [
+  { title: "MRR", value: "$47,890", change: 12.5, isPositive: true, icon: DollarSign, variant: "success" as const },
+  { title: "Active Subs", value: "892", change: 8.3, isPositive: true, icon: CreditCard, variant: "primary" as const },
+  { title: "Churn Rate", value: "2.3%", change: 0.5, isPositive: false, icon: TrendingDown, variant: "warning" as const },
+  { title: "Growth", value: "+12.5%", change: 3.2, isPositive: true, icon: TrendingUp, variant: "accent" as const },
+];
+
+// Revenue data for chart
+const revenueData = [
+  { month: "Jan", value: 35 },
+  { month: "Feb", value: 42 },
+  { month: "Mar", value: 38 },
+  { month: "Apr", value: 55 },
+  { month: "May", value: 48 },
+  { month: "Jun", value: 62 },
+  { month: "Jul", value: 58 },
+  { month: "Aug", value: 72 },
+  { month: "Sep", value: 68 },
+  { month: "Oct", value: 78 },
+  { month: "Nov", value: 85 },
+  { month: "Dec", value: 92 },
+];
+
+// Revenue by plan data
+const planRevenue = [
+  { name: "Enterprise", value: 65, color: "bg-primary" },
+  { name: "Pro", value: 45, color: "bg-accent" },
+  { name: "Starter", value: 25, color: "bg-success" },
+  { name: "Free", value: 0, color: "bg-warning" },
+];
+
+// Recent activity data
+const recentActivity = [
+  { action: "New subscription", customer: "Acme Corp", plan: "Enterprise", time: "2m ago", type: "success" },
+  { action: "Payment received", customer: "TechStart", plan: "Pro", time: "15m ago", type: "success" },
+  { action: "Subscription upgraded", customer: "GlobalTech", plan: "Enterprise", time: "1h ago", type: "primary" },
+  { action: "Cancellation", customer: "StartupXYZ", plan: "Starter", time: "3h ago", type: "warning" },
+];
+
 function BillingDashboardView() {
   return (
-    <div className="p-4 space-y-4">
+    <div className="p-3 space-y-3">
+      {/* Stats Row with StatCard */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {[
-          { label: "MRR", value: "$47,890", icon: DollarSign, color: "text-green-500" },
-          { label: "Active Subs", value: "892", icon: CreditCard, color: "text-blue-500" },
-          { label: "Churn Rate", value: "2.3%", icon: BarChart3, color: "text-amber-500" },
-          { label: "Growth", value: "+12.5%", icon: BarChart3, color: "text-primary" },
-        ].map((metric) => (
-          <div key={metric.label} className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
-            <div className="flex items-center gap-2 mb-2">
-              <metric.icon className={`w-4 h-4 ${metric.color}`} />
-              <span className="text-xs text-text-muted">{metric.label}</span>
-            </div>
-            <p className="text-xl font-bold text-text-primary">{metric.value}</p>
+        {billingMetrics.map((metric) => (
+          <div key={metric.title} className="animate-item opacity-0">
+            <StatCard
+              title={metric.title}
+              value={metric.value}
+              icon={metric.icon}
+              trend={{ value: metric.change, isPositive: metric.isPositive }}
+              variant={metric.variant}
+            />
           </div>
         ))}
       </div>
-      <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border h-48 flex items-center justify-center">
-        <p className="text-text-muted text-sm">Revenue Chart Placeholder</p>
-      </div>
-      <div className="grid md:grid-cols-2 gap-4">
-        <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border h-40 flex items-center justify-center">
-          <p className="text-text-muted text-sm">Revenue by Plan</p>
+
+      {/* Revenue Chart */}
+      <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
+        <h3 className="text-sm font-medium text-text-primary mb-3">Monthly Revenue</h3>
+        <div className="h-28 flex items-end justify-around gap-1">
+          {revenueData.map((item, i) => (
+            <div key={i} className="flex-1 flex flex-col items-center gap-1">
+              <div
+                className="w-full bg-gradient-to-t from-success to-success/60 rounded-t transition-all hover:opacity-80"
+                style={{ height: `${item.value}%` }}
+              />
+            </div>
+          ))}
         </div>
-        <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border h-40 flex items-center justify-center">
-          <p className="text-text-muted text-sm">Recent Activity</p>
+        <div className="flex justify-between mt-2 text-[10px] text-text-muted">
+          <span>Jan</span>
+          <span>Mar</span>
+          <span>May</span>
+          <span>Jul</span>
+          <span>Sep</span>
+          <span>Nov</span>
+        </div>
+      </div>
+
+      {/* Bottom Grid */}
+      <div className="grid md:grid-cols-2 gap-3">
+        {/* Revenue by Plan */}
+        <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
+          <h3 className="text-sm font-medium text-text-primary mb-3">Revenue by Plan</h3>
+          <div className="space-y-2">
+            {planRevenue.map((plan) => (
+              <div key={plan.name} className="flex items-center gap-2">
+                <span className="text-xs text-text-secondary w-20">{plan.name}</span>
+                <div className="flex-1 h-2 bg-border rounded-full overflow-hidden">
+                  <div className={`h-full ${plan.color} rounded-full`} style={{ width: `${plan.value}%` }} />
+                </div>
+                <span className="text-xs font-medium text-text-primary w-8">{plan.value}%</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Recent Activity */}
+        <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
+          <h3 className="text-sm font-medium text-text-primary mb-3">Recent Activity</h3>
+          <div className="space-y-2">
+            {recentActivity.map((item, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <div className={`w-2 h-2 rounded-full ${
+                  item.type === 'success' ? 'bg-success' :
+                  item.type === 'primary' ? 'bg-primary' : 'bg-warning'
+                }`} />
+                <div className="flex-1 min-w-0">
+                  <span className="text-xs text-text-primary truncate block">{item.action}</span>
+                  <span className="text-[10px] text-text-muted">{item.customer}</span>
+                </div>
+                <span className="text-[10px] text-text-muted">{item.time}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
@@ -245,15 +334,15 @@ export function BillingAdminDashboard() {
   };
 
   return (
-    <SidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
+    <DemoSidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
       <BillingAdminSidebar activeView={activeView} onViewChange={handleViewChange} />
-      <SidebarInset className="overflow-hidden">
+      <DemoSidebarInset className="overflow-hidden">
         <div ref={containerRef} className="flex flex-col h-full bg-background">
           {/* Header */}
           <header className="shrink-0 animate-item opacity-0 flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
             <div className="flex items-center gap-3">
               {/* Mobile sidebar trigger */}
-              <SidebarTrigger className="md:hidden h-9 w-9" />
+              <DemoSidebarTrigger className="md:hidden h-9 w-9" />
               <div>
                 <h1 className="text-lg font-semibold text-text-primary">
                   {currentViewInfo.title}
@@ -280,7 +369,7 @@ export function BillingAdminDashboard() {
             {renderContent()}
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </DemoSidebarInset>
+    </DemoSidebarProvider>
   );
 }

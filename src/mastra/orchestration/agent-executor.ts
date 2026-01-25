@@ -54,6 +54,8 @@ export interface ExecutorConfig {
   llmProvider: LLMProvider;
   /** URL of the Google Workspace MCP server */
   mcpServerUrl: string;
+  /** User's Google email address (for tool calls that require it) */
+  userEmail?: string;
 }
 
 /**
@@ -410,7 +412,7 @@ export class MultiAgentExecutor {
   ): Promise<string> {
     const { agentId, refinedQuery, context } = routingArgs;
     const model = getModel(this.config.llmProvider);
-    const systemPrompt = getSpecializedAgentPrompt(agentId);
+    const systemPrompt = getSpecializedAgentPrompt(agentId, this.config.userEmail);
     const agentTools = this.filterToolsForAgent(agentId);
 
     console.log(`Running ${agentId} agent with tools:`, Object.keys(agentTools));

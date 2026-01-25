@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { RefreshCw } from "lucide-react";
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
-import { Button } from "@/components/ui/button";
+import { DemoSidebarProvider, DemoSidebarInset, DemoSidebarTrigger } from "../demo-sidebar";
 import { VoiceAgentSidebar, type VoiceAgentView } from "../sidebars/voice-agent-sidebar";
 import {
   VoiceAgentDashboardView,
@@ -64,15 +62,15 @@ export function VoiceAgentDashboard() {
   };
 
   return (
-    <SidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
+    <DemoSidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
       <VoiceAgentSidebar activeView={activeView} onViewChange={handleViewChange} />
-      <SidebarInset className="overflow-hidden">
+      <DemoSidebarInset className="overflow-hidden">
         <div className="flex flex-col h-full bg-background">
           {/* Header */}
           <header className="shrink-0 flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
             <div className="flex items-center gap-3">
               {/* Mobile sidebar trigger */}
-              <SidebarTrigger className="md:hidden h-9 w-9" />
+              <DemoSidebarTrigger className="md:hidden h-9 w-9" />
               <div>
                 <h1 className="text-lg font-semibold text-text-primary">
                   {viewTitles[activeView].title}
@@ -82,15 +80,9 @@ export function VoiceAgentDashboard() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-success/10 border border-success/20">
-                <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
-                <span className="text-sm text-success font-medium">Live</span>
-              </div>
-              <Button variant="outline" size="sm" className="gap-2">
-                <RefreshCw className="w-4 h-4" />
-                Refresh
-              </Button>
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-success/10 border border-success/20">
+              <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
+              <span className="text-sm text-success font-medium">Live</span>
             </div>
           </header>
 
@@ -99,7 +91,7 @@ export function VoiceAgentDashboard() {
             {renderContent()}
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </DemoSidebarInset>
+    </DemoSidebarProvider>
   );
 }

@@ -17,7 +17,7 @@ export const heroContent: ModeContent<HeroContent> = {
     description:
       "[PLACEHOLDER: Describe the learning journey, outcomes, and accessibility. Focus on skill development and career growth. Example: 'From beginner to builder—our hands-on courses teach you practical AI and automation skills used by leading companies. Start learning today, no prior experience required.']",
     cta: "Start Learning",
-    ctaLink: "/individual",
+    ctaLink: "/book",
   },
   consult: {
     headline:
@@ -25,7 +25,7 @@ export const heroContent: ModeContent<HeroContent> = {
     description:
       "[PLACEHOLDER: Describe consulting services, benefits, and expertise. Focus on business outcomes and ROI. Example: 'We help companies identify AI opportunities, design automation workflows, and implement solutions that save time and reduce costs. Get expert guidance from strategy to execution.']",
     cta: "Get Expert Help",
-    ctaLink: "/companies",
+    ctaLink: "/book",
   },
   build: {
     headline:
@@ -33,6 +33,6 @@ export const heroContent: ModeContent<HeroContent> = {
     description:
       "[PLACEHOLDER: Describe implementation services, process, and deliverables. Focus on speed, quality, and results. Example: 'Skip the learning curve—our team builds production-ready AI agents and automation systems tailored to your business. From prototype to production in weeks, not months.']",
     cta: "Start Building",
-    ctaLink: "/companies",
+    ctaLink: "/book",
   },
 };

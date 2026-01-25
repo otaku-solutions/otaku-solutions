@@ -1,6 +1,11 @@
 import { PostgresStore, PgVector } from "@mastra/pg";
 import { Memory } from "@mastra/memory";
-import { gateway } from "ai";
+import { createGateway } from "@ai-sdk/gateway";
+
+// Create gateway with explicit API key configuration
+const gateway = createGateway({
+  apiKey: process.env.AI_GATEWAY_API_KEY || "",
+});
 
 // Singleton instances
 let postgresStore: PostgresStore | null = null;

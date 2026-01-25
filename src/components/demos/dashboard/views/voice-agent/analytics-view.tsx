@@ -26,8 +26,8 @@ const weeklyTrend = [
 ];
 
 const trendConfig = {
-  calls: { label: "Total Calls", color: "hsl(var(--primary))" },
-  handled: { label: "Handled", color: "hsl(var(--success))" },
+  calls: { label: "Total Calls", color: "var(--primary)" },
+  handled: { label: "Handled", color: "var(--success)" },
 };
 
 // Call reasons
@@ -40,20 +40,20 @@ const callReasons = [
 ];
 
 const reasonsConfig = {
-  calls: { label: "Calls", color: "hsl(var(--accent))" },
+  calls: { label: "Calls", color: "var(--accent)" },
 };
 
 // Resolution breakdown
 const resolutionData = [
-  { name: "First Call", value: 78, color: "hsl(var(--success))" },
-  { name: "Escalated", value: 14, color: "hsl(var(--warning))" },
-  { name: "Callback", value: 8, color: "hsl(var(--primary))" },
+  { name: "First Call", value: 78, color: "var(--success)" },
+  { name: "Escalated", value: 14, color: "var(--warning)" },
+  { name: "Callback", value: 8, color: "var(--primary)" },
 ];
 
 const resolutionConfig = {
-  "First Call": { label: "First Call Resolution", color: "hsl(var(--success))" },
-  "Escalated": { label: "Escalated", color: "hsl(var(--warning))" },
-  "Callback": { label: "Callback Required", color: "hsl(var(--primary))" },
+  "First Call": { label: "First Call Resolution", color: "var(--success)" },
+  "Escalated": { label: "Escalated", color: "var(--warning)" },
+  "Callback": { label: "Callback Required", color: "var(--primary)" },
 };
 
 // Performance metrics

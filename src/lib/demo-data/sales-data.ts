@@ -115,10 +115,10 @@ export const products: Product[] = [
 
 // Order status summary
 export const orderStatusData: OrderStatus[] = [
-  { status: "New Orders", count: 156, percentage: 35, color: "hsl(var(--primary))" },
-  { status: "In Progress", count: 98, percentage: 22, color: "hsl(var(--warning))" },
-  { status: "Completed", count: 167, percentage: 38, color: "hsl(var(--success))" },
-  { status: "Returned", count: 23, percentage: 5, color: "hsl(var(--destructive))" },
+  { status: "New Orders", count: 156, percentage: 35, color: "var(--primary)" },
+  { status: "In Progress", count: 98, percentage: 22, color: "var(--warning)" },
+  { status: "Completed", count: 167, percentage: 38, color: "var(--success)" },
+  { status: "Returned", count: 23, percentage: 5, color: "var(--destructive)" },
 ];
 
 // Orders table data
@@ -195,11 +195,11 @@ export const orders: Order[] = [
 export const revenueChartConfig = {
   desktop: {
     label: "Desktop",
-    color: "hsl(var(--primary))",
+    color: "var(--primary)",
   },
   mobile: {
     label: "Mobile",
-    color: "hsl(var(--accent))",
+    color: "var(--accent)",
   },
 };
 

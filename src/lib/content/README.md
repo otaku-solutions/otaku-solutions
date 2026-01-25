@@ -16,9 +16,10 @@ src/lib/content/
 ├── types.ts                  # TypeScript type definitions
 ├── hero-content.ts           # Hero section content per mode
 ├── services-content.ts       # Service stats/highlights per mode
-├── testimonials-content.ts   # Social proof per mode
 ├── index.ts                  # Barrel export
 └── README.md                 # This file
+
+Note: Testimonials are managed through the admin panel and stored in Convex database.
 ```
 
 ## Ideal Customer Profile (ICP) by Mode
@@ -142,7 +143,10 @@ src/lib/content/
 - Choose metrics that matter to that ICP
 - Ensure stats are verifiable/defensible
 
-### Testimonials
+### Testimonials (Database-Managed)
+
+Testimonials are collected and managed through the admin panel at `/admin/testimonials`. They are stored in the Convex database and displayed on the homepage based on approval status and featured flag.
+
 **Quote length:** 100-250 characters (20-40 words)
 
 **Good examples:**
@@ -158,6 +162,10 @@ src/lib/content/
 - Use conversational, authentic language
 - Focus on transformation, not just satisfaction
 - Include both what was achieved AND how it felt
+
+**Collection Methods:**
+1. Send invite via admin panel → client receives email link → submits testimonial
+2. Create manually in admin panel (for importing existing testimonials)
 
 ## Character Limits Reference
 
@@ -214,32 +222,6 @@ headline: "[PLACEHOLDER: Write headline targeting individuals/teams wanting to l
 **After:**
 ```typescript
 headline: "Master AI Skills That Actually Work"
-```
-
-### Testimonial (Build)
-
-**Before:**
-```typescript
-{
-  quote: "[PLACEHOLDER: Add testimonial from a company that had systems built. Focus on implementation quality and results.]",
-  author: "[Executive/Leader Name]",
-  role: "[Title, Company]",
-  rating: 5,
-  avatar: "BB",
-  mode: "build"
-}
-```
-
-**After:**
-```typescript
-{
-  quote: "They built a custom AI agent that handles 80% of our customer inquiries. The system has been running flawlessly for 6 months and our support team loves it.",
-  author: "Sarah Chen",
-  role: "Head of Customer Success, TechFlow",
-  rating: 5,
-  avatar: "SC",
-  mode: "build"
-}
 ```
 
 ## Testing Your Content

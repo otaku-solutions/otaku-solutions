@@ -10,18 +10,18 @@ import {
   Code,
 } from "lucide-react";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarFooter,
-  SidebarSeparator,
-} from "@/components/ui/sidebar";
+  DemoSidebar,
+  DemoSidebarContent,
+  DemoSidebarGroup,
+  DemoSidebarGroupContent,
+  DemoSidebarGroupLabel,
+  DemoSidebarHeader,
+  DemoSidebarMenu,
+  DemoSidebarMenuButton,
+  DemoSidebarMenuItem,
+  DemoSidebarFooter,
+  DemoSidebarSeparator,
+} from "../demo-sidebar";
 
 export type ApiDeveloperView = "Dashboard" | "Usage" | "Endpoints" | "Logs" | "Documentation" | "Settings";
 
@@ -49,8 +49,8 @@ export function ApiDeveloperSidebar({ activeView = "Dashboard", onViewChange }: 
   };
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-border">
-      <SidebarHeader className="p-4 group-data-[collapsible=icon]:hidden">
+    <DemoSidebar collapsible="icon" className="border-r border-border">
+      <DemoSidebarHeader className="p-4 group-data-[collapsible=icon]:hidden">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
             <Code className="w-4 h-4 text-white" />
@@ -62,18 +62,18 @@ export function ApiDeveloperSidebar({ activeView = "Dashboard", onViewChange }: 
             <p className="text-xs text-text-muted">Developer Portal</p>
           </div>
         </div>
-      </SidebarHeader>
+      </DemoSidebarHeader>
 
-      <SidebarSeparator className="group-data-[collapsible=icon]:hidden" />
+      <DemoSidebarSeparator className="group-data-[collapsible=icon]:hidden" />
 
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Main</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
+      <DemoSidebarContent>
+        <DemoSidebarGroup>
+          <DemoSidebarGroupLabel>Main</DemoSidebarGroupLabel>
+          <DemoSidebarGroupContent>
+            <DemoSidebarMenu>
               {mainNavItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
+                <DemoSidebarMenuItem key={item.title}>
+                  <DemoSidebarMenuButton
                     isActive={activeView === item.title}
                     tooltip={item.title}
                     onClick={() => handleClick(item.title)}
@@ -81,20 +81,20 @@ export function ApiDeveloperSidebar({ activeView = "Dashboard", onViewChange }: 
                   >
                     <item.icon className="w-4 h-4" />
                     <span>{item.title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                  </DemoSidebarMenuButton>
+                </DemoSidebarMenuItem>
               ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+            </DemoSidebarMenu>
+          </DemoSidebarGroupContent>
+        </DemoSidebarGroup>
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Resources</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
+        <DemoSidebarGroup>
+          <DemoSidebarGroupLabel>Resources</DemoSidebarGroupLabel>
+          <DemoSidebarGroupContent>
+            <DemoSidebarMenu>
               {resourceItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
+                <DemoSidebarMenuItem key={item.title}>
+                  <DemoSidebarMenuButton
                     isActive={activeView === item.title}
                     tooltip={item.title}
                     onClick={() => handleClick(item.title)}
@@ -102,18 +102,18 @@ export function ApiDeveloperSidebar({ activeView = "Dashboard", onViewChange }: 
                   >
                     <item.icon className="w-4 h-4" />
                     <span>{item.title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                  </DemoSidebarMenuButton>
+                </DemoSidebarMenuItem>
               ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
+            </DemoSidebarMenu>
+          </DemoSidebarGroupContent>
+        </DemoSidebarGroup>
+      </DemoSidebarContent>
 
-      <SidebarFooter className="p-2">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
+      <DemoSidebarFooter className="p-2">
+        <DemoSidebarMenu>
+          <DemoSidebarMenuItem>
+            <DemoSidebarMenuButton
               isActive={activeView === "Settings"}
               tooltip="Settings"
               onClick={() => handleClick("Settings")}
@@ -121,10 +121,10 @@ export function ApiDeveloperSidebar({ activeView = "Dashboard", onViewChange }: 
             >
               <Settings className="w-4 h-4" />
               <span>Settings</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
-    </Sidebar>
+            </DemoSidebarMenuButton>
+          </DemoSidebarMenuItem>
+        </DemoSidebarMenu>
+      </DemoSidebarFooter>
+    </DemoSidebar>
   );
 }

@@ -22,7 +22,7 @@ const usageByTier = [
 ];
 
 const usageChartConfig = {
-  usage: { label: "Usage", color: "hsl(var(--chart-1))" },
+  usage: { label: "Usage", color: "var(--chart-1)" },
 };
 
 export function UsageView() {

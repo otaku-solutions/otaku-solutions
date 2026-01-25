@@ -78,7 +78,7 @@ export function AreaChartWidget({
           <CartesianGrid
             strokeDasharray="3 3"
             vertical={false}
-            stroke="hsl(var(--border))"
+            stroke="var(--chart-grid)"
           />
           <XAxis
             dataKey={xAxisKey}
@@ -86,18 +86,18 @@ export function AreaChartWidget({
             axisLine={false}
             tickMargin={8}
             fontSize={12}
-            stroke="hsl(var(--text-muted))"
+            stroke="var(--chart-axis)"
           />
           <YAxis
             tickLine={false}
             axisLine={false}
             tickMargin={8}
             fontSize={12}
-            stroke="hsl(var(--text-muted))"
+            stroke="var(--chart-axis)"
             tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`}
           />
           <ChartTooltip
-            cursor={{ stroke: "hsl(var(--border))" }}
+            cursor={{ stroke: "var(--border)" }}
             content={<ChartTooltipContent />}
           />
           <ChartLegend content={<ChartLegendContent />} />

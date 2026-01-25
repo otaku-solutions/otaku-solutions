@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import anime from "animejs";
-import { RefreshCw, Plus, Puzzle, Key, Webhook, Settings, Cog, Activity } from "lucide-react";
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
+import { Plus, Puzzle, Key, Webhook, Settings, Cog, Activity } from "lucide-react";
+import { DemoSidebarProvider, DemoSidebarInset, DemoSidebarTrigger } from "../demo-sidebar";
 import { Button } from "@/components/ui/button";
 import { SystemSettingsSidebar, type SystemSettingsView } from "../sidebars/system-settings-sidebar";
+import { StatCard } from "../shared/stat-card";
 import {
-  settingsMetrics,
   integrations,
   apiKeys,
   webhooks,
@@ -19,6 +19,22 @@ import {
 } from "@/lib/demo-data/system-settings-data";
 import { cn } from "@/lib/utils";
 
+// Dashboard metrics with StatCard-compatible format
+const dashboardMetrics = [
+  { title: "Integrations", value: "12", change: 8.5, isPositive: true, icon: Puzzle, variant: "primary" as const },
+  { title: "API Keys", value: "8", change: 12.3, isPositive: true, icon: Key, variant: "accent" as const },
+  { title: "Webhooks", value: "6", change: 5.2, isPositive: true, icon: Webhook, variant: "success" as const },
+  { title: "Uptime", value: "99.9%", change: 0.1, isPositive: true, icon: Activity, variant: "success" as const },
+];
+
+// Integration icon color palette for variety
+const integrationColors = [
+  { bg: "from-primary/20 to-primary/10", icon: "text-primary" },
+  { bg: "from-accent/20 to-accent/10", icon: "text-accent" },
+  { bg: "from-success/20 to-success/10", icon: "text-success" },
+  { bg: "from-warning/20 to-warning/10", icon: "text-warning" },
+];
+
 const viewTitles: Record<SystemSettingsView, { title: string; description: string }> = {
   Dashboard: { title: "System Overview", description: "Monitor integrations, API usage, and system health" },
   General: { title: "General Settings", description: "Configure general system preferences" },
@@ -28,34 +44,27 @@ const viewTitles: Record<SystemSettingsView, { title: string; description: strin
   Settings: { title: "Advanced Settings", description: "Advanced configuration options" },
 };
 
-// Placeholder view components (to be replaced in Round 2)
 function SystemSettingsDashboardView() {
   return (
-    <div className="p-4 space-y-4">
-      {/* Metrics Grid */}
+    <div className="p-3 space-y-3">
+      {/* Stats Row with StatCard */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {settingsMetrics.map((metric, index) => (
-          <div key={index} className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-text-muted">{metric.title}</span>
-              {metric.icon === "integrations" && <Puzzle className="w-4 h-4 text-amber-500" />}
-              {metric.icon === "api" && <Key className="w-4 h-4 text-blue-500" />}
-              {metric.icon === "webhooks" && <Webhook className="w-4 h-4 text-purple-500" />}
-              {metric.icon === "uptime" && <Activity className="w-4 h-4 text-green-500" />}
-            </div>
-            <div className="text-2xl font-bold text-text-primary">{metric.value}</div>
-            {metric.change && (
-              <div className={cn("text-xs mt-1", metric.isPositive ? "text-green-500" : "text-red-500")}>
-                {metric.isPositive ? "+" : ""}{metric.change}% from last period
-              </div>
-            )}
+        {dashboardMetrics.map((metric) => (
+          <div key={metric.title} className="animate-item opacity-0">
+            <StatCard
+              title={metric.title}
+              value={metric.value}
+              icon={metric.icon}
+              trend={{ value: metric.change, isPositive: metric.isPositive }}
+              variant={metric.variant}
+            />
           </div>
         ))}
       </div>
 
       {/* System Health */}
       <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
-        <h3 className="font-semibold text-text-primary mb-3">System Health</h3>
+        <h3 className="text-sm font-medium text-text-primary mb-3">System Health</h3>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {systemHealth.map((item, index) => (
             <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-background border border-border">
@@ -73,24 +82,28 @@ function SystemSettingsDashboardView() {
 
       {/* Recent Integrations */}
       <div className="animate-item opacity-0 p-4 rounded-xl bg-surface border border-border">
-        <h3 className="font-semibold text-text-primary mb-3">Recent Integrations</h3>
+        <h3 className="text-sm font-medium text-text-primary mb-3">Recent Integrations</h3>
         <div className="space-y-2">
-          {integrations.slice(0, 4).map((integration) => (
-            <div key={integration.id} className="flex items-center justify-between p-3 rounded-lg bg-background border border-border">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center">
-                  <Puzzle className="w-4 h-4 text-amber-500" />
+          {integrations.slice(0, 4).map((integration, index) => {
+            const colorIndex = index % integrationColors.length;
+            const color = integrationColors[colorIndex];
+            return (
+              <div key={integration.id} className="flex items-center justify-between p-3 rounded-lg bg-background border border-border">
+                <div className="flex items-center gap-3">
+                  <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${color.bg} flex items-center justify-center`}>
+                    <Puzzle className={`w-4 h-4 ${color.icon}`} />
+                  </div>
+                  <div>
+                    <div className="text-sm font-medium text-text-primary">{integration.name}</div>
+                    <div className="text-xs text-text-muted">{integration.lastSync}</div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-sm font-medium text-text-primary">{integration.name}</div>
-                  <div className="text-xs text-text-muted">{integration.lastSync}</div>
-                </div>
+                <span className={cn("px-2 py-1 rounded-full text-xs border", integrationStatusColors[integration.status])}>
+                  {integration.status}
+                </span>
               </div>
-              <span className={cn("px-2 py-1 rounded-full text-xs border", integrationStatusColors[integration.status])}>
-                {integration.status}
-              </span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
@@ -102,8 +115,8 @@ function SystemSettingsGeneralView() {
     <div className="p-4 space-y-4">
       <div className="animate-item opacity-0 p-6 rounded-xl bg-surface border border-border">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center">
-            <Settings className="w-5 h-5 text-amber-500" />
+          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
+            <Settings className="w-5 h-5 text-primary" />
           </div>
           <div>
             <h3 className="font-semibold text-text-primary">General Settings</h3>
@@ -133,25 +146,29 @@ function SystemSettingsIntegrationsView() {
   return (
     <div className="p-4 space-y-4">
       <div className="animate-item opacity-0 grid grid-cols-1 md:grid-cols-2 gap-3">
-        {integrations.map((integration) => (
-          <div key={integration.id} className="p-4 rounded-xl bg-surface border border-border">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center">
-                  <Puzzle className="w-5 h-5 text-amber-500" />
+        {integrations.map((integration, index) => {
+          const colorIndex = index % integrationColors.length;
+          const color = integrationColors[colorIndex];
+          return (
+            <div key={integration.id} className="p-4 rounded-xl bg-surface border border-border">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${color.bg} flex items-center justify-center`}>
+                    <Puzzle className={`w-5 h-5 ${color.icon}`} />
+                  </div>
+                  <div>
+                    <div className="font-medium text-text-primary">{integration.name}</div>
+                    <div className="text-xs text-text-muted">{integration.description}</div>
+                  </div>
                 </div>
-                <div>
-                  <div className="font-medium text-text-primary">{integration.name}</div>
-                  <div className="text-xs text-text-muted">{integration.description}</div>
-                </div>
+                <span className={cn("px-2 py-1 rounded-full text-xs border", integrationStatusColors[integration.status])}>
+                  {integration.status}
+                </span>
               </div>
-              <span className={cn("px-2 py-1 rounded-full text-xs border", integrationStatusColors[integration.status])}>
-                {integration.status}
-              </span>
+              <div className="text-xs text-text-muted">Last sync: {integration.lastSync}</div>
             </div>
-            <div className="text-xs text-text-muted">Last sync: {integration.lastSync}</div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
@@ -321,14 +338,14 @@ export function SystemSettingsDashboard() {
   };
 
   return (
-    <SidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
+    <DemoSidebarProvider defaultOpen className="h-[400px] sm:h-[500px] md:h-[550px] overflow-hidden">
       <SystemSettingsSidebar activeView={activeView} onViewChange={handleViewChange} />
-      <SidebarInset className="overflow-hidden">
+      <DemoSidebarInset className="overflow-hidden">
         <div ref={containerRef} className="flex flex-col h-full bg-background">
           {/* Header */}
           <header className="shrink-0 animate-item opacity-0 flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
             <div className="flex items-center gap-3">
-              <SidebarTrigger className="md:hidden h-9 w-9" />
+              <DemoSidebarTrigger className="md:hidden h-9 w-9" />
               <div>
                 <h1 className="text-lg font-semibold text-text-primary">
                   {currentViewInfo.title}
@@ -338,16 +355,10 @@ export function SystemSettingsDashboard() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" className="gap-2">
-                <RefreshCw className="w-4 h-4" />
-                Refresh
-              </Button>
-              <Button size="sm" className="gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white border-0">
-                <Plus className="w-4 h-4" />
-                Add New
-              </Button>
-            </div>
+            <Button size="sm" className="gap-2">
+              <Plus className="w-4 h-4" />
+              Add New
+            </Button>
           </header>
 
           {/* Main Content */}
@@ -355,7 +366,7 @@ export function SystemSettingsDashboard() {
             {renderContent()}
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </DemoSidebarInset>
+    </DemoSidebarProvider>
   );
 }

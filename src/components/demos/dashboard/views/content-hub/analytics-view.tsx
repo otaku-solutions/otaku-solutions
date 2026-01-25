@@ -23,8 +23,8 @@ const viewsData = [
 ];
 
 const viewsConfig = {
-  views: { label: "Views", color: "hsl(var(--primary))" },
-  engagement: { label: "Engagements", color: "hsl(var(--accent))" } };
+  views: { label: "Views", color: "var(--primary)" },
+  engagement: { label: "Engagements", color: "var(--accent)" } };
 
 // Content performance
 const contentPerformance = [
@@ -36,21 +36,21 @@ const contentPerformance = [
 ];
 
 const performanceConfig = {
-  views: { label: "Views", color: "hsl(var(--accent))" } };
+  views: { label: "Views", color: "var(--accent)" } };
 
 // Traffic sources
 const trafficSources = [
-  { name: "Organic Search", value: 42, color: "hsl(var(--primary))" },
-  { name: "Direct", value: 28, color: "hsl(var(--accent))" },
-  { name: "Social Media", value: 18, color: "hsl(var(--success))" },
-  { name: "Email", value: 12, color: "hsl(var(--warning))" },
+  { name: "Organic Search", value: 42, color: "var(--primary)" },
+  { name: "Direct", value: 28, color: "var(--accent)" },
+  { name: "Social Media", value: 18, color: "var(--success)" },
+  { name: "Email", value: 12, color: "var(--warning)" },
 ];
 
 const sourcesConfig = {
-  "Organic Search": { label: "Organic Search", color: "hsl(var(--primary))" },
-  "Direct": { label: "Direct", color: "hsl(var(--accent))" },
-  "Social Media": { label: "Social Media", color: "hsl(var(--success))" },
-  "Email": { label: "Email", color: "hsl(var(--warning))" } };
+  "Organic Search": { label: "Organic Search", color: "var(--primary)" },
+  "Direct": { label: "Direct", color: "var(--accent)" },
+  "Social Media": { label: "Social Media", color: "var(--success)" },
+  "Email": { label: "Email", color: "var(--warning)" } };
 
 // Platform breakdown
 const platformBreakdown = [

@@ -22,8 +22,8 @@ const performanceData = [
 ];
 
 const chartConfig = {
-  calls: { label: "Calls Handled", color: "hsl(var(--primary))" },
-  satisfaction: { label: "Satisfaction", color: "hsl(var(--success))" } };
+  calls: { label: "Calls Handled", color: "var(--primary)" },
+  satisfaction: { label: "Satisfaction", color: "var(--success)" } };
 
 // Detailed agent list
 const agents = [

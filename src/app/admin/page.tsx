@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Database, Users, Activity, ArrowRight } from "lucide-react";
 import { AdminGuard } from "./components/admin-guard";
+import { Card } from "@/components/ui/card";
 
 interface Stats {
   users: number;
@@ -27,7 +28,7 @@ export default function AdminDashboard() {
     <AdminGuard>
       {/* Stats Grid */}
       <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-        <div className="bg-muted/50 rounded-xl p-6">
+        <Card className="p-6 py-6 gap-0">
           <div className="flex items-center gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
               <Users className="h-6 w-6 text-primary" />
@@ -37,9 +38,9 @@ export default function AdminDashboard() {
               <p className="text-sm text-muted-foreground">Total Users</p>
             </div>
           </div>
-        </div>
+        </Card>
 
-        <div className="bg-muted/50 rounded-xl p-6">
+        <Card className="p-6 py-6 gap-0">
           <div className="flex items-center gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-500/10">
               <Activity className="h-6 w-6 text-blue-500" />
@@ -49,9 +50,9 @@ export default function AdminDashboard() {
               <p className="text-sm text-muted-foreground">Playground Sessions</p>
             </div>
           </div>
-        </div>
+        </Card>
 
-        <div className="bg-muted/50 rounded-xl p-6">
+        <Card className="p-6 py-6 gap-0">
           <div className="flex items-center gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-500/10">
               <Database className="h-6 w-6 text-green-500" />
@@ -61,11 +62,11 @@ export default function AdminDashboard() {
               <p className="text-sm text-muted-foreground">Total Messages</p>
             </div>
           </div>
-        </div>
+        </Card>
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-muted/50 min-h-[50vh] flex-1 rounded-xl p-6">
+      <Card className="min-h-[50vh] flex-1 p-6 py-6">
         <h2 className="mb-4 text-lg font-semibold">Quick Actions</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <Link
@@ -100,7 +101,7 @@ export default function AdminDashboard() {
             <ArrowRight className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-foreground" />
           </Link>
         </div>
-      </div>
+      </Card>
     </AdminGuard>
   );
 }

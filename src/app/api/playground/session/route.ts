@@ -1,12 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ConvexHttpClient } from "convex/browser";
 import { auth } from "@/auth";
-import { prisma } from "@/lib/prisma";
+import { api } from "../../../../../convex/_generated/api";
+import type { Id } from "../../../../../convex/_generated/dataModel";
 import { validateMCPServers, type MCPServerType } from "@/lib/mcp/config";
 import type { LLMProvider } from "@/mastra/agents/playground-agent";
 import { checkRateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 
 // Session duration: 15 minutes
 const SESSION_DURATION_MS = 15 * 60 * 1000;
+
+// Convex client singleton
+let convexClient: ConvexHttpClient | null = null;
+
+function getConvexClient(): ConvexHttpClient {
+  if (!convexClient) {
+    const url = process.env.NEXT_PUBLIC_CONVEX_URL;
+    if (!url) {
+      throw new Error("NEXT_PUBLIC_CONVEX_URL is not set");
+    }
+    convexClient = new ConvexHttpClient(url);
+  }
+  return convexClient;
+}
 
 // Types for API responses
 interface SessionResponse {
@@ -88,71 +104,25 @@ export async function POST(request: NextRequest): Promise<NextResponse<SessionRe
       );
     }
 
-    // Check for existing active session and end it
-    const existingSession = await prisma.playgroundSession.findFirst({
-      where: {
-        userId: session.user.id,
-        endedAt: null,
-        expiresAt: { gt: new Date() },
-      },
+    const client = getConvexClient();
+
+    // Create session using Convex mutation
+    // The mutation handles ending existing sessions automatically
+    const result = await client.mutation(api.playgroundSessions.createSession, {
+      userId: session.user.id as Id<"users">,
+      provider: "google",
+      llmProvider,
+      mcpServers,
     });
 
-    if (existingSession) {
-      await prisma.playgroundSession.update({
-        where: { id: existingSession.id },
-        data: { endedAt: new Date() },
-      });
-
-      // Log session end analytics
-      await prisma.playgroundAnalytics.create({
-        data: {
-          sessionId: existingSession.id,
-          userId: session.user.id,
-          event: "session_end",
-          metadata: {
-            reason: "new_session_started",
-            messageCount: existingSession.messageCount,
-            toolCallCount: existingSession.toolCallCount,
-          },
-        },
-      });
-    }
-
-    // Calculate expiry time
-    const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
-
-    // Create new session
-    const playgroundSession = await prisma.playgroundSession.create({
-      data: {
-        userId: session.user.id,
-        expiresAt,
-        provider: "google",
-        mcpServers,
-        llmProvider,
-        messageCount: 0,
-        toolCallCount: 0,
-      },
-    });
-
-    // Log session start analytics
-    await prisma.playgroundAnalytics.create({
-      data: {
-        sessionId: playgroundSession.id,
-        userId: session.user.id,
-        event: "session_start",
-        metadata: {
-          llmProvider,
-          mcpServers,
-        },
-      },
-    });
+    const expiresAt = new Date(result.expiresAt);
 
     return NextResponse.json({
       success: true,
       data: {
-        sessionId: playgroundSession.id,
+        sessionId: result.sessionId,
         expiresAt: expiresAt.toISOString(),
-        timeRemaining: SESSION_DURATION_MS,
+        timeRemaining: result.timeRemaining,
         llmProvider,
         mcpServers,
         messageCount: 0,
@@ -183,6 +153,8 @@ export async function GET(request: NextRequest): Promise<NextResponse<SessionRes
       );
     }
 
+    const client = getConvexClient();
+
     // Get session ID from query params or find active session
     const searchParams = request.nextUrl.searchParams;
     const sessionId = searchParams.get("sessionId");
@@ -190,21 +162,18 @@ export async function GET(request: NextRequest): Promise<NextResponse<SessionRes
     let playgroundSession;
 
     if (sessionId) {
-      playgroundSession = await prisma.playgroundSession.findFirst({
-        where: {
-          id: sessionId,
-          userId: session.user.id,
-        },
+      playgroundSession = await client.query(api.playgroundSessions.getSession, {
+        sessionId: sessionId as Id<"playgroundSessions">,
       });
+
+      // Verify ownership
+      if (playgroundSession && playgroundSession.userId !== session.user.id) {
+        playgroundSession = null;
+      }
     } else {
       // Find most recent active session
-      playgroundSession = await prisma.playgroundSession.findFirst({
-        where: {
-          userId: session.user.id,
-          endedAt: null,
-          expiresAt: { gt: new Date() },
-        },
-        orderBy: { startedAt: "desc" },
+      playgroundSession = await client.query(api.playgroundSessions.getActiveSession, {
+        userId: session.user.id as Id<"users">,
       });
     }
 
@@ -216,25 +185,12 @@ export async function GET(request: NextRequest): Promise<NextResponse<SessionRes
     }
 
     // Check if session has expired
-    const now = new Date();
+    const now = Date.now();
     if (playgroundSession.expiresAt < now) {
       // Mark session as ended
-      await prisma.playgroundSession.update({
-        where: { id: playgroundSession.id },
-        data: { endedAt: now },
-      });
-
-      // Log session expiry
-      await prisma.playgroundAnalytics.create({
-        data: {
-          sessionId: playgroundSession.id,
-          userId: session.user.id,
-          event: "session_expired",
-          metadata: {
-            messageCount: playgroundSession.messageCount,
-            toolCallCount: playgroundSession.toolCallCount,
-          },
-        },
+      await client.mutation(api.playgroundSessions.endSession, {
+        sessionId: playgroundSession._id,
+        reason: "expired",
       });
 
       return NextResponse.json(
@@ -243,14 +199,22 @@ export async function GET(request: NextRequest): Promise<NextResponse<SessionRes
       );
     }
 
+    // Check if session was already ended
+    if (playgroundSession.endedAt !== undefined) {
+      return NextResponse.json(
+        { success: false, error: "Session has ended" },
+        { status: 410 }
+      );
+    }
+
     // Calculate time remaining
-    const timeRemaining = Math.max(0, playgroundSession.expiresAt.getTime() - now.getTime());
+    const timeRemaining = Math.max(0, playgroundSession.expiresAt - now);
 
     return NextResponse.json({
       success: true,
       data: {
-        sessionId: playgroundSession.id,
-        expiresAt: playgroundSession.expiresAt.toISOString(),
+        sessionId: playgroundSession._id,
+        expiresAt: new Date(playgroundSession.expiresAt).toISOString(),
         timeRemaining,
         llmProvider: playgroundSession.llmProvider as LLMProvider,
         mcpServers: playgroundSession.mcpServers,
@@ -282,6 +246,8 @@ export async function DELETE(request: NextRequest): Promise<NextResponse<{ succe
       );
     }
 
+    const client = getConvexClient();
+
     // Get session ID from query params
     const searchParams = request.nextUrl.searchParams;
     const sessionId = searchParams.get("sessionId");
@@ -289,22 +255,19 @@ export async function DELETE(request: NextRequest): Promise<NextResponse<{ succe
     let playgroundSession;
 
     if (sessionId) {
-      playgroundSession = await prisma.playgroundSession.findFirst({
-        where: {
-          id: sessionId,
-          userId: session.user.id,
-          endedAt: null,
-        },
+      playgroundSession = await client.query(api.playgroundSessions.getSession, {
+        sessionId: sessionId as Id<"playgroundSessions">,
       });
+
+      // Verify ownership and not ended
+      if (playgroundSession &&
+          (playgroundSession.userId !== session.user.id || playgroundSession.endedAt !== undefined)) {
+        playgroundSession = null;
+      }
     } else {
       // Find active session
-      playgroundSession = await prisma.playgroundSession.findFirst({
-        where: {
-          userId: session.user.id,
-          endedAt: null,
-          expiresAt: { gt: new Date() },
-        },
-        orderBy: { startedAt: "desc" },
+      playgroundSession = await client.query(api.playgroundSessions.getActiveSession, {
+        userId: session.user.id as Id<"users">,
       });
     }
 
@@ -316,25 +279,9 @@ export async function DELETE(request: NextRequest): Promise<NextResponse<{ succe
     }
 
     // End the session
-    const now = new Date();
-    await prisma.playgroundSession.update({
-      where: { id: playgroundSession.id },
-      data: { endedAt: now },
-    });
-
-    // Log session end analytics
-    await prisma.playgroundAnalytics.create({
-      data: {
-        sessionId: playgroundSession.id,
-        userId: session.user.id,
-        event: "session_end",
-        metadata: {
-          reason: "user_ended",
-          messageCount: playgroundSession.messageCount,
-          toolCallCount: playgroundSession.toolCallCount,
-          duration: now.getTime() - playgroundSession.startedAt.getTime(),
-        },
-      },
+    await client.mutation(api.playgroundSessions.endSession, {
+      sessionId: playgroundSession._id,
+      reason: "user_ended",
     });
 
     return NextResponse.json({ success: true });

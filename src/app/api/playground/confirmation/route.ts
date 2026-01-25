@@ -1,7 +1,23 @@
 import { NextResponse } from "next/server";
+import { ConvexHttpClient } from "convex/browser";
 import { auth } from "@/auth";
-import { prisma } from "@/lib/prisma";
+import { api } from "../../../../../convex/_generated/api";
+import type { Id } from "../../../../../convex/_generated/dataModel";
 import type { ConfirmationDecision } from "@/mastra/types/stream-events";
+
+// Convex client singleton
+let convexClient: ConvexHttpClient | null = null;
+
+function getConvexClient(): ConvexHttpClient {
+  if (!convexClient) {
+    const url = process.env.NEXT_PUBLIC_CONVEX_URL;
+    if (!url) {
+      throw new Error("NEXT_PUBLIC_CONVEX_URL is not set");
+    }
+    convexClient = new ConvexHttpClient(url);
+  }
+  return convexClient;
+}
 
 /**
  * POST /api/playground/confirmation
@@ -19,10 +35,11 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { confirmationId, decision, sessionId: _sessionId } = body as {
+    const { confirmationId, decision, sessionId, toolName } = body as {
       confirmationId: string;
       decision: ConfirmationDecision;
       sessionId?: string;
+      toolName?: string;
     };
 
     // Validate required fields
@@ -54,10 +71,28 @@ export async function POST(request: Request) {
       );
     }
 
-    // In a real implementation, this would communicate with the active
-    // ConfirmationManager instance. For now, we acknowledge the decision
-    // and return success. The actual confirmation handling happens via
-    // SSE in the chat endpoint.
+    const client = getConvexClient();
+
+    // If decision is "always" type, save the preference
+    if (decision === "always_approve" || decision === "always_deny") {
+      if (toolName) {
+        await client.mutation(api.toolConfirmation.savePreference, {
+          userId: session.user.id,
+          toolName,
+          decision,
+        });
+      }
+    }
+
+    // Log the confirmation event if we have session info
+    if (sessionId && toolName) {
+      await client.mutation(api.toolConfirmation.logConfirmationEvent, {
+        sessionId,
+        userId: session.user.id,
+        toolName,
+        decision,
+      });
+    }
 
     return NextResponse.json({
       success: true,
@@ -90,22 +125,22 @@ export async function GET(_request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const preferences = await prisma.toolConfirmationPreference.findMany({
-      where: { userId: session.user.id },
-      select: {
-        id: true,
-        toolName: true,
-        category: true,
-        decision: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-      orderBy: { updatedAt: "desc" },
+    const client = getConvexClient();
+
+    const preferences = await client.query(api.toolConfirmation.getUserPreferences, {
+      userId: session.user.id,
     });
 
     return NextResponse.json({
       success: true,
-      preferences,
+      preferences: preferences.map((p) => ({
+        id: p._id,
+        toolName: p.toolName,
+        category: p.category,
+        decision: p.decision,
+        createdAt: new Date(p.createdAt).toISOString(),
+        updatedAt: new Date(p.updatedAt).toISOString(),
+      })),
     });
   } catch (error) {
     console.error("Error fetching preferences:", error);
@@ -140,21 +175,30 @@ export async function DELETE(request: Request) {
       );
     }
 
+    const client = getConvexClient();
+
     if (preferenceId) {
       // Delete by ID
-      await prisma.toolConfirmationPreference.delete({
-        where: {
-          id: preferenceId,
-          userId: session.user.id, // Ensure user owns this preference
-        },
-      });
+      try {
+        await client.mutation(api.toolConfirmation.deletePreference, {
+          preferenceId: preferenceId as Id<"toolConfirmationPreferences">,
+        });
+      } catch (error) {
+        // Check if it was a not found error
+        const errorMessage = error instanceof Error ? error.message : "";
+        if (errorMessage.includes("not found") || errorMessage.includes("Document")) {
+          return NextResponse.json(
+            { error: "Preference not found" },
+            { status: 404 }
+          );
+        }
+        throw error;
+      }
     } else if (toolName) {
       // Delete by toolName
-      await prisma.toolConfirmationPreference.deleteMany({
-        where: {
-          userId: session.user.id,
-          toolName,
-        },
+      await client.mutation(api.toolConfirmation.deletePreferenceByTool, {
+        userId: session.user.id,
+        toolName,
       });
     }
 

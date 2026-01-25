@@ -26,22 +26,22 @@ const callVolumeData = [
 ];
 
 const callVolumeConfig = {
-  inbound: { label: "Inbound", color: "hsl(var(--primary))" },
-  outbound: { label: "Outbound", color: "hsl(var(--accent))" },
-  completed: { label: "Completed", color: "hsl(var(--success))" },
+  inbound: { label: "Inbound", color: "var(--primary)" },
+  outbound: { label: "Outbound", color: "var(--accent)" },
+  completed: { label: "Completed", color: "var(--success)" },
 };
 
 // Sentiment data
 const sentimentData = [
-  { name: "Positive", value: 68, color: "hsl(var(--success))" },
-  { name: "Neutral", value: 24, color: "hsl(var(--warning))" },
-  { name: "Negative", value: 8, color: "hsl(var(--destructive))" },
+  { name: "Positive", value: 68, color: "var(--success)" },
+  { name: "Neutral", value: 24, color: "var(--warning)" },
+  { name: "Negative", value: 8, color: "var(--destructive)" },
 ];
 
 const sentimentConfig = {
-  Positive: { label: "Positive", color: "hsl(var(--success))" },
-  Neutral: { label: "Neutral", color: "hsl(var(--warning))" },
-  Negative: { label: "Negative", color: "hsl(var(--destructive))" },
+  Positive: { label: "Positive", color: "var(--success)" },
+  Neutral: { label: "Neutral", color: "var(--warning)" },
+  Negative: { label: "Negative", color: "var(--destructive)" },
 };
 
 // Active calls (reduced for compact view)

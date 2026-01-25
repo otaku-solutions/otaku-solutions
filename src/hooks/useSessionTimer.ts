@@ -38,6 +38,8 @@ interface UseSessionTimerReturn {
   reset: () => void;
   /** Add time to the timer (in seconds) */
   addTime: (seconds: number) => void;
+  /** Set time remaining directly (in seconds) - used when resuming session */
+  setTimeRemaining: (seconds: number) => void;
 }
 
 export function useSessionTimer(
@@ -51,7 +53,7 @@ export function useSessionTimer(
     autoStart = true,
   } = options;
 
-  const [timeRemaining, setTimeRemaining] = useState(duration);
+  const [timeRemaining, setTimeRemainingState] = useState(duration);
   const [isRunning, setIsRunning] = useState(autoStart);
   const [isExpired, setIsExpired] = useState(false);
 
@@ -99,16 +101,29 @@ export function useSessionTimer(
   // Reset the timer
   const reset = useCallback(() => {
     clearTimer();
-    setTimeRemaining(duration);
+    setTimeRemainingState(duration);
     setIsExpired(false);
     setIsRunning(autoStart);
   }, [duration, autoStart, clearTimer]);
 
   // Add time to the timer
   const addTime = useCallback((seconds: number) => {
-    setTimeRemaining((prev) => Math.max(0, prev + seconds));
+    setTimeRemainingState((prev) => Math.max(0, prev + seconds));
     if (isExpired && seconds > 0) {
       setIsExpired(false);
+    }
+  }, [isExpired]);
+
+  // Set time remaining directly (for resuming sessions)
+  const setTimeRemainingValue = useCallback((seconds: number) => {
+    const clamped = Math.max(0, seconds);
+    setTimeRemainingState(clamped);
+    if (clamped > 0 && isExpired) {
+      setIsExpired(false);
+      setIsRunning(true);
+    } else if (clamped === 0) {
+      setIsExpired(true);
+      setIsRunning(false);
     }
   }, [isExpired]);
 
@@ -120,7 +135,7 @@ export function useSessionTimer(
     }
 
     intervalRef.current = setInterval(() => {
-      setTimeRemaining((prev) => {
+      setTimeRemainingState((prev) => {
         if (prev <= 1) {
           setIsRunning(false);
           setIsExpired(true);
@@ -150,6 +165,7 @@ export function useSessionTimer(
     pause,
     reset,
     addTime,
+    setTimeRemaining: setTimeRemainingValue,
   };
 }
 

@@ -14,19 +14,19 @@ const trafficStats = [
 ];
 
 const sourceData = [
-  { name: "Organic Search", value: 43.5, color: "hsl(var(--primary))" },
-  { name: "Direct", value: 26.8, color: "hsl(var(--accent))" },
-  { name: "Referral", value: 18.1, color: "hsl(var(--success))" },
+  { name: "Organic Search", value: 43.5, color: "var(--primary)" },
+  { name: "Direct", value: 26.8, color: "var(--accent)" },
+  { name: "Referral", value: 18.1, color: "var(--success)" },
   { name: "Social", value: 8.2, color: "hsl(142 76% 36%)" },
-  { name: "Email", value: 3.4, color: "hsl(var(--destructive))" },
+  { name: "Email", value: 3.4, color: "var(--destructive)" },
 ];
 
 const sourceConfig = {
-  "Organic Search": { label: "Organic Search", color: "hsl(var(--primary))" },
-  "Direct": { label: "Direct", color: "hsl(var(--accent))" },
-  "Referral": { label: "Referral", color: "hsl(var(--success))" },
+  "Organic Search": { label: "Organic Search", color: "var(--primary)" },
+  "Direct": { label: "Direct", color: "var(--accent)" },
+  "Referral": { label: "Referral", color: "var(--success)" },
   "Social": { label: "Social", color: "hsl(142 76% 36%)" },
-  "Email": { label: "Email", color: "hsl(var(--destructive))" },
+  "Email": { label: "Email", color: "var(--destructive)" },
 };
 
 const trafficTrendData = [
@@ -37,9 +37,9 @@ const trafficTrendData = [
 ];
 
 const trafficTrendConfig = {
-  organic: { label: "Organic", color: "hsl(var(--primary))" },
-  direct: { label: "Direct", color: "hsl(var(--accent))" },
-  referral: { label: "Referral", color: "hsl(var(--success))" },
+  organic: { label: "Organic", color: "var(--primary)" },
+  direct: { label: "Direct", color: "var(--accent)" },
+  referral: { label: "Referral", color: "var(--success)" },
   social: { label: "Social", color: "hsl(142 76% 36%)" },
 };
 

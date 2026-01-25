@@ -15,17 +15,17 @@ const customerStats = [
 
 // Customer segments
 const customerSegments = [
-  { name: "Regular", value: 62, color: "hsl(var(--primary))" },
-  { name: "VIP", value: 18, color: "hsl(var(--accent))" },
-  { name: "New", value: 15, color: "hsl(var(--success))" },
-  { name: "Inactive", value: 5, color: "hsl(var(--destructive))" },
+  { name: "Regular", value: 62, color: "var(--primary)" },
+  { name: "VIP", value: 18, color: "var(--accent)" },
+  { name: "New", value: 15, color: "var(--success)" },
+  { name: "Inactive", value: 5, color: "var(--destructive)" },
 ];
 
 const segmentConfig = {
-  Regular: { label: "Regular", color: "hsl(var(--primary))" },
-  VIP: { label: "VIP", color: "hsl(var(--accent))" },
-  New: { label: "New", color: "hsl(var(--success))" },
-  Inactive: { label: "Inactive", color: "hsl(var(--destructive))" } };
+  Regular: { label: "Regular", color: "var(--primary)" },
+  VIP: { label: "VIP", color: "var(--accent)" },
+  New: { label: "New", color: "var(--success)" },
+  Inactive: { label: "Inactive", color: "var(--destructive)" } };
 
 // Top customers
 const topCustomers = [

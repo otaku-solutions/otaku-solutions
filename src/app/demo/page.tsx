@@ -24,8 +24,8 @@ export default function DefaultDemo() {
         width: '100%'
       }}>
         <MacOSMenuBar
-          onMenuAction={(action) => {
-            console.log('Menu action:', action);
+          onMenuAction={() => {
+            // Menu action handler - could be extended for actual functionality
           }}
         />
       </div>

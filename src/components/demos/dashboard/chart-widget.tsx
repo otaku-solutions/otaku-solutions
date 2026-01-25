@@ -62,19 +62,19 @@ export function ChartWidget({ data, title = "Performance", className }: ChartWid
             </defs>
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="var(--border)"
+              stroke="var(--chart-grid)"
               vertical={false}
             />
             <XAxis
               dataKey="name"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "var(--text-muted)", fontSize: 10 }}
+              tick={{ fill: "var(--chart-axis)", fontSize: 10 }}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "var(--text-muted)", fontSize: 10 }}
+              tick={{ fill: "var(--chart-axis)", fontSize: 10 }}
               tickFormatter={(value) => `${(value / 1000).toFixed(1)}k`}
             />
             <Tooltip

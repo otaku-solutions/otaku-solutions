@@ -25,7 +25,7 @@ const hourlyData = [
 ];
 
 const chartConfig = {
-  calls: { label: "Calls", color: "hsl(var(--primary))" },
+  calls: { label: "Calls", color: "var(--primary)" },
 };
 
 // Call log
