@@ -2,7 +2,18 @@ import { Resend } from "resend";
 import { TestimonialInviteEmail } from "./templates/testimonial-invite";
 import { IdeaImplementedEmail } from "./templates/idea-implemented";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Lazy-initialize to avoid build-time errors when env var isn't available
+let resendClient: Resend | null = null;
+
+function getResend(): Resend {
+  if (!resendClient) {
+    if (!process.env.RESEND_API_KEY) {
+      throw new Error("RESEND_API_KEY environment variable is not set");
+    }
+    resendClient = new Resend(process.env.RESEND_API_KEY);
+  }
+  return resendClient;
+}
 
 export interface SendTestimonialInviteParams {
   to: string;
@@ -19,7 +30,7 @@ export async function sendTestimonialInvite({
   const submissionUrl = `${baseUrl}/testimonial/${token}`;
 
   try {
-    const { data, error } = await resend.emails.send({
+    const { data, error } = await getResend().emails.send({
       from: process.env.EMAIL_FROM_ADDRESS || "Otaku Solutions <noreply@send.otakusolutions.io>",
       to,
       subject: "Share Your Experience with Otaku Solutions",
@@ -58,7 +69,7 @@ export async function sendIdeaImplementedEmail({
   const baseUrl = process.env.NEXT_PUBLIC_URL || "http://localhost:3000";
 
   try {
-    const { data, error } = await resend.emails.send({
+    const { data, error } = await getResend().emails.send({
       from:
         process.env.EMAIL_FROM_ADDRESS ||
         "Otaku Solutions <noreply@send.otakusolutions.io>",
