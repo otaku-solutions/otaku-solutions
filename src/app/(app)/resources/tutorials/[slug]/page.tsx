@@ -22,7 +22,7 @@ import {
 } from "@/lib/content/tutorials-content";
 import { cn } from "@/lib/utils";
 import { useMutation, useQuery } from "convex/react";
-import { api } from "../../../../../convex/_generated/api";
+import { api } from "../../../../../../convex/_generated/api";
 import { useVisitorId } from "@/hooks/useVisitorId";
 
 // Category color mapping

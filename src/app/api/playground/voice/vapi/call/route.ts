@@ -8,7 +8,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { parsePhoneNumberFromString } from "libphonenumber-js";
-import { createVapiAssistant } from "@/app/playground/voice/config/vapi-assistant";
+import { createVapiAssistant } from "@/app/(app)/playground/voice/config/vapi-assistant";
 import { setCallStatus } from "../call-status-store";
 
 export async function POST(req: NextRequest) {

@@ -8,7 +8,7 @@ import { InteractionModeToggle } from "./interaction-mode-toggle";
 import { VoiceInterfaceArea } from "./voice-interface-area";
 import { PhoneCallForm } from "./phone-call-form";
 import { TranscriptDisplay } from "./shared/transcript-display";
-import { SessionExpired } from "@/app/playground/components/session-expired";
+import { SessionExpired } from "@/app/(app)/playground/components/session-expired";
 
 export type VoiceProvider = "vapi" | "livekit";
 export type InteractionMode = "web" | "phone";

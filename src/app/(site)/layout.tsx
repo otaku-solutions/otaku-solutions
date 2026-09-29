@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { Manrope, Newsreader } from "next/font/google";
+import "./site.css";
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  weight: ["600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://otakusolutions.io"),
+  title: {
+    default: "Otaku Solutions · AI training, consulting and automation",
+    template: "%s | Otaku Solutions",
+  },
+};
+
+export default function SiteLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${newsreader.variable} ${manrope.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
