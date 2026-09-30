@@ -45,6 +45,7 @@ export function CoursePage({ slug }: { slug: string }) {
           eyebrow={c.eyebrow}
           intro={c.intro}
           modules={c.modules}
+          headingLevel={2}
         />
       </main>
       <SiteFooter />
