@@ -15,11 +15,28 @@ const nextConfig: NextConfig = {
     '@ai-sdk/openai',
     '@ai-sdk/anthropic',
   ],
+  // Unlisted and private pages: keep them out of search results
+  async headers() {
+    const headers = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
+    return ['/playground/:path*', '/admin/:path*', '/demo/:path*', '/testimonial/:path*'].map(
+      (source) => ({ source, headers })
+    );
+  },
+  async redirects() {
+    return [
+      // The Learning Hub is dropped; its only live part was the tutorials
+      { source: '/resources', destination: '/resources/tutorials', permanent: true },
+      // The old dashboard is removed
+      { source: '/dashboard', destination: '/', permanent: true },
+    ];
+  },
   // Enable experimental features for server actions
   experimental: {
     serverActions: {
       bodySizeLimit: '2mb',
     },
+    // One 404 page for every URL, across both root layouts ((app) and (site))
+    globalNotFound: true,
   },
 };
 

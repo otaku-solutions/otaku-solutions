@@ -18,8 +18,8 @@ function OfficeHoursVisual() {
   return (
     <div className={PANEL}>
       <div className="border-slate flex w-full flex-col items-center gap-4 rounded-[18px] border-2 border-dashed px-4 pt-5 pb-8 lg:h-[360px] lg:w-[86%] lg:justify-start lg:px-6">
-        <span className="bg-peach text-label-xs text-cream-deep flex items-center gap-2 self-start rounded-[20px] px-4 py-2 font-bold">
-          <span aria-hidden className="bg-cream-deep size-2.5 rounded-full" />
+        <span className="bg-peach text-label-xs text-ink flex items-center gap-2 self-start rounded-[20px] px-4 py-2 font-bold">
+          <span aria-hidden className="bg-rust size-2.5 rounded-full" />
           LIVE
         </span>
         <ul className="flex flex-col items-center gap-4 lg:mt-1">
