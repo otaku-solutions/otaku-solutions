@@ -35,15 +35,15 @@ export default function GlobalNotFound() {
         </div>
         <main
           id="main"
-          className="container-site nav:pt-[169px] flex flex-col items-center pt-16 pb-20 text-center sm:pt-[150px] lg:pb-[140px]"
+          className="container-site nav:pt-[217px] flex justify-center pt-16 pb-20 sm:pt-[150px] lg:pb-[140px]"
         >
-          <div className="flex w-full max-w-[720px] flex-col items-center gap-4">
+          <div className="flex w-full max-w-[720px] flex-col items-start gap-4">
             <p className="text-eyebrow text-rust font-bold tracking-[0.08em]">ERROR 404</p>
             <h1 className="text-display-l">We can’t find that page.</h1>
             <p className="text-body-l">
               The link may be old, or the page may have moved. Try one of these instead.
             </p>
-            <div className="flex w-full flex-col gap-3 pt-4 sm:w-auto sm:flex-row">
+            <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row">
               <ButtonLink href="/" className="w-full sm:w-auto">
                 Go to the homepage
               </ButtonLink>
@@ -56,10 +56,10 @@ export default function GlobalNotFound() {
                 Book a free call
               </ButtonLink>
             </div>
-            <p className="text-eyebrow text-muted pt-10 font-bold tracking-[0.08em]">
+            <p className="text-eyebrow text-muted pt-6 font-bold tracking-[0.08em]">
               POPULAR PAGES
             </p>
-            <ul className="flex flex-wrap justify-center gap-3">
+            <ul className="-mt-1 flex flex-wrap gap-3">
               {POPULAR.map((p) => (
                 <li key={p.href}>
                   <Link
