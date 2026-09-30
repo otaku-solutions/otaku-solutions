@@ -136,6 +136,9 @@
 }
 
 @layer base {
+  h1, h2 {
+    text-wrap: balance;
+  }
   html {
     -webkit-text-size-adjust: 100%;
   }

@@ -45,7 +45,7 @@ export function HomeServices() {
             >
               <div className="relative aspect-[373/300] w-full bg-lilac">
                 <div className="absolute top-1/2 left-1/2 aspect-square w-[42%] -translate-x-1/2 -translate-y-1/2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  { }
                   <img
                     src="/site/icons/badge.svg"
                     alt=""
@@ -57,7 +57,7 @@ export function HomeServices() {
                     delayMs={i * 120}
                     className="absolute top-1/2 left-1/2 w-[92%] -translate-x-1/2 -translate-y-1/2"
                     still={
-                      // eslint-disable-next-line @next/next/no-img-element
+                       
                       <img src={`/site/icons/${s.icon}.svg`} alt="" className="mx-auto w-1/2" />
                     }
                   />
