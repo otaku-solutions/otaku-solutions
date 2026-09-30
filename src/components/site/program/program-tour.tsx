@@ -15,8 +15,8 @@ export type TourPart = {
 
 /**
  * "How it runs" program tour (Figma component "Program tour (click the tabs)" 89:189).
- * Desktop: index tabs down the left of the notebook page. Tablet/phone: the tabs
- * become a swipeable chip row above the page. Keyboard: arrow keys move between tabs.
+ * Desktop: index tabs down the left of the notebook page (arrow keys move between
+ * tabs). Tablet/phone: all parts stacked as their own cards, nothing to tap.
  */
 export function ProgramTour({ weeks, parts }: { weeks: string; parts: TourPart[] }) {
   const [active, setActive] = useState(0);
@@ -40,16 +40,26 @@ export function ProgramTour({ weeks, parts }: { weeks: string; parts: TourPart[]
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h2 className="text-h2">How it runs</h2>
           <p className="text-label-xs text-rust font-bold">
-            {weeks} · <span className="lg:hidden">TAP</span>
-            <span className="hidden lg:inline">CLICK</span> A TAB
+            {weeks}
+            <span className="hidden lg:inline"> · CLICK A TAB</span>
           </p>
         </div>
 
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0">
+        {/* Tablet + phone: all parts stacked, no tabs */}
+        <ol className="flex flex-col gap-6 lg:hidden">
+          {parts.map((p, i) => (
+            <li key={p.title}>
+              <PartCard part={p} number={i + 1} />
+            </li>
+          ))}
+        </ol>
+
+        {/* Desktop: index tabs down the left of the notebook page */}
+        <div className="hidden lg:flex lg:items-start">
           <div
             role="tablist"
             aria-label="Parts of the program"
-            className="-mx-[var(--spacing-page)] flex snap-x gap-2 overflow-x-auto px-[var(--spacing-page)] [scrollbar-width:none] lg:mx-0 lg:w-[300px] lg:shrink-0 lg:snap-none lg:flex-col lg:overflow-visible lg:px-0 lg:pt-6"
+            className="flex w-[300px] shrink-0 flex-col gap-2 pt-6"
           >
             {parts.map((p, i) => {
               const on = i === active;
@@ -67,7 +77,7 @@ export function ProgramTour({ weeks, parts }: { weeks: string; parts: TourPart[]
                   tabIndex={on ? 0 : -1}
                   onClick={() => setActive(i)}
                   onKeyDown={(e) => onKey(e, i)}
-                  className={`flex shrink-0 snap-start items-center gap-3.5 rounded-[12px] px-6 py-4 text-left transition-colors lg:w-full lg:rounded-r-none ${
+                  className={`flex w-full items-center gap-3.5 rounded-l-[12px] px-6 py-4 text-left transition-colors ${
                     on ? "bg-white" : "bg-lilac-line opacity-85 hover:opacity-100"
                   }`}
                 >
@@ -84,36 +94,51 @@ export function ProgramTour({ weeks, parts }: { weeks: string; parts: TourPart[]
               );
             })}
           </div>
-
           <div
             id="tour-panel"
             role="tabpanel"
             aria-labelledby={`tour-tab-${active}`}
-            className="shadow-card-soft flex min-w-0 flex-1 flex-col gap-5 rounded-[16px] bg-white px-5 pt-6 pb-8 sm:px-8 lg:px-12 lg:pt-10 lg:pb-12"
+            className="min-w-0 flex-1"
           >
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3.5">
-                <span className="bg-navy flex size-11 shrink-0 items-center justify-center rounded-full">
-                  <img src={part.iconLarge} alt="" width={22} height={22} className="size-[22px]" />
-                </span>
-                <h3 className="text-h3">{part.title}</h3>
-              </div>
-              <p className="text-label-xs text-rust font-bold">{part.tag}</p>
-            </div>
-            <Image
-              key={part.image}
-              src={part.image}
-              alt={part.alt}
-              width={1768}
-              height={840}
-              sizes="(min-width: 1024px) 884px, 100vw"
-              className="w-full rounded-[12px]"
-            />
-            <p className="text-body-l">{part.body[0]}</p>
-            <p className="text-body-l">{part.body[1]}</p>
+            <PartCard part={part} />
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/** One part of the tour on its notebook page. `number` is shown when the parts are stacked. */
+function PartCard({ part, number }: { part: TourPart; number?: number }) {
+  return (
+    <div className="shadow-card-soft flex flex-col gap-5 rounded-[16px] bg-white px-5 pt-6 pb-8 sm:px-8 lg:px-12 lg:pt-10 lg:pb-12">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3.5">
+          <span className="bg-navy flex size-11 shrink-0 items-center justify-center rounded-full">
+            <img src={part.iconLarge} alt="" width={22} height={22} className="size-[22px]" />
+          </span>
+          <div className="flex flex-col">
+            {number !== undefined && (
+              <span className="text-label-xs text-rust font-bold">
+                {String(number).padStart(2, "0")}
+              </span>
+            )}
+            <h3 className="text-h3">{part.title}</h3>
+          </div>
+        </div>
+        <p className="text-label-xs text-rust font-bold">{part.tag}</p>
+      </div>
+      <Image
+        key={part.image}
+        src={part.image}
+        alt={part.alt}
+        width={1768}
+        height={840}
+        sizes="(min-width: 1024px) 884px, 100vw"
+        className="w-full rounded-[12px]"
+      />
+      <p className="text-body-l">{part.body[0]}</p>
+      <p className="text-body-l">{part.body[1]}</p>
+    </div>
   );
 }
