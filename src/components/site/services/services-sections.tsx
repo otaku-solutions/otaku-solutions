@@ -1,0 +1,147 @@
+import Link from "next/link";
+import { RULE } from "../program/program-sections";
+
+/* Figma "Page · Services" (Desktop 16:146) sections that only the Services page uses. */
+
+const EYEBROW = "text-eyebrow font-bold tracking-[0.08em] uppercase";
+
+export type VisualItem = { icon: string; text: string; highlight?: boolean; tag?: string };
+
+/**
+ * Tour visual (Figma "Visual · Education / Consulting / Development", 106:439 / 106:500 / 106:571):
+ * a cream card of white rows on the navy panel. Coded rather than exported so the text stays text.
+ */
+export function ServiceVisual({
+  eyebrow,
+  title,
+  items,
+  note,
+}: {
+  eyebrow: string;
+  title: string;
+  items: VisualItem[];
+  note?: string;
+}) {
+  return (
+    <div className="bg-navy flex w-full items-center justify-center rounded-[12px] px-4 py-8 sm:px-8 lg:h-[420px] lg:py-0">
+      <div className="bg-cream-deep flex max-w-full flex-col items-start gap-3 rounded-[16px] px-5 py-6 sm:px-10 sm:py-7">
+        <p className={`${EYEBROW} text-rust`}>{eyebrow}</p>
+        <p className="text-h3 font-serif font-semibold">{title}</p>
+        <ul className="flex flex-col items-start gap-3">
+          {items.map((it) => (
+            <li
+              key={it.text}
+              className={`flex items-center gap-3 rounded-[10px] px-[18px] py-2.5 ${
+                it.highlight ? "bg-highlight-yellow" : "bg-white"
+              }`}
+            >
+              <img src={it.icon} alt="" width={18} height={18} className="size-[18px] shrink-0" />
+              <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
+                <span className="text-body-m sm:text-body-l">{it.text}</span>
+                {it.tag && (
+                  <span className="bg-navy text-cream-deep rounded-[10px] px-2.5 py-1 text-[0.6875rem] leading-[1.4] font-bold tracking-[0.08em]">
+                    {it.tag}
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+        {note && <p className="text-caption text-muted">{note}</p>}
+      </div>
+    </div>
+  );
+}
+
+export type BlockCard = {
+  icon: string;
+  eyebrow: string;
+  title: string;
+  price?: string;
+  unit?: string;
+  body: string;
+  highlight?: boolean;
+};
+
+const CARD_TILT = ["rotate-[1.5deg]", "-rotate-1", "rotate-1", "rotate-[-1.5deg]"];
+
+/** "How the block of hours works" (108:1013): the rate plus the three blocks as taped index cards. */
+export function BlockOfHours({ cards }: { cards: BlockCard[] }) {
+  return (
+    <section className="bg-cream sm:py-section py-16">
+      <div className="container-site flex flex-col items-center gap-8 text-center">
+        <h2 className="text-h2">How the block of hours works</h2>
+        <p className="text-body-l max-w-[1000px]">
+          One rate and one block of hours for all three services. It’s a way to pay, not a bundle:
+          use the hours on whichever service you need.
+        </p>
+        <ul className="grid w-full max-w-[560px] grid-cols-1 justify-items-center gap-x-6 gap-y-10 pt-6 min-[480px]:grid-cols-2 lg:flex lg:max-w-none lg:items-start lg:justify-center lg:gap-[var(--spacing-grid)]">
+          {cards.map((c, i) => (
+            <li key={c.title} className="relative w-full max-w-[250px] pt-3 lg:w-[250px]">
+              <div
+                className={`shadow-card flex h-full flex-col items-center gap-3.5 rounded-[6px] px-7 py-[30px] lg:h-[364px] ${
+                  c.highlight ? "bg-pale-yellow" : "bg-white"
+                } ${CARD_TILT[i % 4]}`}
+              >
+                <span className="bg-lilac flex size-14 shrink-0 items-center justify-center rounded-full">
+                  <img src={c.icon} alt="" width={28} height={28} className="size-7" />
+                </span>
+                <p className={`${EYEBROW} text-rust`}>{c.eyebrow}</p>
+                <h3 className="text-h4">{c.title}</h3>
+                {c.price && (
+                  <p className="text-h1 font-serif leading-[1.1] font-semibold">{c.price}</p>
+                )}
+                {c.unit && <p className="text-body-s text-muted">{c.unit}</p>}
+                <p className="text-body-s">{c.body}</p>
+              </div>
+              <span
+                aria-hidden
+                className="bg-tape absolute top-0 left-1/2 h-[26px] w-[90px] -translate-x-1/2 rotate-3 opacity-85"
+              />
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/retainer"
+          className="text-label text-rust font-bold underline-offset-2 hover:underline"
+        >
+          Ongoing work with no end date? That’s what the Retainer is for. →
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+export type Step = { icon: string; title: string; body: string };
+
+/** "How an engagement runs" (108:1190): numbered rows on a ruled page. */
+export function EngagementSteps({ steps, footnote }: { steps: Step[]; footnote: string }) {
+  return (
+    <section className="bg-cream sm:py-section py-16">
+      <div className="container-site">
+        <div className="bg-paper rounded-[6px] px-5 py-10 sm:px-10 lg:py-12 lg:pr-14 lg:pl-24">
+          <h2 className="text-h2">How an engagement runs</h2>
+          <ol>
+            {steps.map((s, i) => (
+              <li key={s.title} className={`flex gap-4 border-b py-6 sm:gap-7 ${RULE}`}>
+                <div className="flex w-11 shrink-0 flex-col items-center gap-3 sm:w-auto sm:flex-row sm:items-start sm:gap-7">
+                  <span aria-hidden className="text-h3 text-rust font-serif font-semibold sm:w-12">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="bg-lilac flex size-11 shrink-0 items-center justify-center rounded-full">
+                    <img src={s.icon} alt="" width={22} height={22} className="size-[22px]" />
+                  </span>
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <h3 className="text-label-l font-sans font-bold">{s.title}</h3>
+                  <p className="text-body-m">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="text-label-s text-rust mt-5 font-bold">{footnote}</p>
+        </div>
+      </div>
+    </section>
+  );
+}

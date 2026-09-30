@@ -203,7 +203,8 @@ export function WhyItSticks({ notes }: { notes: Sticky[] }) {
 
 /**
  * "Next chapter" page-turn card. With `external`, the card links off-site (the
- * Production-Ready Agents page ends on "Interested? Book a free call").
+ * Production-Ready Agents page ends on "Interested? Book a free call"). With
+ * `secondary`, a second link sits under the text (Services: "Or book the free call").
  */
 export function PageTurn({
   href,
@@ -211,26 +212,53 @@ export function PageTurn({
   body,
   eyebrow = "NEXT CHAPTER",
   external = false,
+  secondary,
+  tone = "cream",
 }: {
   href: string;
   title: string;
   body: string;
   eyebrow?: string;
   external?: boolean;
+  secondary?: { href: string; label: string; external?: boolean };
+  tone?: "cream" | "lilac";
 }) {
   const cls =
-    "bg-paper shadow-paper hover:shadow-card flex flex-col gap-2 rounded-[6px] px-10 py-8 transition-[box-shadow,translate] duration-150 motion-safe:hover:-translate-y-px";
+    "bg-paper shadow-paper hover:shadow-card relative flex flex-col gap-2 rounded-[6px] px-10 py-8 transition-[box-shadow,translate] duration-150 motion-safe:hover:-translate-y-px";
+  // The title link stretches over the whole card; the secondary link sits above it.
+  const stretch = secondary ? "after:absolute after:inset-0 after:content-['']" : "";
+  const titleText = <span className="text-h3 font-serif font-semibold">{title} →</span>;
+  const main = external ? (
+    <a href={href} target="_blank" rel="noopener" className={stretch}>
+      {titleText}
+    </a>
+  ) : (
+    <Link href={href} className={stretch}>
+      {titleText}
+    </Link>
+  );
   const inner = (
     <>
       <span className="text-label-xxs text-rust font-bold">{eyebrow}</span>
-      <span className="text-h3 font-serif font-semibold">{title} →</span>
+      {secondary ? main : titleText}
       <span className="text-body-m">{body}</span>
+      {secondary && (
+        <a
+          href={secondary.href}
+          {...(secondary.external ? { target: "_blank", rel: "noopener" } : {})}
+          className="text-label text-rust relative z-10 self-start font-bold hover:underline"
+        >
+          {secondary.label}
+        </a>
+      )}
     </>
   );
   return (
-    <section className="bg-cream py-12 sm:py-[72px]">
+    <section className={`${tone === "lilac" ? "bg-lilac" : "bg-cream"} py-12 sm:py-[72px]`}>
       <div className="container-site">
-        {external ? (
+        {secondary ? (
+          <div className={cls}>{inner}</div>
+        ) : external ? (
           <a href={href} target="_blank" rel="noopener" className={cls}>
             {inner}
           </a>

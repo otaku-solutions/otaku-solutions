@@ -7,7 +7,7 @@ import { SiteHeader } from "../site-header";
 const STAMP_TILT = ["rotate-[4deg]", "-rotate-2", "rotate-2"];
 
 /**
- * Program page hero (Figma "Hero · full-bleed", e.g. 95:51 / 323:7616 / 323:8251).
+ * Program / Services page hero (Figma "Hero · full-bleed", e.g. 95:51 / 323:7616 / 323:8251).
  * Notebook card on lilac; the taped stand-in photo sits beside it on desktop,
  * under it on tablet, and is left out on phone.
  */
@@ -17,13 +17,23 @@ export function ProgramHero({
   intro,
   stamps,
   photo,
+  eyebrow = "PROGRAM · FOR COMPANIES",
+  callNote = "Free, 20–30 minutes. We look at what you need and scope it together.",
+  callNoteInline = false,
+  membershipLink = true,
 }: {
   title: string;
-  tagline: [string, string];
+  /** Two lines on tablet/desktop, or one string for a single-line tagline. */
+  tagline: [string, string] | string;
   intro: string;
   stamps: string[];
   /** Stand-in photo; leave out to show the empty photo slot as in Figma. */
   photo?: string;
+  eyebrow?: string;
+  callNote?: string;
+  /** Call note beside the button (Services) instead of under it. */
+  callNoteInline?: boolean;
+  membershipLink?: boolean;
 }) {
   return (
     <section className="bg-lilac relative">
@@ -32,11 +42,17 @@ export function ProgramHero({
         {/* Notebook page */}
         <div className="bg-paper shadow-paper relative flex w-full flex-col items-start gap-4 rounded-[6px] py-7 pr-5 pl-11 sm:max-w-[600px] sm:py-11 sm:pr-12 sm:pl-[72px] lg:max-w-none">
           <span aria-hidden className="bg-peach absolute top-0 bottom-12 left-7 w-0.5 sm:left-12" />
-          <p className="text-label-xs font-bold">PROGRAM · FOR COMPANIES</p>
+          <p className="text-label-xs font-bold">{eyebrow}</p>
           <h1 className="text-display-xl">{title}</h1>
           <p className="text-quote-l font-serif font-semibold italic">
-            {tagline[0]} <br className="hidden sm:inline" />
-            {tagline[1]}
+            {typeof tagline === "string" ? (
+              tagline
+            ) : (
+              <>
+                {tagline[0]} <br className="hidden sm:inline" />
+                {tagline[1]}
+              </>
+            )}
           </p>
           <p className="text-body-l">{intro}</p>
           <ul className="flex flex-wrap gap-3.5 py-1">
@@ -49,17 +65,19 @@ export function ProgramHero({
               </li>
             ))}
           </ul>
-          <div className="flex w-full flex-col items-start gap-2.5">
+          <div
+            className={`flex w-full flex-col items-start gap-2.5 ${callNoteInline ? "sm:flex-row sm:items-center sm:gap-4" : ""}`}
+          >
             <ButtonLink href={BOOK_CALL_URL} external className="w-full px-6 sm:w-auto">
               Book a free call →
             </ButtonLink>
-            <p className="text-body-s">
-              Free, 20–30 minutes. We look at what you need and scope it together.
-            </p>
+            <p className="text-body-s">{callNote}</p>
           </div>
-          <Link href="/membership" className="text-label-xs text-rust font-bold hover:underline">
-            Learning on your own? It’s included in the Membership →
-          </Link>
+          {membershipLink && (
+            <Link href="/membership" className="text-label-xs text-rust font-bold hover:underline">
+              Learning on your own? It’s included in the Membership →
+            </Link>
+          )}
         </div>
 
         {/* Taped stand-in photo (tablet + desktop) */}
