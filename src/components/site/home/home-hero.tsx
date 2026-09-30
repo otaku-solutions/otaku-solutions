@@ -16,10 +16,15 @@ export function HomeHero() {
   const {
     props: { srcSet: tablet },
   } = getImageProps({ ...common, src: "/site/hero-night-tablet.jpg", width: 1312, height: 1536 });
-  const { props: phone } = getImageProps({ ...common, src: "/site/hero-night-phone.jpg", width: 706, height: 1536 });
+  const { props: phone } = getImageProps({
+    ...common,
+    src: "/site/hero-night-phone.jpg",
+    width: 706,
+    height: 1536,
+  });
 
   return (
-    <section data-story="hero" className="relative isolate overflow-hidden bg-[#737fd6] text-cream">
+    <section data-story="hero" className="text-cream relative isolate overflow-hidden bg-[#737fd6]">
       {/* Scroll story (desktop/tablet): the sky pans down toward the path */}
       <div data-story="hero-art" className="absolute inset-0 -z-20 origin-bottom">
         <picture>
@@ -28,6 +33,7 @@ export function HomeHero() {
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <img
             {...phone}
+            fetchPriority="high"
             className="absolute inset-0 size-full object-cover motion-safe:animate-[hero-drift_40s_ease-in-out_infinite_alternate]"
           />
         </picture>
@@ -45,12 +51,17 @@ export function HomeHero() {
           <h1 className="text-display-xl">
             <RotatingOpener /> doing work a <em className="italic">system</em> should be doing.
           </h1>
-          <p className="max-w-[640px] text-body-l">
-            Otaku Solutions is an automation and AI agency that educates, consults, and develops internal
-            tools and automated workflows for businesses and organizations.
+          <p className="text-body-l max-w-[640px]">
+            Otaku Solutions is an automation and AI agency that educates, consults, and develops
+            internal tools and automated workflows for businesses and organizations.
           </p>
           <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:gap-4">
-            <ButtonLink href={BOOK_CALL_URL} external variant="onDarkSolid" className="bg-rust hover:bg-burnt-orange">
+            <ButtonLink
+              href={BOOK_CALL_URL}
+              external
+              variant="onDarkSolid"
+              className="bg-rust hover:bg-burnt-orange"
+            >
               Book a free call →
             </ButtonLink>
             <ButtonLink href="/free" variant="onDarkOutline">
