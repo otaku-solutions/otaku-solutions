@@ -25,15 +25,34 @@ function IconBadge({
   );
 }
 
-/** "Enrolment note · is this you?" margin note. */
-export function EnrolmentNote({ text }: { text: string }) {
+/**
+ * "Enrolment note · is this you?" margin note. Membership reuses it for the cohort note and
+ * "The short version", with its own eyebrow and an optional link.
+ */
+export function EnrolmentNote({
+  text,
+  eyebrow = "ENROLMENT NOTE · IS THIS YOU?",
+  link,
+}: {
+  text: string;
+  eyebrow?: string;
+  link?: { href: string; label: string };
+}) {
   return (
     <section className="bg-cream py-12 sm:py-[72px]">
       <div className="container-site flex gap-5 sm:gap-7">
         <span aria-hidden className="bg-peach w-[3px] shrink-0" />
         <div className="flex flex-col gap-1.5">
-          <p className="text-label-xxs text-rust font-bold">ENROLMENT NOTE · IS THIS YOU?</p>
+          <p className="text-label-xxs text-rust font-bold">{eyebrow}</p>
           <p className="text-quote-m font-serif font-semibold italic">{text}</p>
+          {link && (
+            <Link
+              href={link.href}
+              className="text-label-m text-rust self-start font-bold hover:underline"
+            >
+              {link.label}
+            </Link>
+          )}
         </div>
       </div>
     </section>
@@ -45,17 +64,30 @@ export type Objective = {
   icon: string;
   title: string;
   body: string;
-  note: string;
+  note?: string;
 };
 
-/** "Learning objectives" on a ruled page. */
-export function LearningObjectives({ items }: { items: Objective[] }) {
+/**
+ * "Learning objectives" on a ruled page. Cohort reuses it for "What you walk away with"
+ * (no intro line, no margin notes).
+ */
+export function LearningObjectives({
+  items,
+  title = "Learning objectives",
+  intro = "By the end, you’ll be able to:",
+  tone = "lilac",
+}: {
+  items: Objective[];
+  title?: string;
+  intro?: string | null;
+  tone?: "lilac" | "cream";
+}) {
   return (
-    <section className="bg-lilac sm:py-section py-16">
+    <section className={`sm:py-section py-16 ${tone === "cream" ? "bg-cream" : "bg-lilac"}`}>
       <div className="container-site">
         <div className="bg-paper rounded-[6px] px-5 py-10 sm:px-10 lg:py-12 lg:pr-14 lg:pl-24">
-          <h2 className="text-h2">Learning objectives</h2>
-          <p className="text-body-l">By the end, you’ll be able to:</p>
+          <h2 className="text-h2">{title}</h2>
+          {intro && <p className="text-body-l">{intro}</p>}
           <ol>
             {items.map((o) => (
               <li key={o.numeral} className={`flex gap-4 border-b py-6 sm:gap-7 ${RULE}`}>
@@ -70,9 +102,11 @@ export function LearningObjectives({ items }: { items: Objective[] }) {
                     <h3 className="text-label-l font-sans font-bold">{o.title}</h3>
                     <p className="text-body-m">{o.body}</p>
                   </div>
-                  <p className="text-quote-s text-rust font-serif font-semibold italic lg:whitespace-nowrap">
-                    ← {o.note}
-                  </p>
+                  {o.note && (
+                    <p className="text-quote-s text-rust font-serif font-semibold italic lg:whitespace-nowrap">
+                      ← {o.note}
+                    </p>
+                  )}
                 </div>
               </li>
             ))}
@@ -179,11 +213,19 @@ const STICKY_TILT = [
 ];
 
 /** "Why it sticks" sticky notes. */
-export function WhyItSticks({ notes }: { notes: Sticky[] }) {
+export function WhyItSticks({
+  notes,
+  title = "Why it sticks",
+  tone = "cream",
+}: {
+  notes: Sticky[];
+  title?: string;
+  tone?: "cream" | "lilac";
+}) {
   return (
-    <section className="bg-cream sm:py-section py-16">
+    <section className={`sm:py-section py-16 ${tone === "lilac" ? "bg-lilac" : "bg-cream"}`}>
       <div className="container-site flex flex-col gap-8">
-        <h2 className="text-h2">Why it sticks</h2>
+        <h2 className="text-h2">{title}</h2>
         <ul className="grid gap-8 py-4 sm:grid-cols-3 sm:gap-6 lg:gap-12">
           {notes.map((n, i) => (
             <li
@@ -200,6 +242,8 @@ export function WhyItSticks({ notes }: { notes: Sticky[] }) {
     </section>
   );
 }
+
+type PageTurnLink = { href: string; label: string; external?: boolean };
 
 /**
  * "Next chapter" page-turn card. With `external`, the card links off-site (the
@@ -220,9 +264,10 @@ export function PageTurn({
   body: string;
   eyebrow?: string;
   external?: boolean;
-  secondary?: { href: string; label: string; external?: boolean };
+  secondary?: PageTurnLink | PageTurnLink[];
   tone?: "cream" | "lilac";
 }) {
+  const links = secondary ? ([] as PageTurnLink[]).concat(secondary) : [];
   const cls =
     "bg-paper shadow-paper hover:shadow-card relative flex flex-col gap-2 rounded-[6px] px-10 py-8 transition-[box-shadow,translate] duration-150 motion-safe:hover:-translate-y-px";
   // The title link stretches over the whole card; the secondary link sits above it.
@@ -242,15 +287,16 @@ export function PageTurn({
       <span className="text-label-xxs text-rust font-bold">{eyebrow}</span>
       {secondary ? main : titleText}
       <span className="text-body-m">{body}</span>
-      {secondary && (
+      {links.map((l) => (
         <a
-          href={secondary.href}
-          {...(secondary.external ? { target: "_blank", rel: "noopener" } : {})}
+          key={l.href}
+          href={l.href}
+          {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
           className="text-label text-rust relative z-10 self-start font-bold hover:underline"
         >
-          {secondary.label}
+          {l.label}
         </a>
-      )}
+      ))}
     </>
   );
   return (

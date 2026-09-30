@@ -13,6 +13,7 @@ import { ProgramTour } from "@/components/site/program/program-tour";
 import { StackPyramid } from "@/components/site/program/stack-pyramid";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
+import { CourseDialog } from "@/components/site/program/course-dialog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function ProductionReadyAgentsPage() {
       <PhoneBar />
       {/* No stand-in photo in Figma yet (423:7173 is an empty slot) */}
       <ProgramHero
+        motion="production-ready-agents"
         title="Production-Ready Agents"
         tagline={["Anyone can get an agent working once.", "This is how you run one."]}
         intro="Tracing, guardrails and evals, running on infrastructure you control."
@@ -126,6 +128,7 @@ export default function ProductionReadyAgentsPage() {
               icon: I("book-open-sm"),
               iconLarge: I("book-open-sm"),
               image: TOUR("material"),
+              cta: <CourseDialog slug="production-ready-agents" />,
               alt: "Self-paced material: 12 lessons.",
               body: [
                 "12 lessons, written and recorded, with 12 months of access.",
