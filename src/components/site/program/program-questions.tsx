@@ -17,9 +17,9 @@ export function ProgramQuestions({ items }: { items: Question[] }) {
   }, [items]);
 
   return (
-    <section className="bg-cream py-16 sm:py-section">
+    <section className="bg-cream sm:py-section py-16">
       <div className="container-site">
-        <div className="rounded-[6px] bg-paper px-5 py-10 sm:px-10 lg:py-12 lg:pr-14 lg:pl-24">
+        <div className="bg-paper rounded-[6px] px-5 py-10 sm:px-10 lg:py-12 lg:pr-14 lg:pl-24">
           <h2 className="text-h2">Questions</h2>
           <ul>
             {items.map((item, i) => (
@@ -32,10 +32,12 @@ export function ProgramQuestions({ items }: { items: Question[] }) {
                     onClick={() => setOpen((o) => o.map((v, j) => (j === i ? !v : v)))}
                     className="flex w-full items-start gap-4 py-6 text-left sm:gap-7 lg:cursor-default"
                   >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-lilac">
+                    <span className="bg-lilac flex size-11 shrink-0 items-center justify-center rounded-full">
                       <img src={item.icon} alt="" width={22} height={22} className="size-[22px]" />
                     </span>
-                    <span className="flex-1 pt-2.5 font-sans text-label-l font-bold lg:pt-0">{item.q}</span>
+                    <span className="text-label-l flex-1 pt-2.5 font-sans font-bold lg:pt-0">
+                      {item.q}
+                    </span>
                     <img
                       src={open[i] ? "/site/icons/chevron-up.svg" : "/site/icons/chevron-down.svg"}
                       alt=""
@@ -45,10 +47,19 @@ export function ProgramQuestions({ items }: { items: Question[] }) {
                     />
                   </button>
                 </h3>
-                <div id={`q-${i}`} hidden={!open[i]} className="-mt-3 pb-6 pl-[60px] sm:pl-[72px] lg:-mt-[38px]">
+                <div
+                  id={`q-${i}`}
+                  hidden={!open[i]}
+                  className="-mt-3 pb-6 pl-[60px] sm:pl-[72px] lg:-mt-[38px]"
+                >
                   <p className="text-body-m">
                     {item.bookCall ? (
-                      <a href={BOOK_CALL_URL} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-rust">
+                      <a
+                        href={BOOK_CALL_URL}
+                        target="_blank"
+                        rel="noopener"
+                        className="hover:text-rust underline underline-offset-2"
+                      >
                         {item.a}
                       </a>
                     ) : (

@@ -7,7 +7,15 @@ import { BOOK_CALL_URL } from "../nav-data";
 /** Rule colour of the ruled notebook pages (Figma "placeholder/slot-blue"). */
 const RULE = "border-[#737fd6]";
 
-function IconBadge({ icon, size = 44, tone = "lilac" }: { icon: string; size?: 44 | 48; tone?: "lilac" | "navy" }) {
+function IconBadge({
+  icon,
+  size = 44,
+  tone = "lilac",
+}: {
+  icon: string;
+  size?: 44 | 48;
+  tone?: "lilac" | "navy";
+}) {
   return (
     <span
       className={`flex shrink-0 items-center justify-center rounded-full ${size === 48 ? "size-12" : "size-11"} ${
@@ -24,9 +32,9 @@ export function EnrolmentNote({ text }: { text: string }) {
   return (
     <section className="bg-cream py-12 sm:py-[72px]">
       <div className="container-site flex gap-5 sm:gap-7">
-        <span aria-hidden className="w-[3px] shrink-0 bg-peach" />
+        <span aria-hidden className="bg-peach w-[3px] shrink-0" />
         <div className="flex flex-col gap-1.5">
-          <p className="text-label-xxs font-bold text-rust">ENROLMENT NOTE · IS THIS YOU?</p>
+          <p className="text-label-xxs text-rust font-bold">ENROLMENT NOTE · IS THIS YOU?</p>
           <p className="text-quote-m font-serif font-semibold italic">{text}</p>
         </div>
       </div>
@@ -34,31 +42,37 @@ export function EnrolmentNote({ text }: { text: string }) {
   );
 }
 
-export type Objective = { numeral: string; icon: string; title: string; body: string; note: string };
+export type Objective = {
+  numeral: string;
+  icon: string;
+  title: string;
+  body: string;
+  note: string;
+};
 
 /** "Learning objectives" on a ruled page. */
 export function LearningObjectives({ items }: { items: Objective[] }) {
   return (
-    <section className="bg-lilac py-16 sm:py-section">
+    <section className="bg-lilac sm:py-section py-16">
       <div className="container-site">
-        <div className="rounded-[6px] bg-paper px-5 py-10 sm:px-10 lg:py-12 lg:pr-14 lg:pl-24">
+        <div className="bg-paper rounded-[6px] px-5 py-10 sm:px-10 lg:py-12 lg:pr-14 lg:pl-24">
           <h2 className="text-h2">Learning objectives</h2>
           <p className="text-body-l">By the end, you’ll be able to:</p>
           <ol>
             {items.map((o) => (
               <li key={o.numeral} className={`flex gap-4 border-b py-6 sm:gap-7 ${RULE}`}>
                 <div className="flex w-11 shrink-0 flex-col items-center gap-3 sm:w-auto sm:flex-row sm:items-start sm:gap-7">
-                  <span aria-hidden className="text-h3 font-serif font-semibold text-rust sm:w-12">
+                  <span aria-hidden className="text-h3 text-rust font-serif font-semibold sm:w-12">
                     {o.numeral}
                   </span>
                   <IconBadge icon={o.icon} />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-1 lg:flex-row lg:justify-between lg:gap-7">
                   <div className="flex flex-col gap-1">
-                    <h3 className="font-sans text-label-l font-bold">{o.title}</h3>
+                    <h3 className="text-label-l font-sans font-bold">{o.title}</h3>
                     <p className="text-body-m">{o.body}</p>
                   </div>
-                  <p className="text-quote-s font-serif font-semibold italic text-rust lg:whitespace-nowrap">
+                  <p className="text-quote-s text-rust font-serif font-semibold italic lg:whitespace-nowrap">
                     ← {o.note}
                   </p>
                 </div>
@@ -76,14 +90,17 @@ export type WayCard = { icon: string; title: string; body: string };
 /** "How we do it · Built around you." on navy. */
 export function HowWeDoIt({ intro, cards }: { intro: string; cards: WayCard[] }) {
   return (
-    <section className="bg-navy py-16 text-cream sm:py-[110px]">
+    <section className="bg-navy text-cream py-16 sm:py-[110px]">
       <div className="container-site flex flex-col gap-[18px] sm:items-center sm:text-center">
         <p className="eyebrow text-peach">HOW WE DO IT</p>
         <h2 className="text-h1">Built around you.</h2>
-        <p className="max-w-[720px] text-body-l">{intro}</p>
+        <p className="text-body-l max-w-[720px]">{intro}</p>
         <ul className="mt-6 grid w-full gap-6 sm:mt-[26px] sm:grid-cols-3 sm:text-left">
           {cards.map((c) => (
-            <li key={c.title} className="flex flex-col gap-3.5 rounded-[16px] bg-paper px-[30px] py-8 text-ink">
+            <li
+              key={c.title}
+              className="bg-paper text-ink flex flex-col gap-3.5 rounded-[16px] px-[30px] py-8"
+            >
               <IconBadge icon={c.icon} size={48} tone="navy" />
               <h3 className="text-h4">{c.title}</h3>
               <p className="text-body-m">{c.body}</p>
@@ -103,17 +120,17 @@ const TAPE_TILT = ["rotate-3", "-rotate-2", "rotate-2", "-rotate-3"];
 /** "Works with" taped index cards. */
 export function WorksWith({ intro, tools }: { intro: string; tools: Tool[] }) {
   return (
-    <section className="bg-lilac py-16 sm:py-section">
+    <section className="bg-lilac sm:py-section py-16">
       <div className="container-site flex flex-col items-center gap-8 text-center">
         <h2 className="text-h2">Works with</h2>
-        <p className="max-w-[720px] text-body-l">{intro}</p>
+        <p className="text-body-l max-w-[720px]">{intro}</p>
         <ul className="grid w-full max-w-[420px] grid-cols-2 gap-x-4 gap-y-8 pt-6 lg:flex lg:max-w-none lg:justify-center lg:gap-[var(--spacing-grid)]">
           {tools.map((t, i) => (
             <li key={t.name} className="relative flex justify-center pt-3">
               <div
-                className={`flex aspect-[250/270] w-full flex-col items-center justify-center gap-2 rounded-[6px] bg-white shadow-card sm:gap-3.5 lg:h-[270px] lg:w-[250px] ${CARD_TILT[i % 4]}`}
+                className={`shadow-card flex aspect-[250/270] w-full flex-col items-center justify-center gap-2 rounded-[6px] bg-white sm:gap-3.5 lg:h-[270px] lg:w-[250px] ${CARD_TILT[i % 4]}`}
               >
-                <span className="flex size-16 items-center justify-center rounded-full border border-rule bg-paper sm:size-24">
+                <span className="border-rule bg-paper flex size-16 items-center justify-center rounded-full border sm:size-24">
                   <img src={t.logo} alt="" width={44} height={44} className="size-8 sm:size-11" />
                 </span>
                 <h3 className="text-h3">{t.name}</h3>
@@ -121,7 +138,7 @@ export function WorksWith({ intro, tools }: { intro: string; tools: Tool[] }) {
               </div>
               <span
                 aria-hidden
-                className={`absolute top-0 left-1/2 h-[26px] w-[90px] -translate-x-1/2 bg-tape opacity-85 ${TAPE_TILT[i % 4]}`}
+                className={`bg-tape absolute top-0 left-1/2 h-[26px] w-[90px] -translate-x-1/2 opacity-85 ${TAPE_TILT[i % 4]}`}
               />
             </li>
           ))}
@@ -142,14 +159,14 @@ const STICKY_TILT = [
 /** "Why it sticks" sticky notes. */
 export function WhyItSticks({ notes }: { notes: Sticky[] }) {
   return (
-    <section className="bg-cream py-16 sm:py-section">
+    <section className="bg-cream sm:py-section py-16">
       <div className="container-site flex flex-col gap-8">
         <h2 className="text-h2">Why it sticks</h2>
         <ul className="grid gap-8 py-4 sm:grid-cols-3 sm:gap-6 lg:gap-12">
           {notes.map((n, i) => (
             <li
               key={n.title}
-              className={`flex min-h-[200px] flex-col gap-3 bg-sticky-yellow p-6 shadow-paper sm:p-6 lg:min-h-[260px] lg:p-8 ${STICKY_TILT[i % 3]}`}
+              className={`bg-sticky-yellow shadow-paper flex min-h-[200px] flex-col gap-3 p-6 sm:p-6 lg:min-h-[260px] lg:p-8 ${STICKY_TILT[i % 3]}`}
             >
               <img src={n.icon} alt="" width={28} height={28} className="size-7" />
               <h3 className="text-quote-m font-semibold italic">{n.title}</h3>
@@ -169,9 +186,9 @@ export function PageTurn({ href, title, body }: { href: string; title: string; b
       <div className="container-site">
         <Link
           href={href}
-          className="flex flex-col gap-2 rounded-[6px] bg-paper px-10 py-8 shadow-paper transition-[box-shadow,translate] duration-150 hover:shadow-card motion-safe:hover:-translate-y-px"
+          className="bg-paper shadow-paper hover:shadow-card flex flex-col gap-2 rounded-[6px] px-10 py-8 transition-[box-shadow,translate] duration-150 motion-safe:hover:-translate-y-px"
         >
-          <span className="text-label-xxs font-bold text-rust">NEXT CHAPTER</span>
+          <span className="text-label-xxs text-rust font-bold">NEXT CHAPTER</span>
           <span className="text-h3 font-serif font-semibold">{title} →</span>
           <span className="text-body-m">{body}</span>
         </Link>
@@ -185,8 +202,13 @@ export function PhoneCallBar() {
   return (
     <>
       <div aria-hidden className="h-[73px] sm:hidden" />
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-lilac-line bg-cream px-6 py-3 sm:hidden">
-        <ButtonLink href={BOOK_CALL_URL} external variant="onDarkSolid" className="w-full bg-rust hover:bg-burnt-orange">
+      <div className="border-lilac-line bg-cream fixed inset-x-0 bottom-0 z-40 border-t px-6 py-3 sm:hidden">
+        <ButtonLink
+          href={BOOK_CALL_URL}
+          external
+          variant="onDarkSolid"
+          className="bg-rust hover:bg-burnt-orange w-full"
+        >
           Book a free call →
         </ButtonLink>
       </div>

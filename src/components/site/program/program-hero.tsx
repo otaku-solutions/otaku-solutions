@@ -25,12 +25,12 @@ export function ProgramHero({
   photo: string;
 }) {
   return (
-    <section className="relative bg-lilac">
+    <section className="bg-lilac relative">
       <SiteHeader tone="ink" />
       <div className="container-site flex flex-col items-center gap-10 pt-6 pb-10 sm:items-start sm:gap-12 sm:pt-[104px] sm:pb-[72px] lg:grid lg:min-h-[760px] lg:grid-cols-[640px_1fr] lg:items-center lg:gap-0 lg:pt-[118px] lg:pb-[27px]">
         {/* Notebook page */}
-        <div className="relative flex w-full flex-col items-start gap-4 rounded-[6px] bg-paper py-7 pr-5 pl-11 shadow-paper sm:max-w-[600px] sm:py-11 sm:pr-12 sm:pl-[72px] lg:max-w-none">
-          <span aria-hidden className="absolute top-0 bottom-12 left-7 w-0.5 bg-peach sm:left-12" />
+        <div className="bg-paper shadow-paper relative flex w-full flex-col items-start gap-4 rounded-[6px] py-7 pr-5 pl-11 sm:max-w-[600px] sm:py-11 sm:pr-12 sm:pl-[72px] lg:max-w-none">
+          <span aria-hidden className="bg-peach absolute top-0 bottom-12 left-7 w-0.5 sm:left-12" />
           <p className="text-label-xs font-bold">PROGRAM · FOR COMPANIES</p>
           <h1 className="text-display-xl">{title}</h1>
           <p className="text-quote-l font-serif font-semibold italic">
@@ -42,7 +42,7 @@ export function ProgramHero({
             {stamps.map((s, i) => (
               <li
                 key={s}
-                className={`rounded-[4px] border-2 border-rust px-3 py-1.5 text-label-xxs font-bold whitespace-nowrap text-rust ${STAMP_TILT[i % 3]}`}
+                className={`border-rust text-label-xxs text-rust rounded-[4px] border-2 px-3 py-1.5 font-bold whitespace-nowrap ${STAMP_TILT[i % 3]}`}
               >
                 {s}
               </li>
@@ -52,16 +52,18 @@ export function ProgramHero({
             <ButtonLink href={BOOK_CALL_URL} external className="w-full px-6 sm:w-auto">
               Book a free call →
             </ButtonLink>
-            <p className="text-body-s">Free, 20–30 minutes. We look at what you need and scope it together.</p>
+            <p className="text-body-s">
+              Free, 20–30 minutes. We look at what you need and scope it together.
+            </p>
           </div>
-          <Link href="/membership" className="text-label-xs font-bold text-rust hover:underline">
+          <Link href="/membership" className="text-label-xs text-rust font-bold hover:underline">
             Learning on your own? It’s included in the Membership →
           </Link>
         </div>
 
         {/* Taped stand-in photo (tablet + desktop) */}
         <div className="relative hidden w-[300px] self-center sm:block lg:mr-[100px] lg:w-[340px] lg:justify-self-end">
-          <div className="rotate-2 rounded-[22px] bg-paper p-2.5 shadow-[0_14px_30px_rgb(31_31_51/0.18)]">
+          <div className="bg-paper rotate-2 rounded-[22px] p-2.5 shadow-[0_14px_30px_rgb(31_31_51/0.18)]">
             <Image
               src={photo}
               alt=""
@@ -72,7 +74,10 @@ export function ProgramHero({
               priority
             />
           </div>
-          <span aria-hidden className="absolute -top-4 left-[30%] h-8 w-[120px] -rotate-3 bg-tape" />
+          <span
+            aria-hidden
+            className="bg-tape absolute -top-4 left-[30%] h-8 w-[120px] -rotate-3"
+          />
         </div>
       </div>
     </section>

@@ -74,7 +74,10 @@ export default function AiEducationPage() {
               iconLarge: I("flag"),
               image: TOUR("kickoff"),
               alt: "Kickoff workshop, week 1: set the goal together with your whole team.",
-              body: ["We set the goal together and show what's possible.", "It sets the tone for the next 5–6 weeks."],
+              body: [
+                "We set the goal together and show what's possible.",
+                "It sets the tone for the next 5–6 weeks.",
+              ],
             },
             {
               title: "The AI Operator course",
@@ -95,7 +98,10 @@ export default function AiEducationPage() {
               iconLarge: I("messages-square-sm"),
               image: TOUR("office-hours"),
               alt: "Weekly office hours: a live call to bring your questions.",
-              body: ["Bring your questions; we keep you on track.", "Live, once a week, for the whole program."],
+              body: [
+                "Bring your questions; we keep you on track.",
+                "Live, once a week, for the whole program.",
+              ],
             },
             {
               title: "Progress dashboard",
@@ -126,9 +132,21 @@ export default function AiEducationPage() {
         <HowWeDoIt
           intro="Just you, your team, or your whole organization. The material stays the same. What changes is where we put the weight."
           cards={[
-            { icon: I("wrench"), title: "Your tools", body: "We teach on the assistant and the platforms you already pay for." },
-            { icon: I("target-cream"), title: "Your goal", body: "Everything is weighted to what you are actually trying to get done." },
-            { icon: I("layers"), title: "Your level", body: "We start where you are, whether you are new to AI or already building." },
+            {
+              icon: I("wrench"),
+              title: "Your tools",
+              body: "We teach on the assistant and the platforms you already pay for.",
+            },
+            {
+              icon: I("target-cream"),
+              title: "Your goal",
+              body: "Everything is weighted to what you are actually trying to get done.",
+            },
+            {
+              icon: I("layers"),
+              title: "Your level",
+              body: "We start where you are, whether you are new to AI or already building.",
+            },
           ]}
         />
         <WorksWith
@@ -142,21 +160,45 @@ export default function AiEducationPage() {
         />
         <WhyItSticks
           notes={[
-            { icon: I("repeat"), title: "Same result, every time.", body: "You'll know why a prompt works, so you can repeat it on demand." },
-            { icon: I("zap"), title: "Workflows, not a list of ideas.", body: "You leave with things already running and saving you time." },
-            { icon: I("scale"), title: "Rules that apply to you.", body: "US data rules for your work, not somebody else's regulation." },
+            {
+              icon: I("repeat"),
+              title: "Same result, every time.",
+              body: "You'll know why a prompt works, so you can repeat it on demand.",
+            },
+            {
+              icon: I("zap"),
+              title: "Workflows, not a list of ideas.",
+              body: "You leave with things already running and saving you time.",
+            },
+            {
+              icon: I("scale"),
+              title: "Rules that apply to you.",
+              body: "US data rules for your work, not somebody else's regulation.",
+            },
           ]}
         />
         <ProgramQuestions
           items={[
-            { icon: I("faq-flag"), q: "Do we need to know anything first?", a: "No. This is the least technical place to start. If you use an AI assistant, you are ready." },
-            { icon: I("faq-package"), q: "Do we need to buy new AI subscriptions?", a: "No. We teach on the assistant you already use: Claude, ChatGPT, Gemini or Copilot." },
+            {
+              icon: I("faq-flag"),
+              q: "Do we need to know anything first?",
+              a: "No. This is the least technical place to start. If you use an AI assistant, you are ready.",
+            },
+            {
+              icon: I("faq-package"),
+              q: "Do we need to buy new AI subscriptions?",
+              a: "No. We teach on the assistant you already use: Claude, ChatGPT, Gemini or Copilot.",
+            },
             {
               icon: I("faq-briefcase"),
               q: "Will it fit our industry?",
               a: "Yes. The material stays the same, and the examples and exercises are weighted to your work. US data rules like HIPAA and PII are covered.",
             },
-            { icon: I("faq-user"), q: "Can one person take it on their own?", a: "Yes. The self-paced course is included in the Membership." },
+            {
+              icon: I("faq-user"),
+              q: "Can one person take it on their own?",
+              a: "Yes. The self-paced course is included in the Membership.",
+            },
             {
               icon: I("faq-calendar-check"),
               q: "How long do we keep access to the course?",
@@ -170,7 +212,11 @@ export default function AiEducationPage() {
             },
           ]}
         />
-        <PageTurn href="/programs/ai-cowork" title="AI Cowork" body="Once you're using it well, AI Cowork gets it doing your job." />
+        <PageTurn
+          href="/programs/ai-cowork"
+          title="AI Cowork"
+          body="Once you're using it well, AI Cowork gets it doing your job."
+        />
       </main>
       <SiteClose />
       <SiteFooter />
