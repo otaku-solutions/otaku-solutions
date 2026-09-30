@@ -36,7 +36,7 @@ export default function AboutPage() {
         callNote="Free, 20–30 minutes."
         callNoteInline
         membershipLink={false}
-        photo="/site/tylan-portrait.webp"
+        motion="about"
       />
       <main id="main">
         <AboutFounder />
