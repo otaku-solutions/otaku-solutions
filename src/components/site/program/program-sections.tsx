@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { ButtonLink } from "../button";
-import { BOOK_CALL_URL } from "../nav-data";
 
 /* Figma program page sections (AI Education: 95:81 → 95:192, tablet 323:7639…, phone 323:8274…). */
 
@@ -194,25 +192,6 @@ export function PageTurn({ href, title, body }: { href: string; title: string; b
         </Link>
       </div>
     </section>
-  );
-}
-
-/** Phone-only call bar pinned to the bottom of the screen (Figma "Sticky call bar" 347:17737). */
-export function PhoneCallBar() {
-  return (
-    <>
-      <div aria-hidden className="h-[73px] sm:hidden" />
-      <div className="border-lilac-line bg-cream fixed inset-x-0 bottom-0 z-40 border-t px-6 py-3 sm:hidden">
-        <ButtonLink
-          href={BOOK_CALL_URL}
-          external
-          variant="onDarkSolid"
-          className="bg-rust hover:bg-burnt-orange w-full"
-        >
-          Book a free call →
-        </ButtonLink>
-      </div>
-    </>
   );
 }
 
