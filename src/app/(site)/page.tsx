@@ -1,10 +1,22 @@
 import { AnnouncementBar } from "@/components/site/home/announcement-bar";
+import { HomeFounder } from "@/components/site/home/founder";
 import { HomeHero } from "@/components/site/home/home-hero";
 import { HomeHours } from "@/components/site/home/hours";
+import { HomeIndividuals } from "@/components/site/home/individuals";
 import { HomePrograms } from "@/components/site/home/programs";
+import { HomeStartFree } from "@/components/site/home/start-free";
+import { HomeTestimonials } from "@/components/site/home/testimonials";
 import { HomeServices } from "@/components/site/home/services";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { absolute: "Otaku Solutions · AI training, consulting and automation" },
+  description:
+    "We teach teams to use AI, plan what to automate, and build the automations and agents your business runs on. Start free, or book a free call.",
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (
@@ -15,6 +27,10 @@ export default function HomePage() {
         <HomeServices />
         <HomeHours />
         <HomePrograms />
+        <HomeIndividuals />
+        <HomeStartFree />
+        <HomeFounder />
+        <HomeTestimonials />
       </main>
       <SiteClose />
       <SiteFooter />
