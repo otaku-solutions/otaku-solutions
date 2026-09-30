@@ -201,6 +201,8 @@ export function WhyItSticks({ notes }: { notes: Sticky[] }) {
   );
 }
 
+type PageTurnLink = { href: string; label: string; external?: boolean };
+
 /**
  * "Next chapter" page-turn card. With `external`, the card links off-site (the
  * Production-Ready Agents page ends on "Interested? Book a free call"). With
@@ -220,9 +222,10 @@ export function PageTurn({
   body: string;
   eyebrow?: string;
   external?: boolean;
-  secondary?: { href: string; label: string; external?: boolean };
+  secondary?: PageTurnLink | PageTurnLink[];
   tone?: "cream" | "lilac";
 }) {
+  const links = secondary ? ([] as PageTurnLink[]).concat(secondary) : [];
   const cls =
     "bg-paper shadow-paper hover:shadow-card relative flex flex-col gap-2 rounded-[6px] px-10 py-8 transition-[box-shadow,translate] duration-150 motion-safe:hover:-translate-y-px";
   // The title link stretches over the whole card; the secondary link sits above it.
@@ -242,15 +245,16 @@ export function PageTurn({
       <span className="text-label-xxs text-rust font-bold">{eyebrow}</span>
       {secondary ? main : titleText}
       <span className="text-body-m">{body}</span>
-      {secondary && (
+      {links.map((l) => (
         <a
-          href={secondary.href}
-          {...(secondary.external ? { target: "_blank", rel: "noopener" } : {})}
+          key={l.href}
+          href={l.href}
+          {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
           className="text-label text-rust relative z-10 self-start font-bold hover:underline"
         >
-          {secondary.label}
+          {l.label}
         </a>
-      )}
+      ))}
     </>
   );
   return (

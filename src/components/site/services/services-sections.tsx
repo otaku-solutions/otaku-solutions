@@ -36,11 +36,14 @@ export function ServiceVisual({
   items,
   note,
   pill,
+  small = false,
 }: {
   eyebrow?: string;
   title: string;
   /** Navy pill beside the title (Retainer "The library · ALL FOUR PROGRAMS"). */
   pill?: string;
+  /** Smaller title and rows (Membership "The community" thread). */
+  small?: boolean;
   items: VisualItem[];
   note?: string;
 }) {
@@ -49,7 +52,7 @@ export function ServiceVisual({
       <div className="bg-cream-deep flex max-w-full flex-col items-start gap-3 rounded-[16px] px-5 py-6 sm:px-10 sm:py-7">
         {eyebrow && <p className={`${EYEBROW} text-rust`}>{eyebrow}</p>}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p className="text-h3 font-serif font-semibold">{title}</p>
+          <p className={`${small ? "text-h4" : "text-h3"} font-serif font-semibold`}>{title}</p>
           {pill && <NavyTag>{pill}</NavyTag>}
         </div>
         <ul className="flex flex-col items-start gap-3">
@@ -62,7 +65,9 @@ export function ServiceVisual({
             >
               <img src={it.icon} alt="" width={18} height={18} className="size-[18px] shrink-0" />
               <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span className="text-body-m sm:text-body-l">{it.text}</span>
+                <span className={small ? "text-body-m" : "text-body-m sm:text-body-l"}>
+                  {it.text}
+                </span>
                 {it.tag && <NavyTag small>{it.tag}</NavyTag>}
               </span>
             </li>

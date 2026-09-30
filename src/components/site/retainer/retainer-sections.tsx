@@ -60,27 +60,21 @@ export function ChannelVisual() {
   );
 }
 
-const CHIPS: { label: string; yellow: boolean; tilt: string; pos: string }[] = [
-  { label: "Build", yellow: true, tilt: "rotate-3", pos: "lg:left-[9%] lg:top-[14%]" },
-  { label: "Fix", yellow: false, tilt: "-rotate-3", pos: "lg:right-[28%] lg:top-[12%]" },
-  { label: "Decision", yellow: true, tilt: "rotate-3", pos: "lg:left-[8%] lg:top-[71%]" },
-  {
-    label: "Working session",
-    yellow: false,
-    tilt: "-rotate-3",
-    pos: "lg:right-[13%] lg:top-[70%]",
-  },
-];
+export type CloudChip = { label: string; yellow: boolean; tilt: string; pos: string };
 
-/** "Every request typed": the four request types around "Every request". */
-export function TypesVisual() {
+/**
+ * A heading with tilted chips around it on the navy panel ("Every request typed",
+ * Membership "Templates and skills"). Desktop places chips by percentage; below that
+ * they wrap under the heading.
+ */
+export function ChipCloud({ title, chips }: { title: string; chips: CloudChip[] }) {
   return (
     <div className="bg-navy relative flex w-full flex-col items-center gap-6 rounded-[12px] px-4 py-10 lg:block lg:h-[420px] lg:p-0">
       <p className="text-h1 text-cream-deep font-serif leading-[1.1] font-semibold lg:absolute lg:inset-0 lg:flex lg:items-center lg:justify-center">
-        Every request
+        {title}
       </p>
       <ul className="flex flex-wrap justify-center gap-3 lg:contents">
-        {CHIPS.map((c) => (
+        {chips.map((c) => (
           <li
             key={c.label}
             className={`text-body-m sm:text-body-l text-ink rounded-[24px] px-[22px] py-3 lg:absolute ${c.tilt} ${c.pos} ${
@@ -92,6 +86,26 @@ export function TypesVisual() {
         ))}
       </ul>
     </div>
+  );
+}
+
+/** "Every request typed": the four request types around "Every request". */
+export function TypesVisual() {
+  return (
+    <ChipCloud
+      title="Every request"
+      chips={[
+        { label: "Build", yellow: true, tilt: "rotate-3", pos: "lg:left-[9%] lg:top-[14%]" },
+        { label: "Fix", yellow: false, tilt: "-rotate-3", pos: "lg:right-[28%] lg:top-[12%]" },
+        { label: "Decision", yellow: true, tilt: "rotate-3", pos: "lg:left-[8%] lg:top-[71%]" },
+        {
+          label: "Working session",
+          yellow: false,
+          tilt: "-rotate-3",
+          pos: "lg:right-[13%] lg:top-[70%]",
+        },
+      ]}
+    />
   );
 }
 
