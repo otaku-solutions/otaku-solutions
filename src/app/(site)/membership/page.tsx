@@ -31,6 +31,7 @@ export default function MembershipPage() {
       <PhoneBar />
       {/* No stand-in photo in Figma yet (423:7188 is an empty slot) */}
       <ProgramHero
+        motion="membership"
         eyebrow="FOR INDIVIDUALS · OPENING SOON"
         title="Membership"
         tagline="Keep learning without booking anything."

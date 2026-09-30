@@ -19,10 +19,11 @@ export const manrope = localFont({
   display: "swap",
 });
 
-// Code blocks in tutorials.
+// Code blocks in tutorials. Not preloaded: only tutorial pages use it.
 export const dmMono = localFont({
   variable: "--font-dm-mono",
   src: "../../fonts/dm-mono-latin-400-normal.woff2",
   weight: "400",
   display: "swap",
+  preload: false,
 });

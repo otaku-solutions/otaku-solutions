@@ -38,6 +38,7 @@ export default function ProductionReadyAgentsPage() {
       <PhoneBar />
       {/* No stand-in photo in Figma yet (423:7173 is an empty slot) */}
       <ProgramHero
+        motion="production-ready-agents"
         title="Production-Ready Agents"
         tagline={["Anyone can get an agent working once.", "This is how you run one."]}
         intro="Tracing, guardrails and evals, running on infrastructure you control."

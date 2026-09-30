@@ -9,5 +9,6 @@ export default function Image() {
     eyebrow: "FOR COMPANIES",
     title: "Custom workshops",
     tagline: "One session, built for your team.",
+    photo: "workshops.jpg",
   });
 }

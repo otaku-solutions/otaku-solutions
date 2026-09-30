@@ -9,5 +9,6 @@ export default function Image() {
     eyebrow: "PROGRAM · FOR COMPANIES",
     title: "AI Automation",
     tagline: "You've hit what the tool can do. Build past it.",
+    photo: "ai-automation.jpg",
   });
 }
