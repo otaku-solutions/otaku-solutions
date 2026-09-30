@@ -13,6 +13,8 @@ export type TourPart = {
   alt?: string;
   visual?: React.ReactNode; // coded visual in place of the image (Services)
   body: [string, string];
+  /** Action beside the text, e.g. "View the course →" on the course tab. */
+  cta?: React.ReactNode;
 };
 
 /**
@@ -154,8 +156,20 @@ function PartCard({ part, number }: { part: TourPart; number?: number }) {
             className="w-full rounded-[12px]"
           />
         ))}
-      <p className="text-body-l">{part.body[0]}</p>
-      <p className="text-body-l">{part.body[1]}</p>
+      {part.cta ? (
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          <div className="flex flex-col gap-5">
+            <p className="text-body-l">{part.body[0]}</p>
+            <p className="text-body-l">{part.body[1]}</p>
+          </div>
+          <div className="shrink-0">{part.cta}</div>
+        </div>
+      ) : (
+        <>
+          <p className="text-body-l">{part.body[0]}</p>
+          <p className="text-body-l">{part.body[1]}</p>
+        </>
+      )}
     </div>
   );
 }

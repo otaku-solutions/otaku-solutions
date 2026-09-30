@@ -30,6 +30,7 @@ export default function TeamsPage() {
       <PhoneBar />
       {/* No stand-in photo in Figma yet (423:7182 is an empty slot) */}
       <ProgramHero
+        motion="teams"
         eyebrow="FOR COMPANIES"
         title="Otaku for Teams"
         tagline={["AI training all year,", "for everyone on your team."]}
@@ -114,36 +115,7 @@ export default function TeamsPage() {
             },
           ]}
         />
-        <ProgramCards
-          id="programs"
-          title="Prefer a focused program?"
-          cards={[
-            {
-              href: "/programs/ai-education",
-              icon: I("lightbulb-lg"),
-              title: "AI Education",
-              body: "You already use AI. Now make it earn its keep.",
-            },
-            {
-              href: "/programs/ai-cowork",
-              icon: I("handshake-lg"),
-              title: "AI Cowork",
-              body: "You’re using it well. Now hand it the work.",
-            },
-            {
-              href: "/programs/ai-automation",
-              icon: I("workflow-lg"),
-              title: "AI Automation",
-              body: "You’ve hit what the tool can do. Build past it.",
-            },
-            {
-              href: "/programs/production-ready-agents",
-              icon: I("server-lg"),
-              title: "Production-Ready Agents",
-              body: "Anyone can get an agent working once. This is how you run one.",
-            },
-          ]}
-        />
+        <ProgramCards id="programs" title="Prefer a focused program?" />
         <ComparisonTable
           title="Membership vs Otaku for Teams"
           intro="Everything one person gets, and everything a company plan adds."

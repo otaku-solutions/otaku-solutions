@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SessionProvider } from "@/components/session-provider";
 import { ModeProvider } from "@/contexts/mode-context";
@@ -7,10 +7,11 @@ import { PageBackground } from "@/components/ui/page-background";
 import { ConvexClientProvider } from "./ConvexClientProvider";
 import "./globals.css";
 
-const inter = Inter({
+// Self-hosted (src/fonts) so builds never depend on downloading from Google Fonts
+const inter = localFont({
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  src: "../../fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
   display: "swap",
 });
 

@@ -12,6 +12,7 @@ import {
 import { ProgramTour } from "@/components/site/program/program-tour";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
+import { CourseDialog } from "@/components/site/program/course-dialog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -84,6 +85,7 @@ export default function AiCoworkPage() {
               icon: I("book-open-sm"),
               iconLarge: I("book-open-sm"),
               image: TOUR("course"),
+              cta: <CourseDialog slug="ai-cowork" />,
               alt: "The self-paced AI Cowork course: 14 lessons.",
               body: [
                 "14 lessons for whichever assistant you use, from setup to sharing.",
