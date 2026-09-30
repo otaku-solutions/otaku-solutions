@@ -48,6 +48,36 @@ export function IconCards({
 
 export type ProgramCard = { href: string; icon: string; title: string; body: string };
 
+const I = (name: string) => `/site/icons/${name}.svg`;
+
+/** The four programs, as "Prefer a focused program?" / "Want more than one session?" show them. */
+export const PROGRAM_CARDS: ProgramCard[] = [
+  {
+    href: "/programs/ai-education",
+    icon: I("lightbulb-lg"),
+    title: "AI Education",
+    body: "You already use AI. Now make it earn its keep.",
+  },
+  {
+    href: "/programs/ai-cowork",
+    icon: I("handshake-lg"),
+    title: "AI Cowork",
+    body: "You’re using it well. Now hand it the work.",
+  },
+  {
+    href: "/programs/ai-automation",
+    icon: I("workflow-lg"),
+    title: "AI Automation",
+    body: "You’ve hit what the tool can do. Build past it.",
+  },
+  {
+    href: "/programs/production-ready-agents",
+    icon: I("server-lg"),
+    title: "Production-Ready Agents",
+    body: "Anyone can get an agent working once. This is how you run one.",
+  },
+];
+
 const CARD_TILT = ["rotate-[1.5deg]", "-rotate-1", "rotate-1", "rotate-[-1.5deg]"];
 
 /**
@@ -56,11 +86,11 @@ const CARD_TILT = ["rotate-[1.5deg]", "-rotate-1", "rotate-1", "rotate-[-1.5deg]
  */
 export function ProgramCards({
   title,
-  cards,
+  cards = PROGRAM_CARDS,
   id,
 }: {
   title: string;
-  cards: ProgramCard[];
+  cards?: ProgramCard[];
   id?: string;
 }) {
   return (
