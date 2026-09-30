@@ -9,5 +9,6 @@ export default function Image() {
     eyebrow: "FOR COMPANIES",
     title: "Otaku for Teams",
     tagline: "AI training all year, for everyone on your team.",
+    photo: "teams.jpg",
   });
 }

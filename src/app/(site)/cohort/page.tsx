@@ -29,8 +29,8 @@ export default function CohortPage() {
   return (
     <>
       <PhoneBar />
-      {/* No stand-in photo in Figma yet (the photo slot is empty) */}
       <ProgramHero
+        motion="cohort"
         eyebrow="FOR INDIVIDUALS · LIVE COHORT · STARTS THU, OCT 8"
         title="Build your first app or tool with your favorite AI coding agent"
         titleSize="h2"

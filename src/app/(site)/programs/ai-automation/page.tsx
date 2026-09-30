@@ -33,6 +33,7 @@ export default function AiAutomationPage() {
       <PhoneBar />
       {/* No stand-in photo in Figma yet (423:7170 is an empty slot) */}
       <ProgramHero
+        motion="ai-automation"
         title="AI Automation"
         tagline={["You've hit what the tool can do.", "Build past it."]}
         intro="Build the automations and agents your business runs on, on the platforms you already pay for."

@@ -9,5 +9,6 @@ export default function Image() {
     eyebrow: "FREE",
     title: "Start free",
     tagline: "See how we teach before you buy anything.",
+    photo: "free.jpg",
   });
 }

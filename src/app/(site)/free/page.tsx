@@ -24,8 +24,8 @@ export default function FreePage() {
   return (
     <>
       <PhoneBar />
-      {/* No stand-in photo in Figma yet (the photo slot is empty) */}
       <ProgramHero
+        motion="free"
         eyebrow="FREE"
         title="Start free"
         tagline="See how we teach before you buy anything."

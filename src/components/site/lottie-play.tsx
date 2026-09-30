@@ -17,6 +17,7 @@ export function LottiePlay({
   delayMs = 0,
   loop = false,
   trigger = "view",
+  fit = "contain",
   className,
 }: {
   src: string;
@@ -24,6 +25,8 @@ export function LottiePlay({
   delayMs?: number;
   loop?: boolean;
   trigger?: "view" | "load";
+  /** "cover" fills the box and crops the edges (hero frame). */
+  fit?: "contain" | "cover";
   className?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -103,6 +106,10 @@ export function LottiePlay({
           autoplay={false}
           onDOMLoaded={() => goRef.current && player.current?.play()}
           renderer="svg"
+          rendererSettings={{
+            preserveAspectRatio: fit === "cover" ? "xMidYMid slice" : "xMidYMid meet",
+          }}
+          className="size-full"
         />
       )}
     </div>
