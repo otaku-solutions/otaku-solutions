@@ -82,7 +82,10 @@ export function LottiePlay({
     return () => io.disconnect();
   }, [data, delayMs, loop, trigger]);
 
+  // The player can mount after `go` flips (it loads on demand), so play on both
+  const goRef = useRef(false);
   useEffect(() => {
+    goRef.current = go;
     if (go) player.current?.play();
   }, [go]);
 
@@ -98,6 +101,7 @@ export function LottiePlay({
           animationData={data}
           loop={loop}
           autoplay={false}
+          onDOMLoaded={() => goRef.current && player.current?.play()}
           renderer="svg"
         />
       )}
