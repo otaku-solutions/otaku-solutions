@@ -1,0 +1,84 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import type { LottieRefCurrentProps } from "lottie-react";
+
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
+
+/**
+ * Plays a Lottie file from /public once when it scrolls into view (or on
+ * load), per the motion table in the build spec. With reduced motion the
+ * `still` element is shown instead of the animation.
+ */
+export function LottiePlay({
+  src,
+  still,
+  delayMs = 0,
+  loop = false,
+  trigger = "view",
+  className,
+}: {
+  src: string;
+  still: React.ReactNode;
+  delayMs?: number;
+  loop?: boolean;
+  trigger?: "view" | "load";
+  className?: string;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const player = useRef<LottieRefCurrentProps>(null);
+  const [data, setData] = useState<object | null>(null);
+  const [reduced, setReduced] = useState(false);
+  const [go, setGo] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setReduced(true);
+      return;
+    }
+    let alive = true;
+    fetch(src)
+      .then((r) => r.json())
+      .then((j) => alive && setData(j))
+      .catch(() => alive && setReduced(true));
+    return () => {
+      alive = false;
+    };
+  }, [src]);
+
+  useEffect(() => {
+    if (!data || !box.current) return;
+    if (trigger === "load") {
+      const t = setTimeout(() => setGo(true), delayMs);
+      return () => clearTimeout(t);
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setTimeout(() => setGo(true), delayMs);
+          if (!loop) io.disconnect();
+        } else if (loop) {
+          player.current?.pause();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, [data, delayMs, loop, trigger]);
+
+  useEffect(() => {
+    if (go) player.current?.play();
+  }, [go]);
+
+  return (
+    <div ref={box} className={className}>
+      {reduced || !data ? (
+        reduced ? still : null
+      ) : (
+        <Lottie lottieRef={player} animationData={data} loop={loop} autoplay={false} renderer="svg" />
+      )}
+    </div>
+  );
+}
