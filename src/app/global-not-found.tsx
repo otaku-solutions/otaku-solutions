@@ -59,9 +59,9 @@ export default function GlobalNotFound() {
             <p className="text-eyebrow text-muted pt-6 font-bold tracking-[0.08em]">
               POPULAR PAGES
             </p>
-            <ul className="-mt-1 flex flex-wrap gap-3">
+            <ul className="-mt-1 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
               {POPULAR.map((p) => (
-                <li key={p.href}>
+                <li key={p.href} className="w-full sm:w-auto">
                   <Link
                     href={p.href}
                     className="bg-paper border-rule hover:border-ink flex min-h-12 items-center rounded-[12px] border px-5 text-[0.9375rem] leading-[1.4] font-semibold transition-colors"
