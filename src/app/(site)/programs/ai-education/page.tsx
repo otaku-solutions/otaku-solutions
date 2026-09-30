@@ -35,7 +35,7 @@ export default function AiEducationPage() {
         tagline={["You already use AI.", "Now make it earn its keep."]}
         intro="Learn how these tools actually work, then put them on the jobs you still do by hand."
         stamps={["5–6 WEEKS", "ANY AI ASSISTANT", "HIPAA & PII COVERED"]}
-        photo="/site/programs/ai-education-photo.jpg"
+        motion="ai-education"
       />
       <main id="main">
         <EnrolmentNote text="You use an AI assistant most days and have a feeling you're using it badly. This is the least technical place to start." />
