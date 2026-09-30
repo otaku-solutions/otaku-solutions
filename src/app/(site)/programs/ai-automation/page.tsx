@@ -12,6 +12,7 @@ import { ProgramTour } from "@/components/site/program/program-tour";
 import { ToolMarquee } from "@/components/site/program/tool-marquee";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
+import { CourseDialog } from "@/components/site/program/course-dialog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -85,6 +86,7 @@ export default function AiAutomationPage() {
               icon: I("book-open-sm"),
               iconLarge: I("book-open-sm"),
               image: TOUR("course"),
+              cta: <CourseDialog slug="ai-automation" />,
               alt: "The self-paced AI Automation course: 16 lessons.",
               body: [
                 "16 lessons, written and recorded, with 12 months of access.",

@@ -56,6 +56,7 @@ export function Course({
   title,
   intro,
   modules,
+  eyebrow = "FREE COURSE · SELF-PACED",
 }: {
   /** Short course name in the sidebar eyebrow. */
   code: string;
@@ -63,6 +64,8 @@ export function Course({
   title: string;
   intro: string;
   modules: Module[];
+  /** Overview eyebrow. */
+  eyebrow?: string;
 }) {
   const lessons = modules.flatMap((m, mi) =>
     m.lessons.map((l) => ({ ...l, module: m.name, moduleNo: mi + 1 }))
@@ -218,7 +221,7 @@ export function Course({
           </>
         ) : (
           <>
-            <p className={`${EYEBROW} text-rust`}>FREE COURSE · SELF-PACED</p>
+            <p className={`${EYEBROW} text-rust`}>{eyebrow}</p>
             <h3 className="text-h1">{title}</h3>
             <p className="text-body-l">{intro}</p>
             <button
