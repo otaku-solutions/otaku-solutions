@@ -12,6 +12,7 @@ import {
 import { ProgramTour } from "@/components/site/program/program-tour";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
+import { CourseDialog } from "@/components/site/program/course-dialog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -84,6 +85,7 @@ export default function AiEducationPage() {
               icon: I("book-open-sm"),
               iconLarge: I("book-open-sm"),
               image: TOUR("course"),
+              cta: <CourseDialog slug="ai-education" />,
               alt: "The AI Operator course: 11 self-paced lessons.",
               body: [
                 "11 lessons, each one the idea plus hands-on practice.",
