@@ -117,28 +117,52 @@ export type Tool = { logo: string; name: string; maker: string };
 const CARD_TILT = ["rotate-[1.5deg]", "-rotate-1", "rotate-1", "rotate-[-1.5deg]"];
 const TAPE_TILT = ["rotate-3", "-rotate-2", "rotate-2", "-rotate-3"];
 
-/** "Works with" taped index cards. */
+/**
+ * "Works with" taped index cards. Four tools: 250px cards on desktop. Five or more:
+ * smaller 200px cards (Figma AI Cowork 96:182). Below desktop they sit two per row,
+ * with an odd last card centred.
+ */
 export function WorksWith({ intro, tools }: { intro: string; tools: Tool[] }) {
+  const compact = tools.length > 4;
   return (
     <section className="bg-lilac sm:py-section py-16">
       <div className="container-site flex flex-col items-center gap-8 text-center">
         <h2 className="text-h2">Works with</h2>
-        <p className="text-body-l max-w-[720px]">{intro}</p>
-        <ul className="grid w-full max-w-[420px] grid-cols-2 gap-x-4 gap-y-8 pt-6 lg:flex lg:max-w-none lg:justify-center lg:gap-[var(--spacing-grid)]">
+        <p className="text-body-l max-w-[860px]">{intro}</p>
+        <ul
+          className={`flex w-full max-w-[420px] flex-wrap justify-center gap-x-4 gap-y-8 pt-6 lg:max-w-none lg:flex-nowrap ${
+            compact ? "lg:gap-6" : "lg:gap-[var(--spacing-grid)]"
+          }`}
+        >
           {tools.map((t, i) => (
-            <li key={t.name} className="relative flex justify-center pt-3">
+            <li
+              key={t.name}
+              className={`relative flex w-[calc(50%-0.5rem)] justify-center pt-3 ${compact ? "lg:w-[200px]" : "lg:w-[250px]"}`}
+            >
               <div
-                className={`shadow-card flex aspect-[250/270] w-full flex-col items-center justify-center gap-2 rounded-[6px] bg-white sm:gap-3.5 lg:h-[270px] lg:w-[250px] ${CARD_TILT[i % 4]}`}
+                className={`shadow-card flex aspect-[250/270] w-full flex-col items-center justify-center gap-2 rounded-[6px] bg-white px-2 sm:gap-3 ${CARD_TILT[i % 4]}`}
               >
-                <span className="border-rule bg-paper flex size-16 items-center justify-center rounded-full border sm:size-24">
-                  <img src={t.logo} alt="" width={44} height={44} className="size-8 sm:size-11" />
+                <span
+                  className={`border-rule bg-paper flex size-16 items-center justify-center rounded-full border ${
+                    compact ? "lg:size-[77px]" : "sm:size-24"
+                  }`}
+                >
+                  <img
+                    src={t.logo}
+                    alt=""
+                    width={44}
+                    height={44}
+                    className={`size-8 ${compact ? "lg:size-[35px]" : "sm:size-11"}`}
+                  />
                 </span>
-                <h3 className="text-h3">{t.name}</h3>
-                <p className="text-body-s">{t.maker}</p>
+                <h3 className={compact ? "text-h5" : "text-h3"}>{t.name}</h3>
+                <p className={compact ? "text-caption" : "text-body-s"}>{t.maker}</p>
               </div>
               <span
                 aria-hidden
-                className={`bg-tape absolute top-0 left-1/2 h-[26px] w-[90px] -translate-x-1/2 opacity-85 ${TAPE_TILT[i % 4]}`}
+                className={`bg-tape absolute top-0 left-1/2 -translate-x-1/2 opacity-85 ${
+                  compact ? "h-[21px] w-[72px]" : "h-[26px] w-[90px]"
+                } ${TAPE_TILT[i % 4]}`}
               />
             </li>
           ))}

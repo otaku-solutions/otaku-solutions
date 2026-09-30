@@ -77,14 +77,14 @@ export function ProgramTour({ weeks, parts }: { weeks: string; parts: TourPart[]
                   tabIndex={on ? 0 : -1}
                   onClick={() => setActive(i)}
                   onKeyDown={(e) => onKey(e, i)}
-                  className={`flex w-full items-center gap-3.5 rounded-l-[12px] px-6 py-4 text-left transition-colors ${
-                    on ? "bg-white" : "bg-lilac-line opacity-85 hover:opacity-100"
-                  }`}
+                  className={`flex w-full items-center gap-3.5 rounded-l-[12px] px-6 text-left transition-colors ${
+                    parts.length > 5 ? "py-3" : "py-4"
+                  } ${on ? "bg-white" : "bg-lilac-line opacity-85 hover:opacity-100"}`}
                 >
                   <span className="bg-navy flex size-9 shrink-0 items-center justify-center rounded-full">
                     <img src={p.icon} alt="" width={18} height={18} className="size-[18px]" />
                   </span>
-                  <span className="flex flex-col gap-0.5 whitespace-nowrap">
+                  <span className="flex min-w-0 flex-col gap-0.5">
                     <span className="text-label-xs text-rust font-bold">
                       {String(i + 1).padStart(2, "0")}
                     </span>
