@@ -182,6 +182,12 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Tool marquee: each row holds its cards twice, so -50% lands on the seam */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 @keyframes hero-drift {
   from { transform: scale(1); }
   to { transform: scale(1.035); }

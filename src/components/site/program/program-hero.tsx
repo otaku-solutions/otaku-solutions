@@ -22,7 +22,8 @@ export function ProgramHero({
   tagline: [string, string];
   intro: string;
   stamps: string[];
-  photo: string;
+  /** Stand-in photo; leave out to show the empty photo slot as in Figma. */
+  photo?: string;
 }) {
   return (
     <section className="bg-lilac relative">
@@ -64,15 +65,19 @@ export function ProgramHero({
         {/* Taped stand-in photo (tablet + desktop) */}
         <div className="relative hidden w-[300px] self-center sm:block lg:mr-[100px] lg:w-[340px] lg:justify-self-end">
           <div className="bg-paper rotate-2 rounded-[22px] p-2.5 shadow-[0_14px_30px_rgb(31_31_51/0.18)]">
-            <Image
-              src={photo}
-              alt=""
-              width={720}
-              height={1280}
-              sizes="340px"
-              className="aspect-[340/594] w-full rounded-[14px] object-cover"
-              priority
-            />
+            {photo ? (
+              <Image
+                src={photo}
+                alt=""
+                width={720}
+                height={1280}
+                sizes="340px"
+                className="aspect-[340/594] w-full rounded-[14px] object-cover"
+                priority
+              />
+            ) : (
+              <div aria-hidden className="aspect-[340/594] w-full rounded-[14px] bg-[#737fd6]" />
+            )}
           </div>
           <span
             aria-hidden

@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 
 export type TourPart = {
   title: string;
+  tabLabel?: string; // shorter name for the desktop tab, when Figma uses one
   tag: string;
   icon: string; // 18px cream icon for the tab
   iconLarge: string; // 22px cream icon for the panel header
@@ -88,7 +89,9 @@ export function ProgramTour({ weeks, parts }: { weeks: string; parts: TourPart[]
                     <span className="text-label-xs text-rust font-bold">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-h5 font-serif font-semibold">{p.title}</span>
+                    <span className="text-h5 font-serif font-semibold">
+                      {p.tabLabel ?? p.title}
+                    </span>
                   </span>
                 </button>
               );
