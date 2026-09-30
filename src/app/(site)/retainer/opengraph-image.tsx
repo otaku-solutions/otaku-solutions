@@ -9,5 +9,6 @@ export default function Image() {
     eyebrow: "THE RETAINER",
     title: "The Retainer",
     tagline: "An automation department, without hiring one.",
+    photo: "retainer.jpg",
   });
 }
