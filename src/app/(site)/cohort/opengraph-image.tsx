@@ -10,6 +10,7 @@ export default function Image() {
     eyebrow: "FOR INDIVIDUALS · LIVE COHORT · STARTS THU, OCT 8",
     title: "Build your first app or tool with your favorite AI coding agent",
     tagline: "A 5-week live cohort.",
+    photo: "cohort.jpg",
     titleSize: 44,
   });
 }

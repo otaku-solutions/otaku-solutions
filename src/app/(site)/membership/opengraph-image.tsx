@@ -9,5 +9,6 @@ export default function Image() {
     eyebrow: "FOR INDIVIDUALS · OPENING SOON",
     title: "Membership",
     tagline: "Keep learning without booking anything.",
+    photo: "membership.jpg",
   });
 }
