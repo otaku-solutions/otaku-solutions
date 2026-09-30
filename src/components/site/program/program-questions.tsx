@@ -1,15 +1,29 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BOOK_CALL_URL } from "../nav-data";
 
-export type Question = { icon: string; q: string; a: string; bookCall?: boolean };
+export type Question = {
+  icon: string;
+  q: string;
+  a: string;
+  bookCall?: boolean;
+  /** Link after the answer (Membership: "See Otaku for Teams →"). */
+  link?: { href: string; label: string };
+};
 
 /**
  * "Questions" on a ruled page. Desktop opens with every answer showing (as in
  * Figma 207:2872); tablet and phone start closed as an accordion (Figma phone 323:8399).
  */
-export function ProgramQuestions({ items }: { items: Question[] }) {
+export function ProgramQuestions({
+  items,
+  tone = "cream",
+}: {
+  items: Question[];
+  tone?: "cream" | "lilac";
+}) {
   const [open, setOpen] = useState<boolean[]>(() => items.map(() => false));
 
   useEffect(() => {
@@ -17,7 +31,7 @@ export function ProgramQuestions({ items }: { items: Question[] }) {
   }, [items]);
 
   return (
-    <section className="bg-cream sm:py-section py-16">
+    <section className={`${tone === "lilac" ? "bg-lilac" : "bg-cream"} sm:py-section py-16`}>
       <div className="container-site">
         <div className="bg-paper rounded-[6px] px-5 py-10 sm:px-10 lg:py-12 lg:pr-14 lg:pl-24">
           <h2 className="text-h2">Questions</h2>
@@ -64,6 +78,14 @@ export function ProgramQuestions({ items }: { items: Question[] }) {
                       </a>
                     ) : (
                       item.a
+                    )}
+                    {item.link && (
+                      <>
+                        {" "}
+                        <Link href={item.link.href} className="text-rust font-bold hover:underline">
+                          {item.link.label}
+                        </Link>
+                      </>
                     )}
                   </p>
                 </div>

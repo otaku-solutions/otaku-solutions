@@ -1,21 +1,8 @@
 import type { Metadata } from "next";
-import { Manrope, Newsreader } from "next/font/google";
+import { Suspense } from "react";
+import { manrope, newsreader } from "@/components/site/fonts";
+import { Matomo } from "@/components/site/matomo";
 import "./site.css";
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-// Variable font: one file covers weights 200–800.
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://otakusolutions.io"),
@@ -23,14 +10,20 @@ export const metadata: Metadata = {
     default: "Otaku Solutions · AI training, consulting and automation",
     template: "%s | Otaku Solutions",
   },
+  // Each page's share image comes from its opengraph-image.tsx
+  openGraph: { siteName: "Otaku Solutions", type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function SiteLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${newsreader.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Suspense>
+          <Matomo />
+        </Suspense>
+      </body>
     </html>
   );
 }
