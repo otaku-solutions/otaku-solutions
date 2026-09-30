@@ -11,9 +11,6 @@ export function HomeHours() {
           build it for you.
         </p>
         <WorkGrid />
-        <p className="text-center text-nav font-medium">
-          Every one is an interface over an API. Learn that, and you’re never locked into a single tool.
-        </p>
       </div>
     </section>
   );

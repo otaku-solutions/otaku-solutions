@@ -9,6 +9,7 @@ import { HomeTestimonials } from "@/components/site/home/testimonials";
 import { HomeServices } from "@/components/site/home/services";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
+import { PhoneBar } from "@/components/site/site-header";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function HomePage() {
   return (
     <>
       <AnnouncementBar />
+      <PhoneBar tone="cream" />
       <HomeHero />
       <main id="main">
         <HomeServices />

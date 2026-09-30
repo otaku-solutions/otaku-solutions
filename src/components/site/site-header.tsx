@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ABOUT, BOOK_CALL_URL, NAV_GROUPS, type NavItem } from "./nav-data";
 
 type Tone = "ink" | "cream";
@@ -10,8 +11,8 @@ type Tone = "ink" | "cream";
  * Site header (Figma "Nav" 321:7049 + "Mobile menu" 315:7037).
  * - ≥1180px: full nav with dropdowns, sitting over the top of the hero.
  * - 640–1179px: logo · Book a call · menu button, over the hero.
- * - <640px: fixed bar (cream, or ink on dark heroes) + full-screen menu.
- * `tone="cream"` is for pages whose hero is dark (the homepage).
+ * Phones use <PhoneBar>, rendered at page level so it can stick and stay on
+ * top of every section. `tone="cream"` is for pages with a dark hero.
  */
 export function SiteHeader({ tone = "ink" }: { tone?: Tone }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,9 +20,8 @@ export function SiteHeader({ tone = "ink" }: { tone?: Tone }) {
 
   return (
     <>
-      {/* Tablet + desktop: over the hero */}
       <header
-        className={`absolute inset-x-0 top-0 z-40 hidden pt-7 sm:block nav:pt-9 ${
+        className={`nav:pt-9 absolute inset-x-0 top-0 z-40 hidden pt-7 sm:block ${
           onDark ? "text-cream" : "text-ink"
         }`}
       >
@@ -31,12 +31,22 @@ export function SiteHeader({ tone = "ink" }: { tone?: Tone }) {
           <CompactActions onDark={onDark} onMenu={() => setMenuOpen(true)} className="nav:hidden" />
         </div>
       </header>
+      {menuOpen && <MobileMenu onClose={() => setMenuOpen(false)} />}
+    </>
+  );
+}
 
-      {/* Phone: fixed bar */}
+/** Phone bar (Figma "Fixed header" 349:10402): sticks to the top once scrolled to. */
+export function PhoneBar({ tone = "ink" }: { tone?: Tone }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const onDark = tone === "cream";
+
+  return (
+    <>
       <div
-        className={`fixed inset-x-0 top-0 z-40 border-b px-6 py-2.5 sm:hidden ${
+        className={`sticky top-0 z-50 border-b px-6 py-2.5 sm:hidden ${
           onDark
-            ? "border-[rgb(184_168_224/0.25)] bg-ink text-cream"
+            ? "bg-ink text-cream border-[rgb(184_168_224/0.25)]"
             : "border-rule bg-cream text-ink"
         }`}
       >
@@ -45,7 +55,6 @@ export function SiteHeader({ tone = "ink" }: { tone?: Tone }) {
           <CompactActions onDark={onDark} onMenu={() => setMenuOpen(true)} phone />
         </div>
       </div>
-
       {menuOpen && <MobileMenu onClose={() => setMenuOpen(false)} />}
     </>
   );
@@ -55,7 +64,7 @@ function Logo() {
   return (
     <Link
       href="/"
-      className="font-serif text-h4 font-semibold whitespace-nowrap"
+      className="text-h4 font-serif font-semibold whitespace-nowrap"
       aria-label="Otaku Solutions, home"
     >
       Otaku Solutions
@@ -84,7 +93,7 @@ function DesktopNav({ onDark }: { onDark: boolean }) {
   const linkLine = onDark ? "decoration-cream" : "decoration-rust";
 
   return (
-    <nav ref={navRef} aria-label="Main" className="hidden items-center gap-9 nav:flex">
+    <nav ref={navRef} aria-label="Main" className="nav:flex hidden items-center gap-9">
       {NAV_GROUPS.map((group) => {
         const isOpen = open === group.label;
         const id = `nav-${group.label.toLowerCase().replace(/\s+/g, "-")}`;
@@ -108,7 +117,11 @@ function DesktopNav({ onDark }: { onDark: boolean }) {
             </button>
             {isOpen && (
               <div id={id} className="absolute top-full left-0 z-50 pt-3">
-                <Dropdown heading={group.heading} items={group.items} onPick={() => setOpen(null)} />
+                <Dropdown
+                  heading={group.heading}
+                  items={group.items}
+                  onPick={() => setOpen(null)}
+                />
               </div>
             )}
           </div>
@@ -124,7 +137,7 @@ function DesktopNav({ onDark }: { onDark: boolean }) {
         href={BOOK_CALL_URL}
         target="_blank"
         rel="noopener"
-        className={`rounded-button border-[1.5px] px-[22px] py-3 text-label font-bold transition duration-150 ease-out ${
+        className={`rounded-button text-label border-[1.5px] px-[22px] py-3 font-bold transition duration-150 ease-out ${
           onDark
             ? "border-cream text-cream hover:bg-cream hover:text-ink"
             : "border-rust text-rust hover:bg-rust hover:text-cream"
@@ -146,11 +159,18 @@ function Dropdown({
   onPick: () => void;
 }) {
   return (
-    <div className="flex flex-col items-start gap-1 rounded-[10px] border-[1.5px] border-ink bg-paper px-[18px] py-3.5 whitespace-nowrap text-ink shadow-ink">
-      <p className="text-label-xxs font-bold text-burnt-orange">{heading}</p>
+    <div className="border-ink bg-paper text-ink shadow-ink flex flex-col items-start gap-1 rounded-[10px] border-[1.5px] px-[18px] py-3.5 whitespace-nowrap">
+      <p className="text-label-xxs text-burnt-orange font-bold">{heading}</p>
       {items.map((item) => (
-        <ItemLink key={item.label} item={item} onClick={onPick} className="group flex flex-col gap-0.5 py-2">
-          <span className="text-[16px] leading-[1.4] font-semibold group-hover:text-rust">{item.label}</span>
+        <ItemLink
+          key={item.label}
+          item={item}
+          onClick={onPick}
+          className="group flex flex-col gap-0.5 py-2"
+        >
+          <span className="group-hover:text-rust text-[16px] leading-[1.4] font-semibold">
+            {item.label}
+          </span>
           {item.note && <span className="text-body-xs text-ink-soft">{item.note}</span>}
         </ItemLink>
       ))}
@@ -200,7 +220,7 @@ function CompactActions({
         href={BOOK_CALL_URL}
         target="_blank"
         rel="noopener"
-        className={`flex items-center rounded-button border-[1.5px] p-3 text-label-xs font-bold whitespace-nowrap ${
+        className={`rounded-button text-label-xs flex items-center border-[1.5px] p-3 font-bold whitespace-nowrap ${
           phone ? "min-h-10" : "min-h-12"
         } ${onDark ? "border-cream text-cream" : "border-rust text-rust"}`}
       >
@@ -214,7 +234,10 @@ function CompactActions({
         className="flex size-11 flex-col items-center justify-center gap-1.5"
       >
         {[0, 1, 2].map((i) => (
-          <span key={i} className={`h-[2.5px] w-[22px] rounded-[2px] ${onDark ? "bg-cream" : "bg-ink"}`} />
+          <span
+            key={i}
+            className={`h-[2.5px] w-[22px] rounded-[2px] ${onDark ? "bg-cream" : "bg-ink"}`}
+          />
         ))}
       </button>
     </div>
@@ -237,27 +260,34 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
     };
   }, [onClose]);
 
-  const row = "flex min-h-[60px] w-full items-center justify-between text-left text-label-l font-bold";
+  const row =
+    "flex min-h-[60px] w-full items-center justify-between text-left text-label-l font-bold";
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-cream px-page pt-4 pb-8 text-ink"
+      className="bg-cream px-page text-ink fixed inset-0 z-50 flex flex-col overflow-y-auto pt-4 pb-8"
     >
       <div className="flex min-h-[60px] items-center justify-between">
-        <Link href="/" onClick={onClose} className="font-serif text-h4 font-semibold">
+        <Link href="/" onClick={onClose} className="text-h4 font-serif font-semibold">
           Otaku Solutions
         </Link>
-        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close menu" className="size-11">
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close menu"
+          className="size-11"
+        >
           <img src="/site/icons/close.svg" alt="" width={44} height={44} />
         </button>
       </div>
 
       <nav aria-label="Main" className="pt-2">
         <ul>
-          <li className="border-b border-rule">
+          <li className="border-rule border-b">
             <Link href="/services" onClick={onClose} className={row}>
               Work With Us
             </Link>
@@ -266,7 +296,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
             const isOpen = openGroup === group.label;
             const id = `menu-${group.label.toLowerCase().replace(/\s+/g, "-")}`;
             return (
-              <li key={group.label} className="border-b border-rule">
+              <li key={group.label} className="border-rule border-b">
                 <button
                   type="button"
                   className={row}
@@ -287,7 +317,11 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                   <ul id={id} className="pb-3 pl-4">
                     {group.items.map((item) => (
                       <li key={item.label}>
-                        <ItemLink item={item} onClick={onClose} className="flex min-h-11 items-center text-body">
+                        <ItemLink
+                          item={item}
+                          onClick={onClose}
+                          className="text-body flex min-h-11 items-center"
+                        >
                           {item.label}
                         </ItemLink>
                       </li>
@@ -297,7 +331,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
               </li>
             );
           })}
-          <li className="border-b border-rule">
+          <li className="border-rule border-b">
             <Link href={ABOUT.href} onClick={onClose} className={row}>
               About
             </Link>
@@ -310,11 +344,12 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
         href={BOOK_CALL_URL}
         target="_blank"
         rel="noopener"
-        className="mt-8 flex min-h-[52px] w-full items-center justify-center rounded-button bg-rust py-3.5 text-label-m font-bold text-cream"
+        className="rounded-button bg-rust text-label-m text-cream mt-8 flex min-h-[52px] w-full items-center justify-center py-3.5 font-bold"
       >
         Book a free call →
       </a>
-      <p className="mt-2.5 text-center text-body-xs text-muted">Free, 20–30 minutes.</p>
-    </div>
+      <p className="text-body-xs text-muted mt-2.5 text-center">Free, 20–30 minutes.</p>
+    </div>,
+    document.body
   );
 }
