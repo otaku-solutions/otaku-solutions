@@ -5,6 +5,25 @@ import { RULE } from "../program/program-sections";
 
 const EYEBROW = "text-eyebrow font-bold tracking-[0.08em] uppercase";
 
+/** Small navy label on the tour visuals ("RECOMMENDED", "SAME DAY", "ALL FOUR PROGRAMS"). */
+export function NavyTag({
+  children,
+  small = false,
+}: {
+  children: React.ReactNode;
+  small?: boolean;
+}) {
+  return (
+    <span
+      className={`bg-navy text-cream-deep inline-flex rounded-[12px] leading-[1.4] font-bold tracking-[0.08em] whitespace-nowrap ${
+        small ? "px-2.5 py-1 text-[0.6875rem]" : "text-eyebrow px-3 py-1.5"
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
+
 export type VisualItem = { icon: string; text: string; highlight?: boolean; tag?: string };
 
 /**
@@ -16,17 +35,26 @@ export function ServiceVisual({
   title,
   items,
   note,
+  pill,
+  small = false,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
+  /** Navy pill beside the title (Retainer "The library · ALL FOUR PROGRAMS"). */
+  pill?: string;
+  /** Smaller title and rows (Membership "The community" thread). */
+  small?: boolean;
   items: VisualItem[];
   note?: string;
 }) {
   return (
     <div className="bg-navy flex w-full items-center justify-center rounded-[12px] px-4 py-8 sm:px-8 lg:h-[420px] lg:py-0">
       <div className="bg-cream-deep flex max-w-full flex-col items-start gap-3 rounded-[16px] px-5 py-6 sm:px-10 sm:py-7">
-        <p className={`${EYEBROW} text-rust`}>{eyebrow}</p>
-        <p className="text-h3 font-serif font-semibold">{title}</p>
+        {eyebrow && <p className={`${EYEBROW} text-rust`}>{eyebrow}</p>}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p className={`${small ? "text-h4" : "text-h3"} font-serif font-semibold`}>{title}</p>
+          {pill && <NavyTag>{pill}</NavyTag>}
+        </div>
         <ul className="flex flex-col items-start gap-3">
           {items.map((it) => (
             <li
@@ -37,12 +65,10 @@ export function ServiceVisual({
             >
               <img src={it.icon} alt="" width={18} height={18} className="size-[18px] shrink-0" />
               <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span className="text-body-m sm:text-body-l">{it.text}</span>
-                {it.tag && (
-                  <span className="bg-navy text-cream-deep rounded-[10px] px-2.5 py-1 text-[0.6875rem] leading-[1.4] font-bold tracking-[0.08em]">
-                    {it.tag}
-                  </span>
-                )}
+                <span className={small ? "text-body-m" : "text-body-m sm:text-body-l"}>
+                  {it.text}
+                </span>
+                {it.tag && <NavyTag small>{it.tag}</NavyTag>}
               </span>
             </li>
           ))}
@@ -114,19 +140,32 @@ export function BlockOfHours({ cards }: { cards: BlockCard[] }) {
 
 export type Step = { icon: string; title: string; body: string };
 
-/** "How an engagement runs" (108:1190): numbered rows on a ruled page. */
-export function EngagementSteps({ steps, footnote }: { steps: Step[]; footnote: string }) {
+/**
+ * "How an engagement runs" (108:1190): numbered rows on a ruled page. The Retainer's
+ * "How it works" (110:1061) uses it with Roman numerals and no footnote.
+ */
+export function EngagementSteps({
+  steps,
+  footnote,
+  heading = "How an engagement runs",
+  numerals,
+}: {
+  steps: Step[];
+  footnote?: string;
+  heading?: string;
+  numerals?: string[];
+}) {
   return (
     <section className="bg-cream sm:py-section py-16">
       <div className="container-site">
         <div className="bg-paper rounded-[6px] px-5 py-10 sm:px-10 lg:py-12 lg:pr-14 lg:pl-24">
-          <h2 className="text-h2">How an engagement runs</h2>
+          <h2 className="text-h2">{heading}</h2>
           <ol>
             {steps.map((s, i) => (
               <li key={s.title} className={`flex gap-4 border-b py-6 sm:gap-7 ${RULE}`}>
                 <div className="flex w-11 shrink-0 flex-col items-center gap-3 sm:w-auto sm:flex-row sm:items-start sm:gap-7">
                   <span aria-hidden className="text-h3 text-rust font-serif font-semibold sm:w-12">
-                    {String(i + 1).padStart(2, "0")}
+                    {numerals?.[i] ?? String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="bg-lilac flex size-11 shrink-0 items-center justify-center rounded-full">
                     <img src={s.icon} alt="" width={22} height={22} className="size-[22px]" />
@@ -139,7 +178,7 @@ export function EngagementSteps({ steps, footnote }: { steps: Step[]; footnote: 
               </li>
             ))}
           </ol>
-          <p className="text-label-s text-rust mt-5 font-bold">{footnote}</p>
+          {footnote && <p className="text-label-s text-rust mt-5 font-bold">{footnote}</p>}
         </div>
       </div>
     </section>
