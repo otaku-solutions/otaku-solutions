@@ -1,5 +1,4 @@
 import { PhoneBar } from "@/components/site/site-header";
-import { PhoneCallBar } from "@/components/site/program/phone-call-bar";
 import { ProgramHero } from "@/components/site/program/program-hero";
 import { ProgramQuestions } from "@/components/site/program/program-questions";
 import {
@@ -233,7 +232,6 @@ export default function AiCoworkPage() {
       </main>
       <SiteClose />
       <SiteFooter />
-      <PhoneCallBar />
     </>
   );
 }
