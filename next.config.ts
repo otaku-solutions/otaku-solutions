@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
     '@ai-sdk/openai',
     '@ai-sdk/anthropic',
   ],
+  async redirects() {
+    return [
+      // The Learning Hub is dropped; its only live part was the tutorials
+      { source: '/resources', destination: '/resources/tutorials', permanent: true },
+      // The old dashboard is removed
+      { source: '/dashboard', destination: '/', permanent: true },
+    ];
+  },
   // Enable experimental features for server actions
   experimental: {
     serverActions: {

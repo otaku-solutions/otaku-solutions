@@ -1,4 +1,4 @@
-import { Manrope, Newsreader } from "next/font/google";
+import { DM_Mono, Manrope, Newsreader } from "next/font/google";
 
 // Site fonts, shared by the (site) layout and the global 404 page.
 export const newsreader = Newsreader({
@@ -13,5 +13,13 @@ export const newsreader = Newsreader({
 export const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Code blocks in tutorials.
+export const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  subsets: ["latin"],
+  weight: ["400"],
   display: "swap",
 });

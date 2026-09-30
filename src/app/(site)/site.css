@@ -51,6 +51,7 @@
 
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 
   --shadow-card: 0 10px 22px rgb(26 26 64 / 0.12);
   --shadow-card-soft: 0 8px 24px rgb(26 26 64 / 0.08);
