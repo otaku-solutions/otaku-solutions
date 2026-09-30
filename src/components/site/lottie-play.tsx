@@ -17,6 +17,7 @@ export function LottiePlay({
   delayMs = 0,
   loop = false,
   trigger = "view",
+  fit = "contain",
   className,
 }: {
   src: string;
@@ -24,6 +25,8 @@ export function LottiePlay({
   delayMs?: number;
   loop?: boolean;
   trigger?: "view" | "load";
+  /** "cover" fills the box and crops the edges (hero frame). */
+  fit?: "contain" | "cover";
   className?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -32,11 +35,25 @@ export function LottiePlay({
   const [reduced, setReduced] = useState(false);
   const [go, setGo] = useState(false);
 
+  // Scroll-triggered files wait until they are close to the viewport, so the player
+  // and the JSON don't load with the page
+  const [near, setNear] = useState(trigger === "load");
+
+  useEffect(() => {
+    if (near || !box.current) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), {
+      rootMargin: "300px 0px",
+    });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, [near]);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setReduced(true);
       return;
     }
+    if (!near) return;
     let alive = true;
     fetch(src)
       .then((r) => r.json())
@@ -45,7 +62,7 @@ export function LottiePlay({
     return () => {
       alive = false;
     };
-  }, [src]);
+  }, [src, near]);
 
   useEffect(() => {
     if (!data || !box.current) return;
@@ -62,22 +79,38 @@ export function LottiePlay({
           player.current?.pause();
         }
       },
-      { threshold: 0.4 },
+      { threshold: 0.4 }
     );
     io.observe(box.current);
     return () => io.disconnect();
   }, [data, delayMs, loop, trigger]);
 
+  // The player can mount after `go` flips (it loads on demand), so play on both
+  const goRef = useRef(false);
   useEffect(() => {
+    goRef.current = go;
     if (go) player.current?.play();
   }, [go]);
 
   return (
     <div ref={box} className={className}>
       {reduced || !data ? (
-        reduced ? still : null
+        reduced ? (
+          still
+        ) : null
       ) : (
-        <Lottie lottieRef={player} animationData={data} loop={loop} autoplay={false} renderer="svg" />
+        <Lottie
+          lottieRef={player}
+          animationData={data}
+          loop={loop}
+          autoplay={false}
+          onDOMLoaded={() => goRef.current && player.current?.play()}
+          renderer="svg"
+          rendererSettings={{
+            preserveAspectRatio: fit === "cover" ? "xMidYMid slice" : "xMidYMid meet",
+          }}
+          className="size-full"
+        />
       )}
     </div>
   );
