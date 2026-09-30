@@ -26,6 +26,7 @@ export default function WorkshopsPage() {
       <PhoneBar />
       {/* No stand-in photo in Figma yet (423:7185 is an empty slot) */}
       <ProgramHero
+        motion="workshops"
         eyebrow="FOR COMPANIES"
         title="Custom workshops"
         tagline="One session, built for your team."
