@@ -30,7 +30,8 @@ export default function SiteLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${newsreader.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      {/* Phone header is fixed (65px); desktop/tablet headers sit over each hero */}
+      <body className="pt-[65px] sm:pt-0">{children}</body>
     </html>
   );
 }

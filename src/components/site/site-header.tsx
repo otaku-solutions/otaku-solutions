@@ -45,7 +45,6 @@ export function SiteHeader({ tone = "ink" }: { tone?: Tone }) {
           <CompactActions onDark={onDark} onMenu={() => setMenuOpen(true)} phone />
         </div>
       </div>
-      <div aria-hidden className="h-[65px] sm:hidden" />
 
       {menuOpen && <MobileMenu onClose={() => setMenuOpen(false)} />}
     </>
