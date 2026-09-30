@@ -17,9 +17,7 @@ export function HomeFounder({ eyebrow = "CAO · CTO" }: { eyebrow?: string }) {
           className="size-[120px] shrink-0"
         />
         <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <p className="text-eyebrow text-burnt-orange font-semibold tracking-[0.06em]">
-            {eyebrow}
-          </p>
+          <p className="text-eyebrow text-rust font-semibold tracking-[0.06em]">{eyebrow}</p>
           <h2 className="text-h3 lg:whitespace-nowrap">Built by Tylan Miller, CAO · CTO</h2>
           <p className="text-nav text-ink-soft font-medium whitespace-pre-wrap">
             16 years of API &amp; workflow experience{"  ·  "}Claude Code Los Angeles Ambassador

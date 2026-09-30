@@ -75,13 +75,15 @@ export function LearningObjectives({
   items,
   title = "Learning objectives",
   intro = "By the end, you’ll be able to:",
+  tone = "lilac",
 }: {
   items: Objective[];
   title?: string;
   intro?: string | null;
+  tone?: "lilac" | "cream";
 }) {
   return (
-    <section className="bg-lilac sm:py-section py-16">
+    <section className={`sm:py-section py-16 ${tone === "cream" ? "bg-cream" : "bg-lilac"}`}>
       <div className="container-site">
         <div className="bg-paper rounded-[6px] px-5 py-10 sm:px-10 lg:py-12 lg:pr-14 lg:pl-24">
           <h2 className="text-h2">{title}</h2>
@@ -214,12 +216,14 @@ const STICKY_TILT = [
 export function WhyItSticks({
   notes,
   title = "Why it sticks",
+  tone = "cream",
 }: {
   notes: Sticky[];
   title?: string;
+  tone?: "cream" | "lilac";
 }) {
   return (
-    <section className="bg-cream sm:py-section py-16">
+    <section className={`sm:py-section py-16 ${tone === "lilac" ? "bg-lilac" : "bg-cream"}`}>
       <div className="container-site flex flex-col gap-8">
         <h2 className="text-h2">{title}</h2>
         <ul className="grid gap-8 py-4 sm:grid-cols-3 sm:gap-6 lg:gap-12">
