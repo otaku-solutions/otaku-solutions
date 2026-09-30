@@ -1,0 +1,80 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ButtonLink } from "../button";
+import { BOOK_CALL_URL } from "../nav-data";
+import { SiteHeader } from "../site-header";
+
+const STAMP_TILT = ["rotate-[4deg]", "-rotate-2", "rotate-2"];
+
+/**
+ * Program page hero (Figma "Hero · full-bleed", e.g. 95:51 / 323:7616 / 323:8251).
+ * Notebook card on lilac; the taped stand-in photo sits beside it on desktop,
+ * under it on tablet, and is left out on phone.
+ */
+export function ProgramHero({
+  title,
+  tagline,
+  intro,
+  stamps,
+  photo,
+}: {
+  title: string;
+  tagline: [string, string];
+  intro: string;
+  stamps: string[];
+  photo: string;
+}) {
+  return (
+    <section className="relative bg-lilac">
+      <SiteHeader tone="ink" />
+      <div className="container-site flex flex-col items-center gap-10 pt-6 pb-10 sm:items-start sm:gap-12 sm:pt-[104px] sm:pb-[72px] lg:grid lg:min-h-[760px] lg:grid-cols-[640px_1fr] lg:items-center lg:gap-0 lg:pt-[118px] lg:pb-[27px]">
+        {/* Notebook page */}
+        <div className="relative flex w-full flex-col items-start gap-4 rounded-[6px] bg-paper py-7 pr-5 pl-11 shadow-paper sm:max-w-[600px] sm:py-11 sm:pr-12 sm:pl-[72px] lg:max-w-none">
+          <span aria-hidden className="absolute top-0 bottom-12 left-7 w-0.5 bg-peach sm:left-12" />
+          <p className="text-label-xs font-bold">PROGRAM · FOR COMPANIES</p>
+          <h1 className="text-display-xl">{title}</h1>
+          <p className="text-quote-l font-serif font-semibold italic">
+            {tagline[0]} <br className="hidden sm:inline" />
+            {tagline[1]}
+          </p>
+          <p className="text-body-l">{intro}</p>
+          <ul className="flex flex-wrap gap-3.5 py-1">
+            {stamps.map((s, i) => (
+              <li
+                key={s}
+                className={`rounded-[4px] border-2 border-rust px-3 py-1.5 text-label-xxs font-bold whitespace-nowrap text-rust ${STAMP_TILT[i % 3]}`}
+              >
+                {s}
+              </li>
+            ))}
+          </ul>
+          <div className="flex w-full flex-col items-start gap-2.5">
+            <ButtonLink href={BOOK_CALL_URL} external className="w-full px-6 sm:w-auto">
+              Book a free call →
+            </ButtonLink>
+            <p className="text-body-s">Free, 20–30 minutes. We look at what you need and scope it together.</p>
+          </div>
+          <Link href="/membership" className="text-label-xs font-bold text-rust hover:underline">
+            Learning on your own? It’s included in the Membership →
+          </Link>
+        </div>
+
+        {/* Taped stand-in photo (tablet + desktop) */}
+        <div className="relative hidden w-[300px] self-center sm:block lg:mr-[100px] lg:w-[340px] lg:justify-self-end">
+          <div className="rotate-2 rounded-[22px] bg-paper p-2.5 shadow-[0_14px_30px_rgb(31_31_51/0.18)]">
+            <Image
+              src={photo}
+              alt=""
+              width={720}
+              height={1280}
+              sizes="340px"
+              className="aspect-[340/594] w-full rounded-[14px] object-cover"
+              priority
+            />
+          </div>
+          <span aria-hidden className="absolute -top-4 left-[30%] h-8 w-[120px] -rotate-3 bg-tape" />
+        </div>
+      </div>
+    </section>
+  );
+}
