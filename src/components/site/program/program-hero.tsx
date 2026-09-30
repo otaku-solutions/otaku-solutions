@@ -10,7 +10,7 @@ const STAMP_TILT = ["rotate-[4deg]", "-rotate-2", "rotate-2"];
 /**
  * Program / Services page hero (Figma "Hero · full-bleed", e.g. 95:51 / 323:7616 / 323:8251).
  * Notebook card on lilac; the taped stand-in photo sits beside it on desktop,
- * under it on tablet, and is left out on phone.
+ * beside it on tablet (smaller) and desktop, and is left out on phone.
  */
 export function ProgramHero({
   title,
@@ -49,10 +49,13 @@ export function ProgramHero({
   return (
     <section className="bg-lilac relative">
       <SiteHeader tone="ink" />
-      <div className="container-site flex flex-col items-center gap-10 pt-6 pb-10 sm:items-start sm:gap-12 sm:pt-[104px] sm:pb-[72px] lg:grid lg:min-h-[760px] lg:grid-cols-[640px_1fr] lg:items-center lg:gap-0 lg:pt-[118px] lg:pb-[27px]">
+      <div className="container-site flex flex-col items-center gap-10 pt-6 pb-10 sm:flex-row sm:items-center sm:gap-8 sm:pt-[104px] sm:pb-[72px] lg:grid lg:min-h-[760px] lg:grid-cols-[640px_1fr] lg:items-center lg:gap-0 lg:pt-[118px] lg:pb-[27px]">
         {/* Notebook page */}
-        <div className="bg-paper shadow-paper relative flex w-full flex-col items-start gap-4 rounded-[6px] py-7 pr-5 pl-11 sm:max-w-[600px] sm:py-11 sm:pr-12 sm:pl-[72px] lg:max-w-none">
-          <span aria-hidden className="bg-peach absolute top-0 bottom-12 left-7 w-0.5 sm:left-12" />
+        <div className="bg-paper shadow-paper relative flex w-full flex-col items-start gap-4 rounded-[6px] py-7 pr-5 pl-11 sm:min-w-0 sm:flex-1 sm:py-10 sm:pr-8 sm:pl-14 lg:py-11 lg:pr-12 lg:pl-[72px]">
+          <span
+            aria-hidden
+            className="bg-peach absolute top-0 bottom-12 left-7 w-0.5 sm:left-10 lg:left-12"
+          />
           <p className="text-label-xs font-bold">{eyebrow}</p>
           <h1 className={titleSize === "h2" ? "text-h2" : "text-display-xl"}>{title}</h1>
           <p className="text-quote-l font-serif font-semibold italic">
@@ -94,7 +97,7 @@ export function ProgramHero({
         </div>
 
         {/* Taped stand-in photo (tablet + desktop) */}
-        <div className="relative hidden w-[300px] self-center sm:block lg:mr-[100px] lg:w-[340px] lg:justify-self-end">
+        <div className="relative hidden shrink-0 self-center sm:block sm:w-[29%] sm:max-w-[260px] lg:mr-[100px] lg:w-[340px] lg:max-w-none lg:justify-self-end">
           <div className="bg-paper rotate-2 rounded-[22px] p-2.5 shadow-[0_14px_30px_rgb(31_31_51/0.18)]">
             {photo ? (
               <Image
@@ -102,7 +105,7 @@ export function ProgramHero({
                 alt=""
                 width={720}
                 height={1280}
-                sizes="340px"
+                sizes="(min-width: 64rem) 340px, 260px"
                 className="aspect-[340/594] w-full rounded-[14px] object-cover"
                 priority
               />
@@ -118,7 +121,7 @@ export function ProgramHero({
                     alt=""
                     width={540}
                     height={960}
-                    sizes="340px"
+                    sizes="(min-width: 64rem) 340px, 260px"
                     className="size-full object-cover"
                   />
                 }
@@ -129,7 +132,7 @@ export function ProgramHero({
           </div>
           <span
             aria-hidden
-            className="bg-tape absolute -top-4 left-[30%] h-8 w-[120px] -rotate-3"
+            className="bg-tape absolute -top-3 left-[26%] h-7 w-[45%] -rotate-3 lg:-top-4 lg:left-[30%] lg:h-8 lg:w-[120px]"
           />
         </div>
       </div>
