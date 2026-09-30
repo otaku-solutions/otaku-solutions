@@ -21,6 +21,7 @@ export function ProgramHero({
   callNote = "Free, 20–30 minutes. We look at what you need and scope it together.",
   callNoteInline = false,
   membershipLink = true,
+  cta,
 }: {
   title: string;
   /** Two lines on tablet/desktop, or one string for a single-line tagline. */
@@ -34,6 +35,8 @@ export function ProgramHero({
   /** Call note beside the button (Services) instead of under it. */
   callNoteInline?: boolean;
   membershipLink?: boolean;
+  /** Replaces the free-call button and note (Membership: the waitlist form). */
+  cta?: React.ReactNode;
 }) {
   return (
     <section className="bg-lilac relative">
@@ -65,14 +68,16 @@ export function ProgramHero({
               </li>
             ))}
           </ul>
-          <div
-            className={`flex w-full flex-col items-start gap-2.5 ${callNoteInline ? "sm:flex-row sm:items-center sm:gap-4 lg:whitespace-nowrap" : ""}`}
-          >
-            <ButtonLink href={BOOK_CALL_URL} external className="w-full px-6 sm:w-auto">
-              Book a free call →
-            </ButtonLink>
-            <p className="text-body-s">{callNote}</p>
-          </div>
+          {cta ?? (
+            <div
+              className={`flex w-full flex-col items-start gap-2.5 ${callNoteInline ? "sm:flex-row sm:items-center sm:gap-4 lg:whitespace-nowrap" : ""}`}
+            >
+              <ButtonLink href={BOOK_CALL_URL} external className="w-full px-6 sm:w-auto">
+                Book a free call →
+              </ButtonLink>
+              <p className="text-body-s">{callNote}</p>
+            </div>
+          )}
           {membershipLink && (
             <Link href="/membership" className="text-label-xs text-rust font-bold hover:underline">
               Learning on your own? It’s included in the Membership →

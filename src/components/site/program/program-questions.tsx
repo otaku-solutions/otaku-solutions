@@ -1,9 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BOOK_CALL_URL } from "../nav-data";
 
-export type Question = { icon: string; q: string; a: string; bookCall?: boolean };
+export type Question = {
+  icon: string;
+  q: string;
+  a: string;
+  bookCall?: boolean;
+  /** Link after the answer (Membership: "See Otaku for Teams →"). */
+  link?: { href: string; label: string };
+};
 
 /**
  * "Questions" on a ruled page. Desktop opens with every answer showing (as in
@@ -70,6 +78,14 @@ export function ProgramQuestions({
                       </a>
                     ) : (
                       item.a
+                    )}
+                    {item.link && (
+                      <>
+                        {" "}
+                        <Link href={item.link.href} className="text-rust font-bold hover:underline">
+                          {item.link.label}
+                        </Link>
+                      </>
                     )}
                   </p>
                 </div>

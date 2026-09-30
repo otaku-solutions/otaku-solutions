@@ -23,11 +23,11 @@ export function IconCards({
 }) {
   return (
     <section className="bg-navy text-cream py-16 sm:py-[110px]">
-      <div className="container-site flex flex-col gap-[18px] sm:items-center sm:text-center">
+      <div className="container-site flex flex-col items-center gap-[18px] text-center">
         <p className={`${EYEBROW} text-peach`}>{eyebrow}</p>
         <h2 className="text-h1">{title}</h2>
         <p className="text-body-l max-w-[720px]">{intro}</p>
-        <ul className="mt-6 grid w-full gap-6 sm:mt-[26px] sm:grid-cols-3 sm:text-left lg:px-4">
+        <ul className="mt-6 grid w-full gap-6 text-left sm:mt-[26px] sm:grid-cols-3 lg:px-4">
           {cards.map((c) => (
             <li
               key={c.title}
