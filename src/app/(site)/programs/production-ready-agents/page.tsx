@@ -1,6 +1,5 @@
 import { PhoneBar } from "@/components/site/site-header";
 import { BOOK_CALL_URL } from "@/components/site/nav-data";
-import { PhoneCallBar } from "@/components/site/program/phone-call-bar";
 import { ProgramHero } from "@/components/site/program/program-hero";
 import { ProgramQuestions } from "@/components/site/program/program-questions";
 import {
@@ -271,7 +270,6 @@ export default function ProductionReadyAgentsPage() {
             chip("codex", "Codex"),
             chip("devin", "Devin"),
           ]}
-          rules="THREE HOUSE RULES, EVERY SESSION:  SECRETS THROUGH INFISICAL, NEVER HARDCODED  ·  EVERY TOOL DRIVEN BY ITS COMMAND LINE  ·  ONE STACK YOU COMMIT TO"
         />
         <WhyItSticks
           notes={[
@@ -337,7 +335,6 @@ export default function ProductionReadyAgentsPage() {
       </main>
       <SiteClose />
       <SiteFooter />
-      <PhoneCallBar />
     </>
   );
 }

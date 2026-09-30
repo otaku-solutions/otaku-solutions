@@ -43,15 +43,7 @@ function ChipList({ chips, dark }: { chips: Chip[]; dark?: boolean }) {
   );
 }
 
-export function StackPyramid({
-  layers,
-  builtWith,
-  rules,
-}: {
-  layers: StackLayer[];
-  builtWith: Chip[];
-  rules: string;
-}) {
+export function StackPyramid({ layers, builtWith }: { layers: StackLayer[]; builtWith: Chip[] }) {
   return (
     <section className="bg-lilac sm:py-section py-16">
       <div className="container-site flex flex-col items-center gap-8 text-center">
@@ -134,7 +126,6 @@ export function StackPyramid({
           </span>
           <ChipList chips={builtWith} />
         </div>
-        <p className="eyebrow text-rust max-w-[1120px]">{rules}</p>
       </div>
     </section>
   );
