@@ -10,10 +10,10 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
+// Variable font: one file covers weights 200–800.
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
