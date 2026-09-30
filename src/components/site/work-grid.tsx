@@ -16,7 +16,7 @@ export function WorkGrid() {
   return (
     <div className="grid w-full grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-x-4 nav:grid-cols-6 nav:gap-4">
       {KINDS.map((kind) => (
-        <div key={kind.name} className="flex min-w-0 flex-col gap-2.5 sm:gap-3.5 nav:items-center">
+        <div key={kind.name} data-story="work-kind" className="flex min-w-0 flex-col gap-2.5 sm:gap-3.5 nav:items-center">
           <h3 className="font-sans text-label font-bold text-rust sm:text-label-m">{kind.name}</h3>
           <ul
             aria-label={kind.name}

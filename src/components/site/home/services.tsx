@@ -40,8 +40,9 @@ export function HomeServices() {
           {SERVICES.map((s, i) => (
             <Link
               key={s.name}
+              data-story="service-card"
               href="/services"
-              className="flex flex-1 flex-col gap-3.5 rounded-[10px] border-[1.5px] border-ink bg-paper px-4 pt-4 pb-7 transition duration-150 ease-out hover:shadow-card motion-safe:hover:-translate-y-px"
+              className="flex flex-1 flex-col gap-3.5 rounded-[10px] border-[1.5px] border-ink bg-paper px-4 pt-4 pb-7 transition-[box-shadow,translate] duration-150 ease-out hover:shadow-card motion-safe:hover:-translate-y-px"
             >
               <div className="relative aspect-[373/300] w-full bg-lilac">
                 <div className="absolute top-1/2 left-1/2 aspect-square w-[42%] -translate-x-1/2 -translate-y-1/2">
