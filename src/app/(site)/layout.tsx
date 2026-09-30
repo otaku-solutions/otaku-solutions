@@ -1,21 +1,6 @@
 import type { Metadata } from "next";
-import { Manrope, Newsreader } from "next/font/google";
+import { manrope, newsreader } from "@/components/site/fonts";
 import "./site.css";
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-// Variable font: one file covers weights 200–800.
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://otakusolutions.io"),
@@ -25,9 +10,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SiteLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${newsreader.variable} ${manrope.variable}`}>
       <body>{children}</body>

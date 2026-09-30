@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: '2mb',
     },
+    // One 404 page for every URL, across both root layouts ((app) and (site))
+    globalNotFound: true,
   },
 };
 
