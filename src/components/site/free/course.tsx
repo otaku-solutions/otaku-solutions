@@ -31,14 +31,25 @@ function Badge({ icon, size }: { icon: string; size: "sm" | "lg" }) {
   const box = size === "sm" ? "size-7" : "size-11";
   if (icon === "beads") {
     return (
-      <span className={`bg-cream flex shrink-0 items-center justify-center rounded-full ${box}`}>
-        <span
-          className={`flex items-center justify-center rounded-[4.5px] bg-[#25c2a0] leading-none font-bold text-white ${
-            size === "sm" ? "size-[17px] text-[0.6rem]" : "size-7 text-[0.95rem]"
-          }`}
-        >
-          bd
-        </span>
+      <span
+        aria-hidden
+        className={`bg-cream flex shrink-0 items-center justify-center rounded-full ${box}`}
+      >
+        {/* Beads logo mark, drawn as an image so it isn't read as small text */}
+        <svg viewBox="0 0 28 28" className={size === "sm" ? "size-[17px]" : "size-7"}>
+          <rect width="28" height="28" rx="7.4" fill="#25c2a0" />
+          <text
+            x="14"
+            y="18.6"
+            textAnchor="middle"
+            fill="#fff"
+            fontFamily="var(--font-sans)"
+            fontWeight="700"
+            fontSize="15.2"
+          >
+            bd
+          </text>
+        </svg>
       </span>
     );
   }
@@ -56,6 +67,8 @@ export function Course({
   title,
   intro,
   modules,
+  eyebrow = "FREE COURSE · SELF-PACED",
+  headingLevel = 3,
 }: {
   /** Short course name in the sidebar eyebrow. */
   code: string;
@@ -63,7 +76,14 @@ export function Course({
   title: string;
   intro: string;
   modules: Module[];
+  /** Overview eyebrow. */
+  eyebrow?: string;
+  /** Level of the course and lesson titles (modules sit one below). 3 inside a page
+   * section, 2 on the course's own page and in the pop-up. */
+  headingLevel?: 2 | 3;
 }) {
+  const H = `h${headingLevel}` as "h2" | "h3";
+  const Hm = `h${headingLevel + 1}` as "h3" | "h4";
   const lessons = modules.flatMap((m, mi) =>
     m.lessons.map((l) => ({ ...l, module: m.name, moduleNo: mi + 1 }))
   );
@@ -184,7 +204,7 @@ export function Course({
             </p>
             <div className="flex items-center gap-3.5">
               <Badge icon={lesson.icon} size="lg" />
-              <h3 className="text-h2">{lesson.title}</h3>
+              <H className="text-h2">{lesson.title}</H>
             </div>
             <Image
               key={lesson.image}
@@ -218,8 +238,8 @@ export function Course({
           </>
         ) : (
           <>
-            <p className={`${EYEBROW} text-rust`}>FREE COURSE · SELF-PACED</p>
-            <h3 className="text-h1">{title}</h3>
+            <p className={`${EYEBROW} text-rust`}>{eyebrow}</p>
+            <H className="text-h1">{title}</H>
             <p className="text-body-l">{intro}</p>
             <button
               type="button"
@@ -231,7 +251,7 @@ export function Course({
             {modules.map((m, mi) => (
               <div key={m.name} className="flex w-full flex-col gap-1.5 pt-2.5">
                 <p className={`${EYEBROW_S} text-rust`}>Module {mi + 1}</p>
-                <h4 className="text-h4">{m.name}</h4>
+                <Hm className="text-h4">{m.name}</Hm>
                 <ul>
                   {m.lessons.map((l) => {
                     const i = numberOf(l);

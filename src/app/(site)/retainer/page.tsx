@@ -32,6 +32,7 @@ export default function RetainerPage() {
       <PhoneBar />
       {/* No stand-in photo in Figma yet (423:7179 is an empty slot) */}
       <ProgramHero
+        motion="retainer"
         eyebrow="THE RETAINER"
         title="The Retainer"
         tagline="An automation department, without hiring one."
