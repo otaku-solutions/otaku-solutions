@@ -19,16 +19,19 @@ export function HomeHero() {
   const { props: phone } = getImageProps({ ...common, src: "/site/hero-night-phone.jpg", width: 706, height: 1536 });
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#737fd6] text-cream">
-      <picture>
-        <source media="(min-width: 1024px)" srcSet={desktop} />
-        <source media="(min-width: 640px)" srcSet={tablet} />
-        {/* eslint-disable-next-line jsx-a11y/alt-text */}
-        <img
-          {...phone}
-          className="absolute inset-0 -z-20 size-full object-cover motion-safe:animate-[hero-drift_40s_ease-in-out_infinite_alternate]"
-        />
-      </picture>
+    <section data-story="hero" className="relative isolate overflow-hidden bg-[#737fd6] text-cream">
+      {/* Scroll story (desktop/tablet): the sky pans down toward the path */}
+      <div data-story="hero-art" className="absolute inset-0 -z-20 origin-bottom">
+        <picture>
+          <source media="(min-width: 1024px)" srcSet={desktop} />
+          <source media="(min-width: 640px)" srcSet={tablet} />
+          {/* eslint-disable-next-line jsx-a11y/alt-text */}
+          <img
+            {...phone}
+            className="absolute inset-0 size-full object-cover motion-safe:animate-[hero-drift_40s_ease-in-out_infinite_alternate]"
+          />
+        </picture>
+      </div>
       <HeroSky />
       {/* Text fade (readability), desktop */}
       <div
@@ -38,7 +41,7 @@ export function HomeHero() {
       <SiteHeader tone="cream" />
 
       <div className="container-site relative min-h-[848px] pt-6 pb-[120px] sm:min-h-[899px] sm:pt-[108px] sm:pb-[110px] lg:min-h-[810px] lg:pt-[130px]">
-        <div className="flex max-w-[720px] flex-col items-start gap-[22px]">
+        <div data-story="hero-copy" className="flex max-w-[720px] flex-col items-start gap-[22px]">
           <h1 className="text-display-xl">
             <RotatingOpener /> doing work a <em className="italic">system</em> should be doing.
           </h1>

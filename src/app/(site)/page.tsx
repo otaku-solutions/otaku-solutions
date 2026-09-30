@@ -6,6 +6,7 @@ import { HomeIndividuals } from "@/components/site/home/individuals";
 import { HomePrograms } from "@/components/site/home/programs";
 import { HomeStartFree } from "@/components/site/home/start-free";
 import { HomeTestimonials } from "@/components/site/home/testimonials";
+import { ScrollStory } from "@/components/site/home/scroll-story";
 import { HomeServices } from "@/components/site/home/services";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -36,6 +37,7 @@ export default function HomePage() {
       </main>
       <SiteClose />
       <SiteFooter />
+      <ScrollStory />
     </>
   );
 }

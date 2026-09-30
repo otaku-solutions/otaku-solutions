@@ -45,16 +45,17 @@ export function HomePrograms() {
   const { props: phone } = getImageProps({ ...common, src: "/site/programs-room-phone.jpg", width: 390, height: 1551 });
 
   return (
-    <section id="programs" className="relative isolate overflow-hidden bg-lilac text-ink">
+    <section id="programs" data-story="programs" className="relative isolate overflow-hidden bg-lilac text-ink">
       <picture>
         <source media="(min-width: 1024px)" srcSet={desktop} />
         <source media="(min-width: 640px)" srcSet={tablet} />
         {/* eslint-disable-next-line jsx-a11y/alt-text */}
         <img {...phone} className="absolute inset-0 -z-10 size-full object-cover" />
       </picture>
+      <Doors />
 
-      <div className="container-site flex flex-col gap-6 pt-5 pb-16 sm:gap-8 sm:pt-7 sm:pb-[110px] lg:min-h-[886px] lg:gap-0 lg:pt-14 lg:pb-[60px]">
-        <div className="flex flex-col gap-6 sm:gap-8 lg:gap-0 lg:pl-[30px]">
+      <div className="container-site relative flex flex-col gap-6 pt-5 pb-16 sm:gap-8 sm:pt-7 sm:pb-[110px] lg:min-h-[886px] lg:gap-0 lg:pt-14 lg:pb-[60px]">
+        <div data-story="programs-copy" className="flex flex-col gap-6 sm:gap-8 lg:gap-0 lg:pl-[30px]">
           <p className="text-label-xs font-bold">FOR COMPANIES</p>
           <h2 className="text-h1 lg:mt-4">
             Stop waiting on a developer. <br className="hidden sm:inline" />
@@ -67,7 +68,7 @@ export function HomePrograms() {
         <div className="hidden flex-1 lg:block" />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PROGRAMS.map((p) => (
-            <li key={p.name} className="flex">
+            <li key={p.name} data-story="program-card" className="flex">
               <Link
                 href={p.href}
                 className="group flex w-full flex-col gap-3 rounded-[10px] bg-paper p-[22px] shadow-ink transition duration-150 ease-out motion-safe:hover:-translate-y-px lg:h-[295px]"
@@ -91,5 +92,43 @@ export function HomePrograms() {
         </ul>
       </div>
     </section>
+  );
+}
+
+/**
+ * Two glass doors over the room art (Figma note: "doors open on scroll").
+ * Hidden until <ScrollStory> shows them and swings them open; phones and
+ * reduced motion never see them.
+ */
+function Doors() {
+  const glass =
+    "absolute inset-y-0 w-1/2 border-[12px] border-[#b7773f] bg-[rgb(236_230_248/0.55)] shadow-[inset_0_0_0_2px_#6b4128,0_0_0_2px_#6b4128] backdrop-blur-md";
+  return (
+    <div
+      data-story="doors"
+      aria-hidden
+      className="pointer-events-none invisible absolute inset-x-[2%] top-[3%] hidden h-[50%] [perspective:1800px] sm:block lg:h-[60%]"
+    >
+      <div data-story="door-left" className={`${glass} left-0 origin-left rounded-l-[6px]`}>
+        <DoorGlass handle="right" />
+      </div>
+      <div data-story="door-right" className={`${glass} right-0 origin-right rounded-r-[6px]`}>
+        <DoorGlass handle="left" />
+      </div>
+    </div>
+  );
+}
+
+function DoorGlass({ handle }: { handle: "left" | "right" }) {
+  return (
+    <>
+      {/* Middle rail and light streaks on the glass */}
+      <span className="absolute inset-x-0 top-[58%] h-2.5 bg-[#b7773f] shadow-[0_0_0_2px_#6b4128]" />
+      <span className="absolute top-[8%] left-[14%] h-[38%] w-[10%] -skew-x-12 bg-white/25" />
+      <span className="absolute top-[8%] left-[28%] h-[38%] w-[3%] -skew-x-12 bg-white/20" />
+      <span
+        className={`absolute top-[48%] h-14 w-2.5 rounded-full bg-[#6b4128] ${handle === "right" ? "right-3" : "left-3"}`}
+      />
+    </>
   );
 }
