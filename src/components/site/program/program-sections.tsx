@@ -201,19 +201,44 @@ export function WhyItSticks({ notes }: { notes: Sticky[] }) {
   );
 }
 
-/** "Next chapter" page-turn card. */
-export function PageTurn({ href, title, body }: { href: string; title: string; body: string }) {
+/**
+ * "Next chapter" page-turn card. With `external`, the card links off-site (the
+ * Production-Ready Agents page ends on "Interested? Book a free call").
+ */
+export function PageTurn({
+  href,
+  title,
+  body,
+  eyebrow = "NEXT CHAPTER",
+  external = false,
+}: {
+  href: string;
+  title: string;
+  body: string;
+  eyebrow?: string;
+  external?: boolean;
+}) {
+  const cls =
+    "bg-paper shadow-paper hover:shadow-card flex flex-col gap-2 rounded-[6px] px-10 py-8 transition-[box-shadow,translate] duration-150 motion-safe:hover:-translate-y-px";
+  const inner = (
+    <>
+      <span className="text-label-xxs text-rust font-bold">{eyebrow}</span>
+      <span className="text-h3 font-serif font-semibold">{title} →</span>
+      <span className="text-body-m">{body}</span>
+    </>
+  );
   return (
     <section className="bg-cream py-12 sm:py-[72px]">
       <div className="container-site">
-        <Link
-          href={href}
-          className="bg-paper shadow-paper hover:shadow-card flex flex-col gap-2 rounded-[6px] px-10 py-8 transition-[box-shadow,translate] duration-150 motion-safe:hover:-translate-y-px"
-        >
-          <span className="text-label-xxs text-rust font-bold">NEXT CHAPTER</span>
-          <span className="text-h3 font-serif font-semibold">{title} →</span>
-          <span className="text-body-m">{body}</span>
-        </Link>
+        {external ? (
+          <a href={href} target="_blank" rel="noopener" className={cls}>
+            {inner}
+          </a>
+        ) : (
+          <Link href={href} className={cls}>
+            {inner}
+          </Link>
+        )}
       </div>
     </section>
   );
