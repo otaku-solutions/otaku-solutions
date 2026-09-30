@@ -66,7 +66,7 @@ export function ProgramHero({
             ))}
           </ul>
           <div
-            className={`flex w-full flex-col items-start gap-2.5 ${callNoteInline ? "sm:flex-row sm:items-center sm:gap-4" : ""}`}
+            className={`flex w-full flex-col items-start gap-2.5 ${callNoteInline ? "sm:flex-row sm:items-center sm:gap-4 lg:whitespace-nowrap" : ""}`}
           >
             <ButtonLink href={BOOK_CALL_URL} external className="w-full px-6 sm:w-auto">
               Book a free call →
