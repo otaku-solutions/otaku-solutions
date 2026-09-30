@@ -9,7 +9,15 @@ import { useId, useState } from "react";
 
 type State = "idle" | "sending" | "done" | "error";
 
-export function WaitlistForm({ list, id }: { list: "membership" | "cohort"; id?: string }) {
+export function WaitlistForm({
+  list,
+  id,
+  label = "Join the waitlist →",
+}: {
+  list: "membership" | "cohort";
+  id?: string;
+  label?: string;
+}) {
   const fieldId = useId();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
@@ -98,7 +106,7 @@ export function WaitlistForm({ list, id }: { list: "membership" | "cohort"; id?:
           disabled={state === "sending"}
           className="bg-peach text-label text-ink hover:bg-burnt-orange hover:text-cream hover:shadow-hard rounded-button min-h-[50px] w-full px-6 font-bold whitespace-nowrap transition duration-150 disabled:opacity-60 sm:w-auto"
         >
-          {state === "sending" ? "Joining…" : "Join the waitlist →"}
+          {state === "sending" ? "Joining…" : label}
         </button>
       </div>
       {invalid && (

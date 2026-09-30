@@ -18,8 +18,8 @@ function OfficeHoursVisual() {
   return (
     <div className={PANEL}>
       <div className="border-slate flex w-full flex-col items-center gap-4 rounded-[18px] border-2 border-dashed px-4 pt-5 pb-8 lg:h-[360px] lg:w-[86%] lg:justify-start lg:px-6">
-        <span className="bg-peach text-label-xs text-cream-deep flex items-center gap-2 self-start rounded-[20px] px-4 py-2 font-bold">
-          <span aria-hidden className="bg-cream-deep size-2.5 rounded-full" />
+        <span className="bg-peach text-label-xs text-ink flex items-center gap-2 self-start rounded-[20px] px-4 py-2 font-bold">
+          <span aria-hidden className="bg-rust size-2.5 rounded-full" />
           LIVE
         </span>
         <ul className="flex flex-col items-center gap-4 lg:mt-1">
@@ -61,8 +61,8 @@ function DayOneVisual() {
   );
 }
 
-/** "Certificates": a sample certificate and the places to share it. */
-function CertificateVisual() {
+/** "Certificates": a sample certificate and the places to share it. Cohort passes its own course. */
+export function CertificateVisual({ course = "AI Education" }: { course?: string }) {
   const SMALL = "text-[0.6875rem] leading-[1.4] font-bold tracking-[0.08em]";
   return (
     <div className={`${PANEL} flex-col gap-8 py-10 lg:flex-row lg:items-center lg:gap-6 lg:py-0`}>
@@ -71,7 +71,7 @@ function CertificateVisual() {
         <p className={`${SMALL} mt-5`}>THIS CERTIFIES THAT</p>
         <p className="text-h2 font-serif font-semibold">Your Name</p>
         <p className={SMALL}>HAS COMPLETED</p>
-        <p className="text-h3 font-serif font-semibold">AI Education</p>
+        <p className="text-h3 font-serif font-semibold">{course}</p>
         <span aria-hidden className="bg-cream-deep mt-2 h-px w-40" />
         <p className="text-caption">Tylan Miller · CAO · CTO</p>
       </div>

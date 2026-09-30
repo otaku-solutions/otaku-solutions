@@ -29,20 +29,30 @@ const CARDS = [
 ];
 
 /** Figma "07 Start free · try before you buy" — 29:381 / 311:254 / 311:683. */
-export function HomeStartFree() {
+export function HomeStartFree({
+  title = "Start free",
+  intro = "See how we teach before you buy anything, whether you’re a team or learning on your own.",
+  wideIntro = false,
+}: {
+  title?: string;
+  intro?: string;
+  /** About's longer intro runs on one line (Figma 257:4460). */
+  wideIntro?: boolean;
+} = {}) {
   return (
     <section className="bg-cream py-section">
       <div className="container-site flex flex-col gap-10">
         <div className="flex flex-col gap-3">
           <p className="text-label-xs font-bold">FREE</p>
-          <h2 className="text-h1">Start free</h2>
-          <p className="max-w-[520px] text-body-l">
-            See how we teach before you buy anything, whether you’re a team or learning on your own.
-          </p>
+          <h2 className="text-h1">{title}</h2>
+          <p className={`text-body-l ${wideIntro ? "max-w-[820px]" : "max-w-[520px]"}`}>{intro}</p>
         </div>
         <div className="flex flex-col gap-4 lg:flex-row">
           {CARDS.map((c) => (
-            <div key={c.title} className="flex flex-1 flex-col gap-3.5 rounded-[10px] bg-paper p-9 shadow-ink lg:h-[341px]">
+            <div
+              key={c.title}
+              className="bg-paper shadow-ink flex flex-1 flex-col gap-3.5 rounded-[10px] p-9 lg:h-[341px]"
+            >
               <p className="text-label-xs font-bold">{c.eyebrow}</p>
               <h3 className="text-h4">{c.title}</h3>
               <p className="text-body-m">{c.body}</p>

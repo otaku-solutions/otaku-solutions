@@ -30,6 +30,7 @@ export default function TeamsPage() {
       <PhoneBar />
       {/* No stand-in photo in Figma yet (423:7182 is an empty slot) */}
       <ProgramHero
+        motion="teams"
         eyebrow="FOR COMPANIES"
         title="Otaku for Teams"
         tagline={["AI training all year,", "for everyone on your team."]}
