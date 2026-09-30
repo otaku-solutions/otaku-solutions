@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "../button";
+import { LottiePlay } from "../lottie-play";
 import { BOOK_CALL_URL } from "../nav-data";
 import { SiteHeader } from "../site-header";
 
@@ -17,6 +18,7 @@ export function ProgramHero({
   intro,
   stamps,
   photo,
+  motion,
   eyebrow = "PROGRAM · FOR COMPANIES",
   callNote = "Free, 20–30 minutes. We look at what you need and scope it together.",
   callNoteInline = false,
@@ -31,6 +33,9 @@ export function ProgramHero({
   stamps: string[];
   /** Stand-in photo; leave out to show the empty photo slot as in Figma. */
   photo?: string;
+  /** Looping line-drawing animation in place of a photo: /site/motion/hero/<name>.json,
+   * with <name>.webp as the still for reduced motion. */
+  motion?: string;
   eyebrow?: string;
   callNote?: string;
   /** Call note beside the button (Services) instead of under it. */
@@ -100,6 +105,23 @@ export function ProgramHero({
                 sizes="340px"
                 className="aspect-[340/594] w-full rounded-[14px] object-cover"
                 priority
+              />
+            ) : motion ? (
+              <LottiePlay
+                src={`/site/motion/hero/${motion}.json`}
+                loop
+                fit="cover"
+                className="aspect-[340/594] w-full overflow-hidden rounded-[14px] bg-[#faf5eb]"
+                still={
+                  <Image
+                    src={`/site/motion/hero/${motion}.webp`}
+                    alt=""
+                    width={540}
+                    height={960}
+                    sizes="340px"
+                    className="size-full object-cover"
+                  />
+                }
               />
             ) : (
               <div aria-hidden className="aspect-[340/594] w-full rounded-[14px] bg-[#737fd6]" />
