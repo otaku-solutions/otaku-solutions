@@ -64,17 +64,28 @@ export type Objective = {
   icon: string;
   title: string;
   body: string;
-  note: string;
+  note?: string;
 };
 
-/** "Learning objectives" on a ruled page. */
-export function LearningObjectives({ items }: { items: Objective[] }) {
+/**
+ * "Learning objectives" on a ruled page. Cohort reuses it for "What you walk away with"
+ * (no intro line, no margin notes).
+ */
+export function LearningObjectives({
+  items,
+  title = "Learning objectives",
+  intro = "By the end, you’ll be able to:",
+}: {
+  items: Objective[];
+  title?: string;
+  intro?: string | null;
+}) {
   return (
     <section className="bg-lilac sm:py-section py-16">
       <div className="container-site">
         <div className="bg-paper rounded-[6px] px-5 py-10 sm:px-10 lg:py-12 lg:pr-14 lg:pl-24">
-          <h2 className="text-h2">Learning objectives</h2>
-          <p className="text-body-l">By the end, you’ll be able to:</p>
+          <h2 className="text-h2">{title}</h2>
+          {intro && <p className="text-body-l">{intro}</p>}
           <ol>
             {items.map((o) => (
               <li key={o.numeral} className={`flex gap-4 border-b py-6 sm:gap-7 ${RULE}`}>
@@ -89,9 +100,11 @@ export function LearningObjectives({ items }: { items: Objective[] }) {
                     <h3 className="text-label-l font-sans font-bold">{o.title}</h3>
                     <p className="text-body-m">{o.body}</p>
                   </div>
-                  <p className="text-quote-s text-rust font-serif font-semibold italic lg:whitespace-nowrap">
-                    ← {o.note}
-                  </p>
+                  {o.note && (
+                    <p className="text-quote-s text-rust font-serif font-semibold italic lg:whitespace-nowrap">
+                      ← {o.note}
+                    </p>
+                  )}
                 </div>
               </li>
             ))}
@@ -198,11 +211,17 @@ const STICKY_TILT = [
 ];
 
 /** "Why it sticks" sticky notes. */
-export function WhyItSticks({ notes }: { notes: Sticky[] }) {
+export function WhyItSticks({
+  notes,
+  title = "Why it sticks",
+}: {
+  notes: Sticky[];
+  title?: string;
+}) {
   return (
     <section className="bg-cream sm:py-section py-16">
       <div className="container-site flex flex-col gap-8">
-        <h2 className="text-h2">Why it sticks</h2>
+        <h2 className="text-h2">{title}</h2>
         <ul className="grid gap-8 py-4 sm:grid-cols-3 sm:gap-6 lg:gap-12">
           {notes.map((n, i) => (
             <li

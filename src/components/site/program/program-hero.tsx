@@ -22,6 +22,7 @@ export function ProgramHero({
   callNoteInline = false,
   membershipLink = true,
   cta,
+  titleSize = "display",
 }: {
   title: string;
   /** Two lines on tablet/desktop, or one string for a single-line tagline. */
@@ -37,6 +38,8 @@ export function ProgramHero({
   membershipLink?: boolean;
   /** Replaces the free-call button and note (Membership: the waitlist form). */
   cta?: React.ReactNode;
+  /** Cohort's long title sits at heading-2 size. */
+  titleSize?: "display" | "h2";
 }) {
   return (
     <section className="bg-lilac relative">
@@ -46,7 +49,7 @@ export function ProgramHero({
         <div className="bg-paper shadow-paper relative flex w-full flex-col items-start gap-4 rounded-[6px] py-7 pr-5 pl-11 sm:max-w-[600px] sm:py-11 sm:pr-12 sm:pl-[72px] lg:max-w-none">
           <span aria-hidden className="bg-peach absolute top-0 bottom-12 left-7 w-0.5 sm:left-12" />
           <p className="text-label-xs font-bold">{eyebrow}</p>
-          <h1 className="text-display-xl">{title}</h1>
+          <h1 className={titleSize === "h2" ? "text-h2" : "text-display-xl"}>{title}</h1>
           <p className="text-quote-l font-serif font-semibold italic">
             {typeof tagline === "string" ? (
               tagline

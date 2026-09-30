@@ -61,8 +61,8 @@ function DayOneVisual() {
   );
 }
 
-/** "Certificates": a sample certificate and the places to share it. */
-function CertificateVisual() {
+/** "Certificates": a sample certificate and the places to share it. Cohort passes its own course. */
+export function CertificateVisual({ course = "AI Education" }: { course?: string }) {
   const SMALL = "text-[0.6875rem] leading-[1.4] font-bold tracking-[0.08em]";
   return (
     <div className={`${PANEL} flex-col gap-8 py-10 lg:flex-row lg:items-center lg:gap-6 lg:py-0`}>
@@ -71,7 +71,7 @@ function CertificateVisual() {
         <p className={`${SMALL} mt-5`}>THIS CERTIFIES THAT</p>
         <p className="text-h2 font-serif font-semibold">Your Name</p>
         <p className={SMALL}>HAS COMPLETED</p>
-        <p className="text-h3 font-serif font-semibold">AI Education</p>
+        <p className="text-h3 font-serif font-semibold">{course}</p>
         <span aria-hidden className="bg-cream-deep mt-2 h-px w-40" />
         <p className="text-caption">Tylan Miller · CAO · CTO</p>
       </div>
