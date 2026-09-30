@@ -26,7 +26,7 @@
   --color-lilac-rule: #e6e1ee;
 
   /* Accent */
-  --color-burnt-orange: #c4501f;
+  --color-burnt-orange: #b64a1d; /* Figma #c4501f, darkened for 4.5:1 text contrast */
   --color-peach: #f2b89a;
   --color-rust: #6b2f22;
   --color-sticky-yellow: #f7e6a8;
@@ -35,7 +35,7 @@
   --color-tape: #faedc7;
 
   /* Support */
-  --color-muted: #737585;
+  --color-muted: #656775; /* Figma #737585, darkened for 4.5:1 text contrast */
   --color-rule: #d9d4e6;
   --color-butter: #fdf3d8;
   --color-sand: #f0ebe0;

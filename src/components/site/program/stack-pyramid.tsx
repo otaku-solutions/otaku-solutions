@@ -88,7 +88,7 @@ export function StackPyramid({ layers, builtWith }: { layers: StackLayer[]; buil
                         <ChipList chips={row.chips} />
                       </div>
                     ))}
-                    {l.also && <p className="text-caption text-muted opacity-80">{l.also}</p>}
+                    {l.also && <p className="text-caption text-muted">{l.also}</p>}
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-3.5 lg:justify-end">
@@ -121,7 +121,7 @@ export function StackPyramid({ layers, builtWith }: { layers: StackLayer[]; buil
         </ol>
 
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-          <span className="text-eyebrow-s text-muted font-bold tracking-[0.08em] uppercase">
+          <span className="text-eyebrow-s text-ink-soft font-bold tracking-[0.08em] uppercase">
             You build it with a coding agent:
           </span>
           <ChipList chips={builtWith} />

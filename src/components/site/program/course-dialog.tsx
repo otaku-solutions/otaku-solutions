@@ -52,6 +52,7 @@ export function CourseDialog({ slug }: { slug: string }) {
             eyebrow={course.eyebrow}
             intro={course.intro}
             modules={course.modules}
+            headingLevel={2}
           />
         </div>
       </dialog>
