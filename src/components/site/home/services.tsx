@@ -38,8 +38,9 @@ export function HomeServices() {
           {SERVICES.map((s, i) => (
             <Link
               key={s.name}
+              data-story="service-card"
               href="/services"
-              className="border-ink bg-paper hover:shadow-card flex flex-1 flex-col gap-3.5 rounded-[10px] border-[1.5px] px-4 pt-4 pb-7 transition duration-150 ease-out motion-safe:hover:-translate-y-px"
+              className="border-ink bg-paper hover:shadow-card flex flex-1 flex-col gap-3.5 rounded-[10px] border-[1.5px] px-4 pt-4 pb-7 transition-[box-shadow,translate] duration-150 ease-out motion-safe:hover:-translate-y-px"
             >
               <LottiePlay
                 src={`/site/motion/services/${s.motion}.json`}
