@@ -2,7 +2,15 @@
 
 import { useEffect, useState } from "react";
 
-const OPENERS = ["You’re", "Your team’s", "Your org’s"];
+const OPENERS = [
+  "Your ops team’s",
+  "Your front desk’s",
+  "Your sales team’s",
+  "Your office manager’s",
+];
+
+/** The longest opener; the hero reserves its height so the page never jumps. */
+export const LONGEST_OPENER = "Your office manager’s";
 
 /** Homepage headline: only the opening words change (spec §6). */
 export function RotatingOpener() {
