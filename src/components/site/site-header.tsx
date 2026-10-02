@@ -50,8 +50,8 @@ export function PhoneBar({ tone = "ink" }: { tone?: Tone }) {
             : "border-rule bg-cream text-ink"
         }`}
       >
-        <div className="flex items-center justify-between">
-          <Logo />
+        <div className="flex items-center justify-between gap-3">
+          <Logo small />
           <CompactActions onDark={onDark} onMenu={() => setMenuOpen(true)} phone />
         </div>
       </div>
@@ -60,11 +60,11 @@ export function PhoneBar({ tone = "ink" }: { tone?: Tone }) {
   );
 }
 
-function Logo() {
+function Logo({ small = false }: { small?: boolean }) {
   return (
     <Link
       href="/"
-      className="text-h4 font-serif font-semibold whitespace-nowrap"
+      className={`font-serif font-semibold whitespace-nowrap ${small ? "text-[1.25rem] leading-[1.25]" : "text-h4"}`}
       aria-label="Otaku Solutions, home"
     >
       Otaku Solutions
