@@ -29,17 +29,20 @@ export function HomeIndividuals() {
     <section className="bg-navy py-section text-cream">
       <div className="container-site flex flex-col gap-10">
         <div className="flex max-w-[589px] flex-col gap-3 sm:max-w-[453px] lg:max-w-[589px]">
-          <p className="text-label-xs font-bold text-peach">FOR INDIVIDUALS</p>
-          <h2 className="text-h1 whitespace-nowrap max-sm:whitespace-normal">Learning on your own?</h2>
+          <p className="text-label-xs text-peach font-bold">FOR INDIVIDUALS</p>
+          <h2 className="text-h1 sm:whitespace-nowrap">Learning on your own?</h2>
           <p className="text-body-l">
-            The same four programs teams get, self-paced, plus a live cohort when you want to build alongside
-            others.
+            The same four programs teams get, self-paced, plus a live cohort when you want to build
+            alongside others.
           </p>
         </div>
         <div className="flex flex-col gap-4 sm:flex-row">
           {CARDS.map((c) => (
-            <div key={c.title} className="flex flex-1 flex-col gap-3.5 rounded-[10px] bg-white/[0.06] p-9 lg:h-[393px]">
-              <p className="text-label-xs font-bold text-peach">{c.eyebrow}</p>
+            <div
+              key={c.title}
+              className="flex flex-1 flex-col gap-3.5 rounded-[10px] bg-white/[0.06] p-9 lg:h-[393px]"
+            >
+              <p className="text-label-xs text-peach font-bold">{c.eyebrow}</p>
               <h3 className="text-h3">{c.title}</h3>
               <ul className="flex flex-col gap-3.5">
                 {c.points.map((p) => (

@@ -2,7 +2,7 @@ import { getImageProps } from "next/image";
 import { ButtonLink } from "../button";
 import { HeroSky } from "../hero-sky";
 import { BOOK_CALL_URL } from "../nav-data";
-import { RotatingOpener } from "../rotating-opener";
+import { LONGEST_OPENER, RotatingOpener } from "../rotating-opener";
 import { SiteHeader } from "../site-header";
 
 const ALT = "";
@@ -48,12 +48,21 @@ export function HomeHero() {
 
       <div className="container-site relative min-h-[848px] pt-6 pb-[120px] sm:min-h-[899px] sm:pt-[108px] sm:pb-[110px] lg:min-h-[810px] lg:pt-[130px]">
         <div data-story="hero-copy" className="flex max-w-[720px] flex-col items-start gap-[22px]">
-          <h1 className="text-display-xl">
-            <RotatingOpener /> doing work a <em className="italic">system</em> should be doing.
-          </h1>
+          {/* Invisible copy with the longest opener holds the height, so rotating words never
+              push the rest of the hero up or down. */}
+          <div className="grid">
+            <h1 className="text-display-xl [grid-area:1/1]">
+              <RotatingOpener /> doing work a <em className="italic">system</em> should be doing.
+            </h1>
+            <p aria-hidden className="text-display-xl invisible [grid-area:1/1]">
+              <span className="inline-block">{LONGEST_OPENER}</span> doing work a{" "}
+              <em className="italic">system</em> should be doing.
+            </p>
+          </div>
           <p className="text-body-l max-w-[640px]">
             Otaku Solutions is an automation and AI agency that educates, consults, and develops
-            internal tools and automated workflows for businesses and organizations.
+            internal tools and automated workflows so your team spends its hours on the work only
+            people can do.
           </p>
           <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:gap-4">
             <ButtonLink
