@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 
 const I = (name: string) => `/site/icons/${name}.svg`;
 
-/*
- * Partners page. No Figma frame yet: built from the site's existing sections to match.
- * Rates and rules follow the Affiliate & Partner Program Implementation Blueprint v1.
+/**
+ * Figma "Page · Partners" — Desktop 479:7558. Rates and rules follow the Affiliate &
+ * Partner Program Implementation Blueprint v1.
  */
 export default function PartnersPage() {
   return (
