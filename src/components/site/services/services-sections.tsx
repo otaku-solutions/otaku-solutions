@@ -94,20 +94,47 @@ const CARD_TILT = ["rotate-[1.5deg]", "-rotate-1", "rotate-1", "rotate-[-1.5deg]
 /** "How the block of hours works" (108:1013): the rate plus the three blocks as taped index cards. */
 export function BlockOfHours({ cards }: { cards: BlockCard[] }) {
   return (
-    <section className="bg-cream sm:py-section py-16">
+    <IndexCards
+      heading="How the block of hours works"
+      intro="One rate and one block of hours for all three services. It’s a way to pay, not a bundle: use the hours on whichever service you need."
+      cards={cards}
+      footer={{
+        href: "/retainer",
+        label: "Ongoing work with no end date? That’s what the Retainer is for. →",
+      }}
+    />
+  );
+}
+
+/** Taped index cards on cream, each with a big figure (the block of hours; the partner rates). */
+export function IndexCards({
+  heading,
+  intro,
+  cards,
+  footer,
+  id,
+  growToFit = false,
+}: {
+  heading: string;
+  intro: string;
+  cards: BlockCard[];
+  footer?: { href: string; label: string };
+  id?: string;
+  /** Cards grow past the standard height when their text needs it. */
+  growToFit?: boolean;
+}) {
+  return (
+    <section id={id} className="bg-cream sm:py-section py-16">
       <div className="container-site flex flex-col items-center gap-8 text-center">
-        <h2 className="text-h2">How the block of hours works</h2>
-        <p className="text-body-l max-w-[1000px]">
-          One rate and one block of hours for all three services. It’s a way to pay, not a bundle:
-          use the hours on whichever service you need.
-        </p>
+        <h2 className="text-h2">{heading}</h2>
+        <p className="text-body-l max-w-[1000px]">{intro}</p>
         <ul className="grid w-full max-w-[560px] grid-cols-1 justify-items-center gap-x-6 gap-y-10 pt-6 min-[480px]:grid-cols-2 lg:flex lg:max-w-none lg:items-start lg:justify-center lg:gap-[var(--spacing-grid)]">
           {cards.map((c, i) => (
             <li key={c.title} className="relative w-full max-w-[250px] pt-3 lg:w-[250px]">
               <div
-                className={`shadow-card flex h-full flex-col items-center gap-3.5 rounded-[6px] px-7 py-[30px] lg:h-[364px] ${
-                  c.highlight ? "bg-pale-yellow" : "bg-white"
-                } ${CARD_TILT[i % 4]}`}
+                className={`shadow-card flex h-full flex-col items-center gap-3.5 rounded-[6px] px-7 py-[30px] ${
+                  growToFit ? "lg:min-h-[364px]" : "lg:h-[364px]"
+                } ${c.highlight ? "bg-pale-yellow" : "bg-white"} ${CARD_TILT[i % 4]}`}
               >
                 <span className="bg-lilac flex size-14 shrink-0 items-center justify-center rounded-full">
                   <img src={c.icon} alt="" width={28} height={28} className="size-7" />
@@ -127,12 +154,14 @@ export function BlockOfHours({ cards }: { cards: BlockCard[] }) {
             </li>
           ))}
         </ul>
-        <Link
-          href="/retainer"
-          className="text-label text-rust font-bold underline-offset-2 hover:underline"
-        >
-          Ongoing work with no end date? That’s what the Retainer is for. →
-        </Link>
+        {footer && (
+          <Link
+            href={footer.href}
+            className="text-label text-rust font-bold underline-offset-2 hover:underline"
+          >
+            {footer.label}
+          </Link>
+        )}
       </div>
     </section>
   );

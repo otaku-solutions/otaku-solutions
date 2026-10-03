@@ -43,6 +43,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
     heading: "COMPANY",
     links: [
       { label: "About", href: "/about" },
+      { label: "Partners", href: "/partners" },
       { label: "Book a free call", href: BOOK_CALL_URL, external: true },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
