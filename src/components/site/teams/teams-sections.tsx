@@ -1,10 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
+import { LottiePlay } from "../lottie-play";
 
 /* Figma "Page · Otaku for Teams" (Desktop 232:3998, Phone 337:11691). */
 
 const EYEBROW = "text-eyebrow font-bold tracking-[0.08em] uppercase";
 
-export type IconCard = { icon: string; title: string; body: string };
+export type IconCard = {
+  icon: string;
+  title: string;
+  body: string;
+  /** Looping scene at the top of the card in place of the icon:
+   * /site/motion/<motion>.json, with <motion>.webp as the reduced-motion still (746×600). */
+  motion?: string;
+};
 
 /**
  * Navy section with three paper cards ("Why all year" 232:4032, "Just for companies"
@@ -28,14 +37,36 @@ export function IconCards({
         <h2 className="text-h1">{title}</h2>
         <p className="text-body-l max-w-[720px]">{intro}</p>
         <ul className="mt-6 grid w-full gap-6 text-left sm:mt-[26px] sm:grid-cols-3 lg:px-4">
-          {cards.map((c) => (
+          {cards.map((c, i) => (
             <li
               key={c.title}
-              className="bg-paper text-ink flex flex-col gap-3.5 rounded-[16px] px-[30px] py-8"
+              className={`bg-paper text-ink flex flex-col gap-3.5 rounded-[16px] ${
+                c.motion ? "px-4 pt-4 pb-8 [&>:not(:first-child)]:px-3.5" : "px-[30px] py-8"
+              }`}
             >
-              <span className="bg-navy flex size-12 shrink-0 items-center justify-center rounded-full">
-                <img src={c.icon} alt="" width={22} height={22} className="size-[22px]" />
-              </span>
+              {c.motion ? (
+                <LottiePlay
+                  src={`/site/motion/${c.motion}.json`}
+                  delayMs={i * 120}
+                  loop
+                  fit="cover"
+                  className="aspect-[373/300] w-full overflow-hidden rounded-[10px] bg-[#faf5eb]"
+                  still={
+                    <Image
+                      src={`/site/motion/${c.motion}.webp`}
+                      alt=""
+                      width={746}
+                      height={600}
+                      sizes="(min-width: 40rem) 33vw, 100vw"
+                      className="size-full object-cover"
+                    />
+                  }
+                />
+              ) : (
+                <span className="bg-navy flex size-12 shrink-0 items-center justify-center rounded-full">
+                  <img src={c.icon} alt="" width={22} height={22} className="size-[22px]" />
+                </span>
+              )}
               <h3 className="text-h4">{c.title}</h3>
               <p className="text-body-m">{c.body}</p>
             </li>

@@ -28,6 +28,7 @@ export default function PartnersPage() {
     <>
       <PhoneBar />
       <ProgramHero
+        motion="partners"
         eyebrow="PARTNERS"
         title="Partner with Otaku"
         tagline={[
@@ -54,16 +55,19 @@ export default function PartnersPage() {
           cards={[
             {
               icon: I("radio-cream"),
+              motion: "partners/affiliate",
               title: "Affiliate",
               body: "You have an audience: a channel, newsletter or community. Share the Membership and the Live cohort, and earn on the sales you send.",
             },
             {
               icon: I("briefcase-cream"),
+              motion: "partners/partner",
               title: "Partner",
               body: "You have clients: an agency, consultancy, dev shop or IT provider. Introduce clients who need automation or AI, and earn when they become customers.",
             },
             {
               icon: I("messages-square-cream"),
+              motion: "partners/strategic",
               title: "Strategic Partner",
               body: "You want to build business together: co-selling, white-label delivery, subcontracting or ongoing implementation work, on terms we agree together.",
             },

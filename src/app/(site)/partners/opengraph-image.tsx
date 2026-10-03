@@ -9,5 +9,6 @@ export default function Image() {
     eyebrow: "PARTNERS",
     title: "Partner with Otaku",
     tagline: "Affiliates sell products. Partners refer business.",
+    photo: "partners.jpg",
   });
 }
