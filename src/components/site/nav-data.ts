@@ -1,7 +1,9 @@
 // Site navigation, as designed in Figma (Menus and parts → Nav dropdowns,
 // Mobile menu 315:7037). Hrefs follow the approved routes in the build spec.
 
-export const BOOK_CALL_URL = "https://book.otakusolutions.io";
+// The free call, on FluentBooking on the hub. Paid hours stay on book.otakusolutions.io.
+export const BOOK_CALL_URL =
+  "https://hub.otakusolutions.io/?fluent-booking=calendar&host=otaku-solutions&event=free-call";
 
 // External destinations that aren't in the Figma file yet.
 export const EXTERNAL = {
