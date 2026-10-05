@@ -57,6 +57,7 @@ const SECTIONS: [string, string[]][] = [
     "Company",
     [
       link("About", "/about", "Otaku Solutions teaches, consults on and builds AI automation. Led by Tylan Miller, CAO · CTO."),
+      link("Partners", "/partners", "Affiliates sell products, partners refer business, strategic partners build business together. By application."),
       link("Privacy policy", "/privacy"),
       link("Terms of service", "/terms"),
       link("Refund policy", "/refunds"),

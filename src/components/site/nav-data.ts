@@ -7,6 +7,8 @@ export const BOOK_CALL_URL = "https://book.otakusolutions.io";
 export const EXTERNAL = {
   liveWorkshops: "#",
   youtube: "#",
+  // Fluent Forms application on the hub; each submission becomes a pending FluentAffiliate affiliate.
+  partnerApplication: "https://hub.otakusolutions.io/partner-application/",
 } as const;
 
 export type NavItem = { label: string; href: string; note?: string; external?: boolean };
@@ -54,4 +56,5 @@ export const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
+export const PARTNERS = { label: "Partners", href: "/partners" };
 export const ABOUT = { label: "About", href: "/about" };

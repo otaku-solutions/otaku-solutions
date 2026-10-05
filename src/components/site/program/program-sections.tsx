@@ -258,6 +258,7 @@ export function PageTurn({
   external = false,
   secondary,
   tone = "cream",
+  id,
 }: {
   href: string;
   title: string;
@@ -266,6 +267,7 @@ export function PageTurn({
   external?: boolean;
   secondary?: PageTurnLink | PageTurnLink[];
   tone?: "cream" | "lilac";
+  id?: string;
 }) {
   const links = secondary ? ([] as PageTurnLink[]).concat(secondary) : [];
   const cls =
@@ -300,7 +302,7 @@ export function PageTurn({
     </>
   );
   return (
-    <section className={`${tone === "lilac" ? "bg-lilac" : "bg-cream"} py-12 sm:py-[72px]`}>
+    <section id={id} className={`${tone === "lilac" ? "bg-lilac" : "bg-cream"} py-12 sm:py-[72px]`}>
       <div className="container-site">
         {secondary ? (
           <div className={cls}>{inner}</div>

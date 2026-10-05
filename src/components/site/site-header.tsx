@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ABOUT, BOOK_CALL_URL, NAV_GROUPS, type NavItem } from "./nav-data";
+import { ABOUT, BOOK_CALL_URL, NAV_GROUPS, PARTNERS, type NavItem } from "./nav-data";
 
 type Tone = "ink" | "cream";
 
@@ -93,7 +93,11 @@ function DesktopNav({ onDark }: { onDark: boolean }) {
   const linkLine = onDark ? "decoration-cream" : "decoration-rust";
 
   return (
-    <nav ref={navRef} aria-label="Main" className="nav:flex hidden items-center gap-9">
+    <nav
+      ref={navRef}
+      aria-label="Main"
+      className="nav:flex hidden items-center gap-6 min-[80rem]:gap-9"
+    >
       {NAV_GROUPS.map((group) => {
         const isOpen = open === group.label;
         const id = `nav-${group.label.toLowerCase().replace(/\s+/g, "-")}`;
@@ -127,12 +131,15 @@ function DesktopNav({ onDark }: { onDark: boolean }) {
           </div>
         );
       })}
-      <Link
-        href={ABOUT.href}
-        className={`text-nav font-medium underline-offset-8 hover:underline hover:decoration-2 ${linkLine}`}
-      >
-        {ABOUT.label}
-      </Link>
+      {[PARTNERS, ABOUT].map((l) => (
+        <Link
+          key={l.href}
+          href={l.href}
+          className={`text-nav font-medium underline-offset-8 hover:underline hover:decoration-2 ${linkLine}`}
+        >
+          {l.label}
+        </Link>
+      ))}
       <a
         href={BOOK_CALL_URL}
         target="_blank"
@@ -331,11 +338,13 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
               </li>
             );
           })}
-          <li className="border-rule border-b">
-            <Link href={ABOUT.href} onClick={onClose} className={row}>
-              About
-            </Link>
-          </li>
+          {[PARTNERS, ABOUT].map((l) => (
+            <li key={l.href} className="border-rule border-b">
+              <Link href={l.href} onClick={onClose} className={row}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
 
