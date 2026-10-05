@@ -7,8 +7,8 @@ export const BOOK_CALL_URL = "https://book.otakusolutions.io";
 export const EXTERNAL = {
   liveWorkshops: "#",
   youtube: "#",
-  // FluentAffiliate sign-up form on the hub; set once that page is published.
-  partnerApplication: "#",
+  // Fluent Forms application on the hub; each submission becomes a pending FluentAffiliate affiliate.
+  partnerApplication: "https://hub.otakusolutions.io/partner-application/",
 } as const;
 
 export type NavItem = { label: string; href: string; note?: string; external?: boolean };
