@@ -71,7 +71,8 @@ export function WaitlistForm({
   const invalid = state === "error";
   return (
     <form id={id} onSubmit={submit} noValidate className="flex w-full scroll-mt-28 flex-col gap-2">
-      <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+      {/* Stacked on phone and tablet (field over button, Figma Cohort tablet 343:10642); side by side from desktop */}
+      <div className="flex w-full flex-col gap-3 sm:items-start sm:gap-2 lg:flex-row lg:items-center lg:gap-4">
         <label htmlFor={fieldId} className="sr-only">
           Your email
         </label>
