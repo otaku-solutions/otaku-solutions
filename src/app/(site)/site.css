@@ -142,6 +142,8 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
+    /* No rubber-band bounce past the footer (iPad/iPhone Safari showed the page colour under it) */
+    overscroll-behavior-y: none;
   }
   body {
     background: var(--color-cream-warm);
