@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useTheme } from 'next-themes';
 
 // Types
 type MenuItemOption =
@@ -247,16 +246,9 @@ const MacOSMenuBar: React.FC<MacOSMenuBarProps> = ({
   const [currentTime, setCurrentTime] = useState('');
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [dropdownPosition, setDropdownPosition] = useState({ x: 0, y: 0 });
-  const [mounted, setMounted] = useState(false);
-  const { setTheme, resolvedTheme } = useTheme();
 
   const appleLogoRef = useRef<HTMLDivElement>(null);
   const menuRefs = useRef<{ [key: string]: HTMLSpanElement | null }>({});
-
-  // Wait for mount to avoid hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // Update clock every minute
   useEffect(() => {
@@ -317,13 +309,6 @@ const MacOSMenuBar: React.FC<MacOSMenuBarProps> = ({
     onMenuAction?.(action);
   }, [onMenuAction]);
 
-  const toggleTheme = useCallback(() => {
-    setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
-  }, [resolvedTheme, setTheme]);
-
-  // Determine which icon to show based on current theme
-  const isDark = resolvedTheme === 'dark';
-
   return (
     <div style={{ position: 'relative' }}>
       <div
@@ -382,29 +367,6 @@ const MacOSMenuBar: React.FC<MacOSMenuBarProps> = ({
 
           {/* Right section - status icons and clock */}
           <div className="flex items-center space-x-2 sm:space-x-4">
-            {/* Theme Toggle */}
-            {mounted && (
-              <button
-                onClick={toggleTheme}
-                className="cursor-pointer hover:opacity-80 transition-all duration-200 p-1 rounded-md hover:bg-white/10"
-                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              >
-                {isDark ? (
-                  // Sun icon for dark mode (click to switch to light)
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="12" r="4" fill="white"/>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-                  </svg>
-                ) : (
-                  // Moon icon for light mode (click to switch to dark)
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="white" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                )}
-              </button>
-            )}
-
             {/* Clock */}
             <span
               className="text-white text-sm font-medium select-none ml-1 cursor-pointer hover:opacity-80 transition-opacity duration-150"

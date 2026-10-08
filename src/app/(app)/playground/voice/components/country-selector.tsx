@@ -47,16 +47,16 @@ export function CountrySelector({
           className={cn(
             "flex items-center gap-2 px-3 h-full min-w-[88px]",
             "text-left",
-            "border-r border-white/[0.06]",
+            "border-r border-border",
             "transition-colors duration-150",
-            "hover:bg-white/[0.02]",
+            "hover:bg-secondary/60",
             "focus:outline-none",
             "disabled:opacity-40 disabled:cursor-not-allowed",
             className
           )}
         >
           {/* Country Code Badge */}
-          <span className="flex items-center justify-center w-7 h-5 rounded bg-white/[0.06] text-[10px] font-semibold tracking-wider text-text-primary/80">
+          <span className="flex items-center justify-center w-7 h-5 rounded bg-secondary text-[10px] font-semibold tracking-wider text-text-primary/80">
             {selectedCountry?.code}
           </span>
 
@@ -78,14 +78,14 @@ export function CountrySelector({
       <PopoverContent
         className={cn(
           "w-[280px] p-0",
-          "bg-[#151518] border-white/[0.08]",
-          "shadow-[0_16px_70px_-12px_rgba(0,0,0,0.8)]"
+          "bg-popover border-border",
+          "shadow-card"
         )}
         align="start"
         sideOffset={8}
       >
         <Command className="bg-transparent">
-          <div className="border-b border-white/[0.06]">
+          <div className="border-b border-border">
             <CommandInput
               placeholder="Search countries..."
               className="h-11 text-[13px] placeholder:text-text-muted/50"
@@ -108,12 +108,12 @@ export function CountrySelector({
                     "flex items-center gap-3 px-3 py-2.5 mx-1 rounded-md",
                     "cursor-pointer",
                     "transition-colors duration-100",
-                    "aria-selected:bg-white/[0.06]",
+                    "aria-selected:bg-secondary",
                     value === country.code && "bg-primary/10"
                   )}
                 >
                   {/* Country Code Badge */}
-                  <span className="flex items-center justify-center w-8 h-5 rounded bg-white/[0.08] text-[10px] font-semibold tracking-wider text-text-primary/70">
+                  <span className="flex items-center justify-center w-8 h-5 rounded bg-secondary text-[10px] font-semibold tracking-wider text-text-primary/70">
                     {country.code}
                   </span>
 
