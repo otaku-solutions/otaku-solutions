@@ -15,7 +15,8 @@ export function LazyLoopVideo({
   className,
 }: {
   sources: Source[];
-  poster: string;
+  /** Optional: leave out when a picture already sits behind the video. */
+  poster?: string;
   className?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ButtonLink } from "./button";
+import { LazyLoopVideo } from "./lazy-loop-video";
 import { BOOK_CALL_URL } from "./nav-data";
 
 /** Closing call to action on every page (Figma "Close · path to the gate" 321:7095). */
@@ -9,13 +10,22 @@ export function SiteClose({ callNote = true }: { callNote?: boolean }) {
       aria-labelledby="close-heading"
       className="bg-navy text-cream relative isolate overflow-hidden px-6 pt-16 pb-[230px] sm:px-[84px] sm:pt-20 sm:pb-[200px] lg:min-h-[760px] lg:pt-[110px]"
     >
-      {/* Mountain lake at dusk (still for now; the looping video version follows). */}
+      {/* Mountain lake at dusk: the waterfall pours, ripples cross the lake, still camera.
+          Poster first; the loop only downloads when the section is near. On phones both
+          lean right so the waterfall stays in frame. */}
       <Image
         src="/site/close-lake-poster.jpg"
         alt=""
         fill
         sizes="100vw"
-        className="-z-20 object-cover"
+        className="-z-20 object-cover object-[90%_50%] sm:object-center"
+      />
+      <LazyLoopVideo
+        sources={[
+          { src: "/site/close-lake-phone.mp4", media: "(max-width: 639px)" },
+          { src: "/site/close-lake-desktop.mp4" },
+        ]}
+        className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
       />
       {/* Readability: a soft pool of shade behind the centered copy, fading out below */}
       <div
