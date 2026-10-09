@@ -7,24 +7,25 @@ export function SiteClose({ callNote = true }: { callNote?: boolean }) {
   return (
     <section
       aria-labelledby="close-heading"
-      className="relative isolate overflow-hidden bg-navy px-6 pt-16 pb-[230px] text-cream sm:px-[84px] sm:pt-20 sm:pb-[200px] lg:min-h-[760px] lg:pt-[110px]"
+      className="bg-navy text-cream relative isolate overflow-hidden px-6 pt-16 pb-[230px] sm:px-[84px] sm:pt-20 sm:pb-[200px] lg:min-h-[760px] lg:pt-[110px]"
     >
+      {/* Mountain lake at dusk (still for now; the looping video version follows). */}
       <Image
-        src="/site/close-scene.png"
+        src="/site/close-lake-poster.jpg"
         alt=""
         fill
         sizes="100vw"
-        className="-z-10 object-cover"
+        className="-z-20 object-cover"
       />
-      {/* Phone: soft shade so the call note reads over the clouds */}
+      {/* Readability: a soft pool of shade behind the centered copy, fading out below */}
       <div
         aria-hidden
-        className="absolute inset-x-0 top-[384px] -z-10 h-[236px] bg-gradient-to-b from-[rgb(23_26_56/0)] via-[rgb(23_26_56/0.55)] to-[rgb(23_26_56/0)] sm:hidden"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_55%_at_50%_30%,rgb(20_22_48/0.5)_0%,rgb(20_22_48/0.28)_55%,rgb(20_22_48/0)_100%),linear-gradient(180deg,rgb(20_22_48/0.3)_0%,rgb(20_22_48/0)_55%)] sm:bg-[radial-gradient(ellipse_48%_52%_at_50%_30%,rgb(20_22_48/0.5)_0%,rgb(20_22_48/0.28)_55%,rgb(20_22_48/0)_100%),linear-gradient(180deg,rgb(20_22_48/0.3)_0%,rgb(20_22_48/0)_55%)]"
       />
-      <div className="mx-auto flex max-w-[760px] flex-col items-center gap-5 text-center">
+      <div className="mx-auto flex max-w-[760px] flex-col items-center gap-5 text-center [text-shadow:0_2px_18px_rgb(14_16_38/0.55)]">
         <h2
           id="close-heading"
-          className="text-[38px] leading-[1.05] sm:text-[50px] lg:text-display-l"
+          className="lg:text-display-l text-[38px] leading-[1.05] sm:text-[50px]"
         >
           What’s eating <br className="sm:hidden" />
           your <em className="italic">week</em>?
@@ -33,7 +34,7 @@ export function SiteClose({ callNote = true }: { callNote?: boolean }) {
           Bring the process that is costing you the most time. We will tell you whether to learn it,
           scope it, or hand it over.
         </p>
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-3.5">
+        <div className="flex w-full flex-col gap-3 [text-shadow:none] sm:w-auto sm:flex-row sm:gap-3.5">
           <ButtonLink href={BOOK_CALL_URL} external variant="onDarkSolid">
             Book a free call →
           </ButtonLink>
@@ -42,7 +43,7 @@ export function SiteClose({ callNote = true }: { callNote?: boolean }) {
           </ButtonLink>
         </div>
         {callNote && (
-          <p className="text-body-xs opacity-80">
+          <p className="text-body-xs font-semibold opacity-95 [text-shadow:0_1px_3px_rgb(14_16_38/0.7),0_1px_10px_rgb(14_16_38/0.6)]">
             Free, 20–30 minutes. We look at what you need and scope it together.
           </p>
         )}
