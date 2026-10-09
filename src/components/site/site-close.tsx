@@ -8,7 +8,7 @@ export function SiteClose({ callNote = true }: { callNote?: boolean }) {
   return (
     <section
       aria-labelledby="close-heading"
-      className="bg-navy text-cream relative isolate overflow-hidden px-6 pt-16 pb-[230px] sm:px-[84px] sm:pt-20 sm:pb-[200px] lg:min-h-[760px] lg:pt-[110px]"
+      className="bg-navy text-cream relative isolate flex min-h-[640px] flex-col justify-center overflow-hidden px-6 py-20 sm:min-h-[680px] sm:px-[84px] lg:min-h-[760px] lg:py-24"
     >
       {/* Mountain lake at dusk: the waterfall pours, ripples cross the lake, still camera.
           Poster first; the loop only downloads when the section is near. On phones both
@@ -27,10 +27,10 @@ export function SiteClose({ callNote = true }: { callNote?: boolean }) {
         ]}
         className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
       />
-      {/* Readability: a soft pool of shade behind the centered copy, fading out below */}
+      {/* Readability: a soft pool of shade behind the copy, which sits in the middle */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_55%_at_50%_30%,rgb(20_22_48/0.5)_0%,rgb(20_22_48/0.28)_55%,rgb(20_22_48/0)_100%),linear-gradient(180deg,rgb(20_22_48/0.3)_0%,rgb(20_22_48/0)_55%)] sm:bg-[radial-gradient(ellipse_48%_52%_at_50%_30%,rgb(20_22_48/0.5)_0%,rgb(20_22_48/0.28)_55%,rgb(20_22_48/0)_100%),linear-gradient(180deg,rgb(20_22_48/0.3)_0%,rgb(20_22_48/0)_55%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_45%_at_50%_50%,rgb(20_22_48/0.5)_0%,rgb(20_22_48/0.28)_55%,rgb(20_22_48/0)_100%),linear-gradient(180deg,rgb(20_22_48/0.2)_0%,rgb(20_22_48/0)_40%,rgb(20_22_48/0)_70%,rgb(20_22_48/0.2)_100%)] sm:bg-[radial-gradient(ellipse_48%_45%_at_50%_50%,rgb(20_22_48/0.5)_0%,rgb(20_22_48/0.28)_55%,rgb(20_22_48/0)_100%),linear-gradient(180deg,rgb(20_22_48/0.2)_0%,rgb(20_22_48/0)_40%,rgb(20_22_48/0)_70%,rgb(20_22_48/0.2)_100%)]"
       />
       <div className="mx-auto flex max-w-[760px] flex-col items-center gap-5 text-center [text-shadow:0_2px_18px_rgb(14_16_38/0.55)]">
         <h2
