@@ -29,9 +29,9 @@ const categoryColors = {
 
 const statusColors = {
   idle: "",
-  running: "ring-2 ring-primary ring-offset-2 ring-offset-[#0a0a0f]",
-  completed: "ring-2 ring-success ring-offset-2 ring-offset-[#0a0a0f]",
-  error: "ring-2 ring-destructive ring-offset-2 ring-offset-[#0a0a0f]",
+  running: "ring-2 ring-primary ring-offset-2 ring-offset-background",
+  completed: "ring-2 ring-success ring-offset-2 ring-offset-background",
+  error: "ring-2 ring-destructive ring-offset-2 ring-offset-background",
 };
 
 function CustomNodeComponent({ data, selected }: CustomNodeComponentProps) {

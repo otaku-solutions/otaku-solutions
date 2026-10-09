@@ -66,7 +66,7 @@ export function ControlBar({
       className={cn(
         "flex items-center gap-2 p-2",
         isLiveKit
-          ? "rounded-[31px] bg-[#1a1a1a] border border-[#2a2a2a]"
+          ? "rounded-[31px] bg-surface border border-border"
           : "rounded-lg bg-surface border border-border",
         className
       )}
@@ -92,8 +92,8 @@ export function ControlBar({
             "transition-colors",
             isLiveKit && "rounded-full h-10 w-10",
             isScreenSharing
-              ? "bg-[#22d3ee]/20 text-[#22d3ee] hover:bg-[#22d3ee]/30 data-[state=on]:bg-[#22d3ee]/20"
-              : "text-text-secondary hover:text-text-primary hover:bg-white/10"
+              ? "bg-accent/10 text-accent hover:bg-accent/15 data-[state=on]:bg-accent/10"
+              : "text-text-secondary hover:text-text-primary hover:bg-secondary"
           )}
         >
           {isScreenSharing ? (
@@ -114,8 +114,8 @@ export function ControlBar({
             "transition-colors",
             isLiveKit && "rounded-full h-10 w-10",
             isChatOpen
-              ? "bg-[#22d3ee]/20 text-[#22d3ee] hover:bg-[#22d3ee]/30 data-[state=on]:bg-[#22d3ee]/20"
-              : "text-text-secondary hover:text-text-primary hover:bg-white/10"
+              ? "bg-accent/10 text-accent hover:bg-accent/15 data-[state=on]:bg-accent/10"
+              : "text-text-secondary hover:text-text-primary hover:bg-secondary"
           )}
         >
           <MessageSquare className="h-5 w-5" />

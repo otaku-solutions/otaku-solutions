@@ -252,7 +252,7 @@ export function PhoneCallForm({
           "w-full max-w-[360px]",
           "rounded-xl",
           "bg-gradient-to-b from-white/[0.03] to-transparent",
-          "border border-white/[0.06]",
+          "border border-border",
           "p-6",
           "space-y-5"
         )}
@@ -354,7 +354,7 @@ export function PhoneCallForm({
 
         {/* Provider Badge */}
         <div className="pt-2 flex justify-center">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.06]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary border border-border">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/60" />
             <span className="text-[10px] font-medium tracking-wider uppercase text-text-muted/60">
               {provider === "vapi" ? "VAPI Telephony" : "LiveKit SIP"}

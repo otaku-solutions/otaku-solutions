@@ -98,7 +98,7 @@ export function TrackControl({
     <div
       className={cn(
         "flex items-center",
-        isLiveKit && "rounded-full bg-[#2a2a2a]",
+        isLiveKit && "rounded-full bg-secondary",
         className
       )}
     >
@@ -112,7 +112,7 @@ export function TrackControl({
           "transition-colors",
           isLiveKit && "rounded-full h-10 w-10",
           !isEnabled && "bg-red-500/20 text-red-500 hover:bg-red-500/30",
-          isEnabled && "text-text-secondary hover:text-text-primary hover:bg-white/10"
+          isEnabled && "text-text-secondary hover:text-text-primary hover:bg-secondary"
         )}
         aria-label={`${isEnabled ? "Disable" : "Enable"} ${source}`}
       >
@@ -129,7 +129,7 @@ export function TrackControl({
               className={cn(
                 "h-8 w-6 p-0",
                 isLiveKit && "rounded-full",
-                "text-text-secondary hover:text-text-primary hover:bg-white/10"
+                "text-text-secondary hover:text-text-primary hover:bg-secondary"
               )}
               aria-label={`Select ${source} device`}
             >
@@ -138,7 +138,7 @@ export function TrackControl({
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="start"
-            className="w-64 bg-[#1a1a1a] border-[#2a2a2a]"
+            className="w-64"
           >
             {devices.map((device) => (
               <DropdownMenuItem
@@ -148,7 +148,7 @@ export function TrackControl({
               >
                 <span className="truncate">{device.label || `Device ${device.deviceId.slice(0, 8)}`}</span>
                 {device.deviceId === activeDeviceId && (
-                  <Check className="h-4 w-4 text-[#22d3ee]" />
+                  <Check className="h-4 w-4 text-accent" />
                 )}
               </DropdownMenuItem>
             ))}

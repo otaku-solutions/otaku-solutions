@@ -65,11 +65,11 @@ function MessageBubble({ message }: { message: TranscriptMessage }) {
       <div
         className={cn(
           "flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full",
-          isAgent ? "bg-[#22d3ee]/20" : "bg-primary/20"
+          isAgent ? "bg-accent/10" : "bg-primary/20"
         )}
       >
         {isAgent ? (
-          <Bot className="h-4 w-4 text-[#22d3ee]" />
+          <Bot className="h-4 w-4 text-accent" />
         ) : (
           <User className="h-4 w-4 text-primary" />
         )}
@@ -80,7 +80,7 @@ function MessageBubble({ message }: { message: TranscriptMessage }) {
         className={cn(
           "max-w-[80%] rounded-2xl px-4 py-2",
           isAgent
-            ? "bg-[#22d3ee]/10 text-text-primary rounded-tl-sm"
+            ? "bg-accent/10 text-text-primary rounded-tl-sm"
             : "bg-primary/10 text-text-primary rounded-tr-sm"
         )}
       >
