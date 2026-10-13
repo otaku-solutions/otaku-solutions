@@ -92,7 +92,7 @@ export default function MembershipPage() {
         />
         <ProgramCards title="The four programs in the library" />
         <EnrolmentNote
-          eyebrow="FOR INDIVIDUALS · LIVE COHORT · STARTS THU, OCT 8"
+          eyebrow="FOR INDIVIDUALS · LIVE COHORT · STARTS THU, NOV 5"
           text="The cohort is live, time-boxed and instructor-led: five weeks building your first app or tool with your favorite AI coding agent. A cohort pass includes 3 months of Membership. The annual Membership includes the cohort."
           link={{ href: "/cohort", label: "See the cohort →" }}
         />
