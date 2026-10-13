@@ -3,6 +3,9 @@
 
 export const BOOK_CALL_URL = "https://book.otakusolutions.io";
 
+// Custom form on otaku-booking for buying a block of hours.
+export const BUY_HOURS_URL = "https://book.otakusolutions.io/book";
+
 // External destinations that aren't in the Figma file yet.
 export const EXTERNAL = {
   liveWorkshops: "#",
