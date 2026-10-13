@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BOOK_CALL_URL, EXTERNAL } from "./nav-data";
+import { BOOK_CALL_URL, BUY_HOURS_URL, EXTERNAL } from "./nav-data";
 
 type FooterLink = { label: string; href: string; external?: boolean };
 
@@ -9,6 +9,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
     links: [
       { label: "Services", href: "/services" },
       { label: "Retainer", href: "/retainer" },
+      { label: "Buy hours", href: BUY_HOURS_URL, external: true },
     ],
   },
   {
