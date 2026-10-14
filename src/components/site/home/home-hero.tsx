@@ -88,7 +88,7 @@ export function HomeHero() {
             </ButtonLink>
           </div>
           <p className="text-body-xs font-semibold opacity-95 [text-shadow:0_1px_3px_rgb(14_16_38/0.7),0_1px_10px_rgb(14_16_38/0.6)]">
-            Free, 20–30 minutes. We look at what you need and scope it together.
+            Free, 30 minutes. We look at what you need and scope it together.
           </p>
         </div>
       </div>

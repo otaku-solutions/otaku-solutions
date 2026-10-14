@@ -20,7 +20,7 @@ const SECTIONS: [string, string[]][] = [
     [
       link("Services", "/services", "Buy a block of hours and use it for any mix of AI education, consulting and development."),
       link("Retainer", "/retainer", "A flat monthly fee for unlimited automation requests, one active at a time. Pause any month."),
-      link("Book a free call", "/book", "A free 20–30 minute call about the process costing you the most time."),
+      link("Book a free call", "/book", "A free 30-minute call about the process costing you the most time."),
     ],
   ],
   [

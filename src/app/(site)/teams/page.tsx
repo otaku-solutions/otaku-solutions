@@ -244,7 +244,7 @@ export default function TeamsPage() {
           href={BOOK_CALL_URL}
           eyebrow="INTERESTED?"
           title="Book a free call"
-          body="Free, 20–30 minutes. We look at your team and scope it together."
+          body="Free, 30 minutes. We look at your team and scope it together."
           secondary={[
             { href: "/membership", label: "Just you? See the Membership →" },
             { href: "#programs", label: "Want a focused track? See the programs →" },
