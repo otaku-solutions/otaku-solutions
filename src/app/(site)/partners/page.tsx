@@ -152,7 +152,6 @@ export default function PartnersPage() {
         <PageTurn
           tone="lilac"
           href={PARTNERSHIP_CALL_URL}
-          external
           eyebrow="STRATEGIC PARTNERS"
           title="Talk to us about a deeper partnership"
           body="Referrals, co-selling, white-label delivery, subcontracting or recurring implementation work. Strategic partnerships aren’t on the standard rates: we agree terms that work for both sides. Start with a free call."
@@ -225,7 +224,6 @@ export default function PartnersPage() {
           secondary={{
             href: PARTNERSHIP_CALL_URL,
             label: "Exploring a strategic partnership? Book a partnership call →",
-            external: true,
           }}
         />
       </main>

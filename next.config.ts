@@ -28,12 +28,6 @@ const nextConfig: NextConfig = {
       { source: '/resources', destination: '/resources/tutorials', permanent: true },
       // The old dashboard is removed
       { source: '/dashboard', destination: '/', permanent: true },
-      // The free call is booked in FluentBooking on the hub ("Free call", 30 minutes)
-      {
-        source: '/book',
-        destination: 'https://hub.otakusolutions.io/?fluent-booking=calendar&host=otaku-solutions&event=free-call',
-        permanent: false,
-      },
     ];
   },
   // Enable experimental features for server actions
