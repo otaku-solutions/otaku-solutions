@@ -1,10 +1,19 @@
 import Image from "next/image";
 import { ButtonLink } from "./button";
 import { LazyLoopVideo } from "./lazy-loop-video";
-import { BOOK_CALL_URL } from "./nav-data";
+import { BOOK_CALL_URL, PAID_CALL_URL } from "./nav-data";
 
-/** Closing call to action on every page (Figma "Close · path to the gate" 321:7095). */
-export function SiteClose({ callNote = true }: { callNote?: boolean }) {
+/**
+ * Closing call to action on every page (Figma "Close · path to the gate" 321:7095).
+ * `paidCall` (Services) books through the paid checkout instead of the free call.
+ */
+export function SiteClose({
+  callNote = true,
+  paidCall = false,
+}: {
+  callNote?: boolean;
+  paidCall?: boolean;
+}) {
   return (
     <section
       aria-labelledby="close-heading"
@@ -45,14 +54,20 @@ export function SiteClose({ callNote = true }: { callNote?: boolean }) {
           scope it, or hand it over.
         </p>
         <div className="flex w-full flex-col gap-3 [text-shadow:none] sm:w-auto sm:flex-row sm:gap-3.5">
-          <ButtonLink href={BOOK_CALL_URL} external variant="onDarkSolid">
-            Book a free call →
-          </ButtonLink>
+          {paidCall ? (
+            <ButtonLink href={PAID_CALL_URL} external variant="onDarkSolid">
+              Book a call →
+            </ButtonLink>
+          ) : (
+            <ButtonLink href={BOOK_CALL_URL} variant="onDarkSolid">
+              Book a free call →
+            </ButtonLink>
+          )}
           <ButtonLink href="/#programs" variant="onDarkOutline">
             See programs →
           </ButtonLink>
         </div>
-        {callNote && (
+        {callNote && !paidCall && (
           <p className="text-body-xs font-semibold opacity-95 [text-shadow:0_1px_3px_rgb(14_16_38/0.7),0_1px_10px_rgb(14_16_38/0.6)]">
             Free, 20–30 minutes. We look at what you need and scope it together.
           </p>

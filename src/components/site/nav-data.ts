@@ -1,7 +1,11 @@
 // Site navigation, as designed in Figma (Menus and parts → Nav dropdowns,
 // Mobile menu 315:7037). Hrefs follow the approved routes in the build spec.
 
-export const BOOK_CALL_URL = "https://book.otakusolutions.io";
+// The free call: the site's own /book page with the Cal.com calendar.
+export const BOOK_CALL_URL = "/book";
+
+// The paid booking checkout on otaku-booking. Only the Services page books through it.
+export const PAID_CALL_URL = "https://book.otakusolutions.io";
 
 // Custom form on otaku-booking for buying a block of hours.
 export const BUY_HOURS_URL = "https://book.otakusolutions.io/book";

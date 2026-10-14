@@ -202,7 +202,7 @@ export default function TeamsPage() {
                   label: "Price",
                   cells: [
                     { text: "From $99 a month" },
-                    { text: "Book a free call", href: BOOK_CALL_URL, external: true },
+                    { text: "Book a free call", href: BOOK_CALL_URL },
                   ],
                 },
               ],
@@ -242,7 +242,6 @@ export default function TeamsPage() {
         />
         <PageTurn
           href={BOOK_CALL_URL}
-          external
           eyebrow="INTERESTED?"
           title="Book a free call"
           body="Free, 20–30 minutes. We look at your team and scope it together."
