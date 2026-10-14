@@ -5,6 +5,10 @@
 // (next.config.ts), so every button shares one link.
 export const BOOK_CALL_URL = "/book";
 
+// Free FluentBooking call for partnerships, community groups and government offices.
+export const PARTNERSHIP_CALL_URL =
+  "https://hub.otakusolutions.io/?fluent-booking=calendar&host=otaku-solutions&event=partnerships";
+
 // The paid booking checkout on otaku-booking. Only the Services page books through it.
 export const PAID_CALL_URL = "https://book.otakusolutions.io";
 
