@@ -68,14 +68,12 @@ export function ProgramQuestions({
                 >
                   <p className="text-body-m">
                     {item.bookCall ? (
-                      <a
+                      <Link
                         href={BOOK_CALL_URL}
-                        target="_blank"
-                        rel="noopener"
                         className="hover:text-rust underline underline-offset-2"
                       >
                         {item.a}
-                      </a>
+                      </Link>
                     ) : (
                       item.a
                     )}

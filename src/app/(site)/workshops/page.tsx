@@ -107,7 +107,6 @@ export default function WorkshopsPage() {
         />
         <PageTurn
           href={BOOK_CALL_URL}
-          external
           eyebrow="INTERESTED?"
           title="Book a free call"
           body="Free, 20–30 minutes. Tell us about your team and we will scope the workshop together."

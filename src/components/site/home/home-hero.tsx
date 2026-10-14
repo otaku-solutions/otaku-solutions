@@ -78,7 +78,6 @@ export function HomeHero() {
           <div className="flex w-full flex-col gap-2.5 [text-shadow:none] sm:w-auto sm:flex-row sm:gap-4">
             <ButtonLink
               href={BOOK_CALL_URL}
-              external
               variant="onDarkSolid"
               className="bg-rust hover:bg-burnt-orange"
             >

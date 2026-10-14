@@ -1,11 +1,54 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ABOUT, BOOK_CALL_URL, NAV_GROUPS, PARTNERS, type NavItem } from "./nav-data";
+import {
+  ABOUT,
+  BOOK_CALL_URL,
+  NAV_GROUPS,
+  PAID_CALL_URL,
+  PARTNERS,
+  type NavItem,
+} from "./nav-data";
 
 type Tone = "ink" | "cream";
+
+/**
+ * Book-a-call button: the free call everywhere, except on Services, where it books
+ * through the paid checkout and drops "free" from its label.
+ */
+function BookCallLink({
+  className,
+  label,
+  paidLabel = "Book a call",
+  onClick,
+}: {
+  className: string;
+  label: string;
+  paidLabel?: string;
+  onClick?: () => void;
+}) {
+  if (usePathname() === "/services") {
+    return (
+      <a
+        href={PAID_CALL_URL}
+        target="_blank"
+        rel="noopener"
+        className={className}
+        onClick={onClick}
+      >
+        {paidLabel}
+      </a>
+    );
+  }
+  return (
+    <Link href={BOOK_CALL_URL} className={className} onClick={onClick}>
+      {label}
+    </Link>
+  );
+}
 
 /**
  * Site header (Figma "Nav" 321:7049 + "Mobile menu" 315:7037).
@@ -140,18 +183,14 @@ function DesktopNav({ onDark }: { onDark: boolean }) {
           {l.label}
         </Link>
       ))}
-      <a
-        href={BOOK_CALL_URL}
-        target="_blank"
-        rel="noopener"
+      <BookCallLink
+        label="Book a free call"
         className={`rounded-button text-label border-[1.5px] px-[22px] py-3 font-bold transition duration-150 ease-out ${
           onDark
             ? "border-cream text-cream hover:bg-cream hover:text-ink"
             : "border-rust text-rust hover:bg-rust hover:text-cream"
         }`}
-      >
-        Book a free call
-      </a>
+      />
     </nav>
   );
 }
@@ -223,16 +262,12 @@ function CompactActions({
 }) {
   return (
     <div className={`flex items-center gap-2 ${className}`}>
-      <a
-        href={BOOK_CALL_URL}
-        target="_blank"
-        rel="noopener"
+      <BookCallLink
+        label="Book a call"
         className={`rounded-button text-label-xs flex items-center border-[1.5px] p-3 font-bold whitespace-nowrap ${
           phone ? "min-h-10" : "min-h-12"
         } ${onDark ? "border-cream text-cream" : "border-rust text-rust"}`}
-      >
-        Book a call
-      </a>
+      />
       <button
         type="button"
         onClick={onMenu}
@@ -253,6 +288,7 @@ function CompactActions({
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const onServices = usePathname() === "/services";
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -349,15 +385,15 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       </nav>
 
       <div className="flex-1" />
-      <a
-        href={BOOK_CALL_URL}
-        target="_blank"
-        rel="noopener"
+      <BookCallLink
+        label="Book a free call →"
+        paidLabel="Book a call →"
+        onClick={onClose}
         className="rounded-button bg-rust text-label-m text-cream mt-8 flex min-h-[52px] w-full items-center justify-center py-3.5 font-bold"
-      >
-        Book a free call →
-      </a>
-      <p className="text-body-xs text-muted mt-2.5 text-center">Free, 20–30 minutes.</p>
+      />
+      {!onServices && (
+        <p className="text-body-xs text-muted mt-2.5 text-center">Free, 20–30 minutes.</p>
+      )}
     </div>,
     document.body
   );
