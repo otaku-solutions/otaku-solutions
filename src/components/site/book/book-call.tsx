@@ -3,12 +3,26 @@
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect, useState } from "react";
 
-const CAL_LINK = "tylanmiller/30min";
+// Free Cal.com events. "Discover Automation & AI Opportunities" (25 min) for the work
+// options; "Quick Chat" (60 min) for anything that isn't about buying work.
+const DISCOVERY_CALL = { calLink: "tylanmiller/solutions", length: "25 minutes" };
+const QUICK_CHAT = { calLink: "tylanmiller/quick-chat", length: "up to an hour" };
 
 const OPTIONS = [
-  { key: "learn", title: "Learn it", body: "Training for you or your team." },
-  { key: "scope", title: "Scope it", body: "Find what to automate first, and plan it." },
-  { key: "build", title: "Hand it over", body: "Get it built for you." },
+  { key: "learn", title: "Learn it", body: "Training for you or your team.", ...DISCOVERY_CALL },
+  {
+    key: "scope",
+    title: "Scope it",
+    body: "Find what to automate first, and plan it.",
+    ...DISCOVERY_CALL,
+  },
+  { key: "build", title: "Hand it over", body: "Get it built for you.", ...DISCOVERY_CALL },
+  {
+    key: "talk",
+    title: "Just talk",
+    body: "Partnerships, community, or something else.",
+    ...QUICK_CHAT,
+  },
 ] as const;
 
 type Choice = (typeof OPTIONS)[number];
@@ -46,12 +60,14 @@ export function BookCall() {
           scope it, or hand it over.
         </p>
         <p className="text-meta text-muted font-medium">
-          Free, 20–30 minutes. We look at what you need and scope it together.
+          {choice.key === "talk"
+            ? `Free, ${choice.length}. Tell us what you'd like to talk about.`
+            : `Free, ${choice.length}. We look at what you need and scope it together.`}
         </p>
 
         <fieldset className="flex w-full flex-col gap-2.5 pt-2">
           <legend className={`${EYEBROW} mb-2.5`}>WHAT DO YOU WANT TO DO?</legend>
-          <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col">
+          <div className="flex flex-col gap-2.5 sm:grid sm:grid-cols-2 lg:flex lg:flex-col">
             {OPTIONS.map((o) => {
               const on = o.key === choice.key;
               return (
@@ -83,7 +99,7 @@ export function BookCall() {
           // A new choice reloads the calendar with the matching note
           key={choice.key}
           namespace="free-call"
-          calLink={CAL_LINK}
+          calLink={choice.calLink}
           style={{ width: "100%", height: "100%", overflow: "auto" }}
           config={{
             layout: "month_view",
@@ -98,7 +114,7 @@ export function BookCall() {
         <ol className="text-body-s list-decimal pl-5">
           <li>Pick a time that suits you.</li>
           <li>You get a confirmation email with the call link.</li>
-          <li>We talk for 20–30 minutes and agree the next step.</li>
+          <li>We talk, and agree the next step.</li>
         </ol>
       </div>
     </div>
