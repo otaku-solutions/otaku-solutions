@@ -17,7 +17,6 @@ const PAGES = [
   "/free",
   "/about",
   "/partners",
-  "/book",
   "/programs/ai-education",
   "/programs/ai-cowork",
   "/programs/ai-automation",
