@@ -253,6 +253,10 @@ export default function MembershipPage() {
               a: "Monthly, quarterly, every 6 months or yearly. The longer the plan, the lower the monthly rate.",
             },
             {
+              q: "Can my company pay for it?",
+              a: "Often, yes. Many companies have a training or learning budget that covers this. You get a receipt when you pay, which you can hand in to get reimbursed.",
+            },
+            {
               q: "What level do I need to start?",
               a: "None. You can start without ever having built software.",
             },

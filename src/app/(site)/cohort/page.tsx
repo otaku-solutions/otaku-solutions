@@ -195,7 +195,7 @@ export default function CohortPage() {
             },
             {
               q: "Can my company pay for it?",
-              a: "Yes. You get a receipt when you pay, which you can hand to your company.",
+              a: "Often, yes. Many companies have a training or learning budget that covers this. You get a receipt when you pay, which you can hand in to get reimbursed.",
             },
             {
               q: "I’m already a member. Do I pay full price?",
