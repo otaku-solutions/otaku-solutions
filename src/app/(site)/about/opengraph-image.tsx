@@ -1,6 +1,6 @@
 import { shareContentType, shareImage, shareSize } from "@/components/site/og/share-image";
 
-export const alt = "Otaku Solutions | Otaku Solutions";
+export const alt = "About Otaku Solutions | Otaku Solutions";
 export const size = shareSize;
 export const contentType = shareContentType;
 

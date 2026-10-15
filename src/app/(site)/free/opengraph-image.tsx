@@ -8,7 +8,7 @@ export default function Image() {
   return shareImage({
     eyebrow: "FREE",
     title: "Start free",
-    tagline: "See how we teach before you buy anything.",
+    tagline: "Try how we teach before you spend anything.",
     photo: "free.jpg",
   });
 }

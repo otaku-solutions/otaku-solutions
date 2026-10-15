@@ -48,7 +48,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { label: "Book a free call", href: BOOK_CALL_URL },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
-      { label: "Refund policy", href: "/refunds" },
+      { label: "Refund Policy", href: "/refunds" },
     ],
   },
 ];

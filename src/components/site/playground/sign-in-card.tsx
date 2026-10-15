@@ -64,7 +64,7 @@ export function SignInCard() {
         You choose what it can reach (Gmail, Drive, Docs, Search Console, YouTube) and can remove
         access any time in your Google account.{" "}
         <Link href="/privacy" className="underline">
-          Privacy policy
+          Privacy Policy
         </Link>
         .
       </p>

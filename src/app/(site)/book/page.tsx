@@ -6,7 +6,7 @@ import { PhoneBar, SiteHeader } from "@/components/site/site-header";
 export const metadata: Metadata = {
   title: { absolute: "Book a free call | Otaku Solutions" },
   description:
-    "A free 30-minute call about education, consulting or development. Tell us what you need and we will scope it together.",
+    "A free 30-minute call about education, consulting or development. Bring the work that’s eating your week and leave with a plan.",
   alternates: { canonical: "/book" },
 };
 
@@ -23,7 +23,7 @@ export default function BookPage() {
             eyebrow="BOOK A FREE CALL"
             title="What’s eating your week?"
             body="Bring the process that is costing you the most time. Pick education, consulting or development in the form and tell us what you need."
-            note="Free, 30 minutes. We look at what you need and scope it together."
+            note="Free, 30 minutes. Bring the work that’s eating your week and leave with a plan."
           />
         </main>
       </div>

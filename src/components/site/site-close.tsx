@@ -69,7 +69,7 @@ export function SiteClose({
         </div>
         {callNote && !paidCall && (
           <p className="text-body-xs font-semibold opacity-95 [text-shadow:0_1px_3px_rgb(14_16_38/0.7),0_1px_10px_rgb(14_16_38/0.6)]">
-            Free, 30 minutes. We look at what you need and scope it together.
+            Free, 30 minutes. Bring the work that’s eating your week and leave with a plan.
           </p>
         )}
       </div>

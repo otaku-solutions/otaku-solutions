@@ -2,7 +2,7 @@ import { LegalPage } from "@/components/site/legal/legal-page";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Refund policy | Otaku Solutions" },
+  title: { absolute: "Refund Policy | Otaku Solutions" },
   description: "When you can get your money back from Otaku Solutions, and how to ask.",
   alternates: { canonical: "/refunds" },
 };
@@ -13,12 +13,12 @@ const GLANCE = [
   { title: "Company work", body: "Covered by the agreement you sign." },
 ];
 
-/** Figma "Page · Refund policy" — Desktop 429:7387 · Phone 431:11508. */
+/** Figma "Page · Refund Policy" — Desktop 429:7387 · Phone 431:11508. */
 export default function RefundsPage() {
   return (
     <LegalPage
       current="refunds"
-      title="Refund policy"
+      title="Refund Policy"
       intro="When you can get your money back, and how to ask."
       before={
         <ul aria-label="At a glance" className="grid gap-3 sm:grid-cols-3">

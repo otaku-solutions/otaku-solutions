@@ -20,7 +20,7 @@ export function ProgramHero({
   photo,
   motion,
   eyebrow = "PROGRAM · FOR COMPANIES",
-  callNote = "Free, 30 minutes. We look at what you need and scope it together.",
+  callNote = "Free, 30 minutes. Bring the work that’s eating your week and leave with a plan.",
   callNoteInline = false,
   membershipLink = true,
   paidCall = false,

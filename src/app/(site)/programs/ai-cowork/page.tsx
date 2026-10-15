@@ -34,7 +34,7 @@ export default function AiCoworkPage() {
         title="AI Cowork"
         tagline={["You're using it well.", "Now hand it the work."]}
         intro="Connect your assistant to the tools you already use, and hand it the work you do every day."
-        stamps={["5–10 WEEKS", "CLAUDE OR CHATGPT", "BUILT AROUND YOUR DEPARTMENT"]}
+        stamps={["5–10 WEEKS", "CLAUDE OR CHATGPT", "ON YOUR DEPARTMENT’S WORK"]}
         photo="/site/programs/ai-cowork-photo.jpg"
       />
       <main id="main">
@@ -45,7 +45,7 @@ export default function AiCoworkPage() {
               numeral: "I",
               icon: I("hand"),
               title: "Hand it real work",
-              body: "find the tasks worth handing over, and build the skills that do them.",
+              body: "pick the jobs you’d trust it with, then build the skills that handle them.",
               note: "hand it work",
             },
             {
@@ -100,8 +100,8 @@ export default function AiCoworkPage() {
               image: TOUR("department"),
               alt: "Demos and exercises built on your department's real workflows.",
               body: [
-                "Every demo and exercise uses your real workflows.",
-                "Whatever your team does, that is what we practise on.",
+                "We practise on your department’s actual work, never a stock example.",
+                "Bring the reports, inboxes and spreadsheets you deal with every week.",
               ],
             },
             {
@@ -182,7 +182,7 @@ export default function AiCoworkPage() {
             {
               icon: I("briefcase"),
               title: "Your work, not a demo.",
-              body: "Every exercise runs on what you actually do, in the tools you already use.",
+              body: "You practise on your own tasks, in the apps your team already has open.",
             },
             {
               icon: I("share-2"),
@@ -206,7 +206,7 @@ export default function AiCoworkPage() {
             {
               icon: I("faq-briefcase"),
               q: "Will it fit our kind of work?",
-              a: "Yes. Every demo and exercise is built on your department and your real workflows.",
+              a: "Yes. We build the examples from your department’s own tasks, so nothing is hypothetical.",
             },
             {
               icon: I("faq-user"),
@@ -216,7 +216,7 @@ export default function AiCoworkPage() {
             {
               icon: I("faq-calendar-check"),
               q: "How long do we keep access to the course?",
-              a: "12 months. Everyone who finishes also gets an Open Badge certificate they can share on LinkedIn.",
+              a: "12 months. Finish it and you get an Open Badge certificate to add to your LinkedIn profile.",
             },
             {
               icon: I("faq-phone"),

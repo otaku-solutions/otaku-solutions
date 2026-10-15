@@ -53,8 +53,8 @@ export default function MembershipPage() {
             },
             {
               icon: I("scan-search-cream"),
-              title: "Too much noise",
-              body: "Hours of videos and threads to find one thing that works. The library gives you a clear path.",
+              title: "Too many tutorials",
+              body: "Everyone has a hot take and a ten-minute video. The library lays it out in order, so you know what to learn next.",
             },
             {
               icon: I("clock-cream"),
@@ -70,12 +70,12 @@ export default function MembershipPage() {
             {
               icon: I("radio-rust"),
               title: "Live",
-              body: "Real sessions on a set day. You show up, learn, and ask.",
+              body: "Same time every week. Watch something get built, then ask about your own work.",
             },
             {
               icon: I("rotate-cw-rust"),
               title: "Updated every week",
-              body: "A new workshop every week on what changed in AI, so it never goes stale.",
+              body: "Each week covers what actually changed in AI and what it means for your work.",
             },
             {
               icon: I("user-rust"),
@@ -230,8 +230,8 @@ export default function MembershipPage() {
           ]}
         />
         <EnrolmentNote
-          eyebrow="THE SHORT VERSION"
-          text="Free gets you started. The Membership puts you in the room every week."
+          eyebrow="IN ONE LINE"
+          text="Free shows you how we teach. The Membership keeps you building with us every week."
         />
         <ProgramQuestions
           tone="lilac"
@@ -241,7 +241,7 @@ export default function MembershipPage() {
               a: "No. Everything is unlocked from day one. Start with whichever program matches what you want to do.",
             },
             {
-              q: "What’s the difference between the Membership and the team Programs?",
+              q: "Should I join the Membership or get a team Program?",
               a: "Same four programs. The Membership is the same for everyone and self-paced. Team Programs are scoped on a call and weighted to what your company is trying to accomplish.",
             },
             {
@@ -249,8 +249,12 @@ export default function MembershipPage() {
               a: "Yes, with the yearly plan. Otherwise a cohort pass includes 3 months of Membership.",
             },
             {
-              q: "How does billing work?",
+              q: "How can I pay?",
               a: "Monthly, quarterly, every 6 months or yearly. The longer the plan, the lower the monthly rate.",
+            },
+            {
+              q: "Can my company pay for it?",
+              a: "Often, yes. Many companies have a training or learning budget that covers this. You get a receipt when you pay, which you can hand in to get reimbursed.",
             },
             {
               q: "What level do I need to start?",
@@ -262,7 +266,7 @@ export default function MembershipPage() {
             },
             {
               q: "Do I get a certificate?",
-              a: "Yes. An Open Badge certificate for each program you finish, shareable on LinkedIn.",
+              a: "Yes. Finish a program and you get an Open Badge certificate to add to your LinkedIn profile.",
             },
             { q: "What language is it in?", a: "English." },
             {
@@ -279,7 +283,7 @@ export default function MembershipPage() {
               link: { href: "/teams", label: "See Otaku for Teams →" },
             },
             {
-              q: "Is there a refund policy?",
+              q: "Can I get my money back?",
               a: "Yes. A full refund within 14 days of your first payment. After that, cancel any time and you won’t be charged again.",
             },
           ].map((item) => ({ icon: I("message-circle-rust"), ...item }))}

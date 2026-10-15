@@ -2,7 +2,7 @@ import { LegalPage } from "@/components/site/legal/legal-page";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Privacy policy | Otaku Solutions" },
+  title: { absolute: "Privacy Policy | Otaku Solutions" },
   description:
     "What personal information we collect, why we collect it, and what you can do about it.",
   alternates: { canonical: "/privacy" },
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       current="privacy"
-      title="Privacy policy"
+      title="Privacy Policy"
       intro="What personal information we collect, why we collect it, and what you can do about it."
       sections={[
         {
