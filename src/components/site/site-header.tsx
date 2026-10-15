@@ -392,7 +392,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
         className="rounded-button bg-rust text-label-m text-cream mt-8 flex min-h-[52px] w-full items-center justify-center py-3.5 font-bold"
       />
       {!onServices && (
-        <p className="text-body-xs text-muted mt-2.5 text-center">Free, 20–30 minutes.</p>
+        <p className="text-body-xs text-muted mt-2.5 text-center">Free, 30 minutes.</p>
       )}
     </div>,
     document.body

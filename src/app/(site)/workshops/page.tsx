@@ -109,7 +109,7 @@ export default function WorkshopsPage() {
           href={BOOK_CALL_URL}
           eyebrow="INTERESTED?"
           title="Book a free call"
-          body="Free, 20–30 minutes. Tell us about your team and we will scope the workshop together."
+          body="Free, 30 minutes. Tell us about your team and we will scope the workshop together."
           secondary={[
             { href: "/teams", label: "Want training all year? See Otaku for Teams →" },
             { href: "#programs", label: "Want a focused track? See the programs →" },

@@ -332,7 +332,7 @@ export default function ProductionReadyAgentsPage() {
           href={BOOK_CALL_URL}
           eyebrow="INTERESTED?"
           title="Book a free call"
-          body="Free, 20–30 minutes. We look at what you need and scope your program together."
+          body="Free, 30 minutes. We look at what you need and scope your program together."
         />
       </main>
       <SiteClose />

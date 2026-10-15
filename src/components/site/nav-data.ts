@@ -1,8 +1,13 @@
 // Site navigation, as designed in Figma (Menus and parts → Nav dropdowns,
 // Mobile menu 315:7037). Hrefs follow the approved routes in the build spec.
 
-// The free call: the site's own /book page with the Cal.com calendar.
+// The free call. /book embeds the FluentBooking "Free call" event from the hub,
+// so every button shares one link.
 export const BOOK_CALL_URL = "/book";
+
+// Free call for partnerships, community groups and government offices. /book/partnerships
+// embeds the FluentBooking "Partnerships" event.
+export const PARTNERSHIP_CALL_URL = "/book/partnerships";
 
 // The paid booking checkout on otaku-booking. Only the Services page books through it.
 export const PAID_CALL_URL = "https://book.otakusolutions.io";

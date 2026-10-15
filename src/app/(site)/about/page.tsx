@@ -33,7 +33,7 @@ export default function AboutPage() {
         tagline={["Where your systems and agents", "come to life."]}
         intro="Otaku Solutions is an automation and AI agency that educates, consults, and develops internal tools and automated workflows for businesses and organizations."
         stamps={["SINCE 2020", "CAO · CTO"]}
-        callNote="Free, 20–30 minutes."
+        callNote="Free, 30 minutes."
         callNoteInline
         membershipLink={false}
         motion="about"

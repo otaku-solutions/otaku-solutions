@@ -1,5 +1,5 @@
 import { ButtonLink } from "@/components/site/button";
-import { BOOK_CALL_URL, EXTERNAL } from "@/components/site/nav-data";
+import { EXTERNAL, PARTNERSHIP_CALL_URL } from "@/components/site/nav-data";
 import { ProgramHero } from "@/components/site/program/program-hero";
 import { ProgramQuestions } from "@/components/site/program/program-questions";
 import { PageTurn } from "@/components/site/program/program-sections";
@@ -151,7 +151,7 @@ export default function PartnersPage() {
         />
         <PageTurn
           tone="lilac"
-          href={BOOK_CALL_URL}
+          href={PARTNERSHIP_CALL_URL}
           eyebrow="STRATEGIC PARTNERS"
           title="Talk to us about a deeper partnership"
           body="Referrals, co-selling, white-label delivery, subcontracting or recurring implementation work. Strategic partnerships aren’t on the standard rates: we agree terms that work for both sides. Start with a free call."
@@ -222,8 +222,8 @@ export default function PartnersPage() {
           title="Apply to join"
           body="One application for affiliates and partners. We’ll get back to you after we’ve read it."
           secondary={{
-            href: BOOK_CALL_URL,
-            label: "Exploring a strategic partnership? Book a free call →",
+            href: PARTNERSHIP_CALL_URL,
+            label: "Exploring a strategic partnership? Book a partnership call →",
           }}
         />
       </main>
