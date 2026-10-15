@@ -156,7 +156,7 @@ export default function AboutPage() {
           ]}
         />
         <HomeStartFree
-          title="See how we teach before you buy"
+          title="Try a lesson before you spend a dollar"
           intro="Take a free course, join a free live workshop, or watch on YouTube. Then decide."
           wideIntro
         />

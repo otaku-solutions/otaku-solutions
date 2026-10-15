@@ -31,7 +31,7 @@ const CARDS = [
 /** Figma "07 Start free · try before you buy" — 29:381 / 311:254 / 311:683. */
 export function HomeStartFree({
   title = "Start free",
-  intro = "See how we teach before you buy anything, whether you’re a team or learning on your own.",
+  intro = "Try how we teach for free first, whether you’re a team or learning on your own.",
   wideIntro = false,
 }: {
   title?: string;

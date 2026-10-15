@@ -75,13 +75,13 @@ export default function CohortPage() {
               numeral: "II",
               icon: I("layout-dashboard-rust"),
               title: "Learn to build the tools you actually need",
-              body: "The patterns that work for internal tools, dashboards, portals and small apps, and how to spot the ones that match your work.",
+              body: "Internal tools, dashboards, client portals, small apps: what each one is good for, and which one fits the problem in front of you.",
             },
             {
               numeral: "III",
               icon: I("rocket-rust"),
               title: "Ship your first app or tool",
-              body: "At least one real tool from your own work, built end to end and live, yours to keep using after the cohort. And the know-how to build the next one.",
+              body: "A working tool from your own job, live on the web and still yours when the five weeks end. Plus enough practice to build the second one without us.",
             },
           ]}
         />
@@ -158,7 +158,7 @@ export default function CohortPage() {
               title: "Cohort pass",
               price: "$597",
               per: "",
-              note: "One seat in the cohort, plus 3 months of Membership. $297 if you’re already a member, applied automatically at checkout.",
+              note: "Your seat for all five weeks, with 3 months of Membership included. Already a member? It’s $297, applied automatically at checkout.",
             },
             {
               tab: "Annual",
@@ -178,7 +178,7 @@ export default function CohortPage() {
               a: "Plan for about 3–4 hours a week: the live session and office hours, plus an hour or two building your own tool.",
             },
             {
-              q: "What if I miss a live session?",
+              q: "I can’t make one of the live sessions. Now what?",
               a: "Every session is recorded. Watch the recording, then bring your questions to that week’s office hours.",
             },
             {
@@ -186,15 +186,15 @@ export default function CohortPage() {
               a: "None. You can start without ever having built software.",
             },
             {
-              q: "Does the cohort include a course?",
+              q: "Do I get the self-paced lessons too?",
               a: "Yes. The cohort pass includes 3 months of Membership, with the whole self-paced library.",
             },
             {
-              q: "Do I need to bring my own tools and accounts?",
+              q: "What do I need before kickoff?",
               a: "Yes: a paid plan for the tool you pick. Claude Code needs a paid Claude plan, Codex needs a paid ChatGPT plan, and Cursor has its own plans. Bring your own files and data to build with.",
             },
             {
-              q: "Can I expense it through my company?",
+              q: "Can my company pay for it?",
               a: "Yes. You get a receipt when you pay, which you can hand to your company.",
             },
             {
@@ -202,11 +202,11 @@ export default function CohortPage() {
               a: "No. The annual Membership includes the cohort. On any other plan, members pay $297 for the cohort pass instead of $597, and the member price is applied automatically at checkout.",
             },
             {
-              q: "Is there a refund policy?",
+              q: "Can I get my money back?",
               a: "Yes. A full refund any time before the kickoff session. After kickoff there’s no refund, but you can move to the next cohort.",
             },
             {
-              q: "Can my team do this together?",
+              q: "I want my whole team in. Is there an option for that?",
               a: "Yes. Companies get Otaku for Teams, which covers everyone all year, or one of the four Programs, scoped on a call to what the company is trying to accomplish.",
             },
             { q: "What language is it in?", a: "English." },
