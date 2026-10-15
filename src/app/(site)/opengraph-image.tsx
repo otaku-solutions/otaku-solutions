@@ -7,7 +7,7 @@ export const contentType = shareContentType;
 export default function Image() {
   return shareImage({
     eyebrow: "AI TRAINING, CONSULTING AND AUTOMATION",
-    title: "You’re doing work a system should be doing.",
+    title: "Your team’s hours belong on the work only people can do.",
     tagline: "Where your systems and agents come to life.",
     photo: "home.jpg",
     titleSize: 52,

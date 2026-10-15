@@ -63,17 +63,17 @@ export function HomeHero() {
               push the rest of the hero up or down. */}
           <div className="grid">
             <h1 className="text-display-xl [grid-area:1/1]">
-              <RotatingOpener /> doing work a <em className="italic">system</em> should be doing.
+              <RotatingOpener /> hours belong on the work only <em className="italic">people</em>{" "}
+              can do.
             </h1>
             <p aria-hidden className="text-display-xl invisible [grid-area:1/1]">
-              <span className="inline-block">{LONGEST_OPENER}</span> doing work a{" "}
-              <em className="italic">system</em> should be doing.
+              <span className="inline-block">{LONGEST_OPENER}</span> hours belong on the work only{" "}
+              <em className="italic">people</em> can do.
             </p>
           </div>
           <p className="text-body-l max-w-[640px]">
             Otaku Solutions is an automation and AI agency that educates, consults, and develops
-            internal tools and automated workflows so your team spends its hours on the work only
-            people can do.
+            internal tools and automated workflows that take the busywork off your team.
           </p>
           <div className="flex w-full flex-col gap-2.5 [text-shadow:none] sm:w-auto sm:flex-row sm:gap-4">
             <ButtonLink
