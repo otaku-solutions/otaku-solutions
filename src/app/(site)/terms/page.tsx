@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: { absolute: "Terms of service | Otaku Solutions" },
+  title: { absolute: "Terms of Service | Otaku Solutions" },
   description: "The rules for using our website, member portal, programs and services.",
   alternates: { canonical: "/terms" },
 };
@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       current="terms"
-      title="Terms of service"
+      title="Terms of Service"
       intro="The rules for using our website, member portal, programs and services."
       sections={[
         {
@@ -66,7 +66,7 @@ export default function TermsPage() {
               Prices are shown on each offer’s page before you buy. The Membership renews at the end
               of each billing period until you cancel. You can cancel any time and keep access until
               the end of the period you’ve paid for. Refunds follow our{" "}
-              <Link href="/refunds">Refund policy</Link>.
+              <Link href="/refunds">Refund Policy</Link>.
             </p>
           ),
         },

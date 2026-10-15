@@ -17,5 +17,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     title: t?.title ?? "Tutorials",
     tagline: t?.duration,
     titleSize: 60,
+    photo: "tutorials.jpg",
   });
 }
