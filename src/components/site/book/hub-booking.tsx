@@ -1,3 +1,5 @@
+import { HubBookingFrame } from "./hub-booking-frame";
+
 const HUB_EVENT_URL =
   "https://hub.otakusolutions.io/?fluent-booking=calendar&host=otaku-solutions&event=";
 
@@ -24,11 +26,7 @@ export function HubBooking({ event, eyebrow, title, body, note }: Props) {
         <p className="text-body-l">{body}</p>
         <p className="text-meta text-muted font-medium">{note}</p>
       </div>
-      <iframe
-        src={src}
-        title={`${title}: booking calendar`}
-        className="border-rule h-[1400px] w-full rounded-[16px] border bg-white sm:h-[900px]"
-      />
+      <HubBookingFrame src={src} title={`${title}: booking calendar`} />
       <p className="text-meta text-muted">
         Calendar not loading?{" "}
         <a href={src} target="_blank" rel="noopener noreferrer" className="underline">
