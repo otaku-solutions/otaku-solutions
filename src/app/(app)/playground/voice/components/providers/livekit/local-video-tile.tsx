@@ -60,7 +60,7 @@ export function LocalVideoTile({
   return (
     <div
       className={cn(
-        "relative rounded-lg overflow-hidden bg-[#1a1a1a]",
+        "relative rounded-lg overflow-hidden bg-midnight",
         className
       )}
       style={{

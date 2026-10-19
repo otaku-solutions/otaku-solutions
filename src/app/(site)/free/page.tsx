@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Start free | Otaku Solutions" },
   description:
-    "See how we teach before you buy anything: free self-paced courses, live workshops and videos, for teams and for people learning on their own.",
+    "Try how we teach before you spend anything: free self-paced courses, live workshops and videos, for teams and for people learning on their own.",
   alternates: { canonical: "/free" },
 };
 
@@ -28,7 +28,7 @@ export default function FreePage() {
         motion="free"
         eyebrow="FREE"
         title="Start free"
-        tagline="See how we teach before you buy anything."
+        tagline="Try how we teach before you spend anything."
         intro="Whether you’re a team or learning on your own: self-paced courses, live workshops and videos."
         stamps={["SELF-PACED COURSES", "LIVE WORKSHOPS", "YOUTUBE"]}
         membershipLink={false}

@@ -8,6 +8,6 @@ export default function Image() {
   return shareImage({
     eyebrow: "BOOK A FREE CALL",
     title: "What’s eating your week?",
-    tagline: "Free, 20–30 minutes.",
+    tagline: "Free, 30 minutes.",
   });
 }

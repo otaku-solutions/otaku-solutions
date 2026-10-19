@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "../button";
 import { LottiePlay } from "../lottie-play";
-import { BOOK_CALL_URL } from "../nav-data";
+import { BOOK_CALL_URL, PAID_CALL_URL } from "../nav-data";
 import { SiteHeader } from "../site-header";
 
 const STAMP_TILT = ["rotate-[4deg]", "-rotate-2", "rotate-2"];
@@ -20,9 +20,10 @@ export function ProgramHero({
   photo,
   motion,
   eyebrow = "PROGRAM · FOR COMPANIES",
-  callNote = "Free, 20–30 minutes. We look at what you need and scope it together.",
+  callNote = "Free, 30 minutes. Bring the work that’s eating your week and leave with a plan.",
   callNoteInline = false,
   membershipLink = true,
+  paidCall = false,
   cta,
   titleSize = "display",
   stackOnTablet = false,
@@ -42,6 +43,8 @@ export function ProgramHero({
   /** Call note beside the button (Services) instead of under it. */
   callNoteInline?: boolean;
   membershipLink?: boolean;
+  /** Book through the paid checkout instead of the free call (Services). */
+  paidCall?: boolean;
   /** Replaces the free-call button and note (Membership: the waitlist form). */
   cta?: React.ReactNode;
   /** Cohort's long title sits at heading-2 size. */
@@ -87,10 +90,16 @@ export function ProgramHero({
             <div
               className={`flex w-full flex-col items-start gap-2.5 ${callNoteInline ? "sm:flex-row sm:items-center sm:gap-4 lg:whitespace-nowrap" : ""}`}
             >
-              <ButtonLink href={BOOK_CALL_URL} external className="w-full px-6 sm:w-auto">
-                Book a free call →
-              </ButtonLink>
-              <p className="text-body-s">{callNote}</p>
+              {paidCall ? (
+                <ButtonLink href={PAID_CALL_URL} external className="w-full px-6 sm:w-auto">
+                  Book a call →
+                </ButtonLink>
+              ) : (
+                <ButtonLink href={BOOK_CALL_URL} className="w-full px-6 sm:w-auto">
+                  Book a free call →
+                </ButtonLink>
+              )}
+              {callNote && <p className="text-body-s">{callNote}</p>}
             </div>
           )}
           {membershipLink && (

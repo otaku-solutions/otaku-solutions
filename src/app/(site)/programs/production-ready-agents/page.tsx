@@ -318,7 +318,7 @@ export default function ProductionReadyAgentsPage() {
             {
               icon: I("faq-calendar-check"),
               q: "How long do we keep access to the course?",
-              a: "12 months. Everyone who finishes also gets an Open Badge certificate they can share on LinkedIn.",
+              a: "12 months. Finish it and you get an Open Badge certificate to add to your LinkedIn profile.",
             },
             {
               icon: I("faq-phone"),
@@ -330,10 +330,9 @@ export default function ProductionReadyAgentsPage() {
         />
         <PageTurn
           href={BOOK_CALL_URL}
-          external
           eyebrow="INTERESTED?"
           title="Book a free call"
-          body="Free, 20–30 minutes. We look at what you need and scope your program together."
+          body="Free, 30 minutes. Bring the agent you want to build and leave with a plan."
         />
       </main>
       <SiteClose />

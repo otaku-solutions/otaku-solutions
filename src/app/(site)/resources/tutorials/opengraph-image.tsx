@@ -9,5 +9,6 @@ export default function Image() {
     eyebrow: "FREE · TUTORIALS",
     title: "Tutorials",
     tagline: "Step-by-step guides to automation and AI.",
+    photo: "tutorials.jpg",
   });
 }

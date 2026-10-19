@@ -20,7 +20,7 @@ const SECTIONS: [string, string[]][] = [
     [
       link("Services", "/services", "Buy a block of hours and use it for any mix of AI education, consulting and development."),
       link("Retainer", "/retainer", "A flat monthly fee for unlimited automation requests, one active at a time. Pause any month."),
-      link("Book a free call", "/book", "A free 20–30 minute call about the process costing you the most time."),
+      link("Book a free call", "/book", "A free 30-minute call about the process costing you the most time."),
     ],
   ],
   [
@@ -58,9 +58,9 @@ const SECTIONS: [string, string[]][] = [
     [
       link("About", "/about", "Otaku Solutions teaches, consults on and builds AI automation. Led by Tylan Miller, CAO · CTO."),
       link("Partners", "/partners", "Affiliates sell products, partners refer business, strategic partners build business together. By application."),
-      link("Privacy policy", "/privacy"),
-      link("Terms of service", "/terms"),
-      link("Refund policy", "/refunds"),
+      link("Privacy Policy", "/privacy"),
+      link("Terms of Service", "/terms"),
+      link("Refund Policy", "/refunds"),
     ],
   ],
 ];

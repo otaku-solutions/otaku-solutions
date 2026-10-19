@@ -80,11 +80,11 @@ export function getTrackSourceFromName(source: TrackSource): Track.Source {
 
 const variantStyles: Record<ToggleVariant, string> = {
   default:
-    "transition-colors data-[state=on]:bg-transparent data-[state=off]:bg-destructive/20 data-[state=off]:text-destructive hover:bg-white/10",
+    "transition-colors data-[state=on]:bg-transparent data-[state=off]:bg-destructive/20 data-[state=off]:text-destructive hover:bg-secondary",
   outline:
     "transition-colors data-[state=on]:bg-transparent border border-border data-[state=off]:bg-destructive/20 data-[state=off]:text-destructive",
   livekit:
-    "transition-colors data-[state=on]:bg-transparent rounded-full h-10 w-10 data-[state=off]:bg-red-500/20 data-[state=off]:text-red-500 hover:bg-white/10",
+    "transition-colors data-[state=on]:bg-transparent rounded-full h-10 w-10 data-[state=off]:bg-red-500/20 data-[state=off]:text-red-500 hover:bg-secondary",
 };
 
 export const TrackToggle = forwardRef<HTMLButtonElement, TrackToggleProps>(

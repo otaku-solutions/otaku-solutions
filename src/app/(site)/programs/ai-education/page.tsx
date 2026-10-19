@@ -203,7 +203,7 @@ export default function AiEducationPage() {
             {
               icon: I("faq-calendar-check"),
               q: "How long do we keep access to the course?",
-              a: "12 months. Everyone who finishes also gets an Open Badge certificate they can share on LinkedIn.",
+              a: "12 months. Finish it and you get an Open Badge certificate to add to your LinkedIn profile.",
             },
             {
               icon: I("faq-phone"),

@@ -180,7 +180,6 @@ export default function RetainerPage() {
         />
         <PageTurn
           href={BOOK_CALL_URL}
-          external
           eyebrow="INTERESTED?"
           title="Book a free call"
           body="20 to 30 minutes to talk through what you need."

@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SessionProvider } from "@/components/session-provider";
 import { ModeProvider } from "@/contexts/mode-context";
 import { PageBackground } from "@/components/ui/page-background";
+import { dmMono, manrope, newsreader } from "@/components/site/fonts";
 import { ConvexClientProvider } from "./ConvexClientProvider";
 import "./globals.css";
-
-// Self-hosted (src/fonts) so builds never depend on downloading from Google Fonts
-const inter = localFont({
-  variable: "--font-inter",
-  src: "../../fonts/inter-latin-wght-normal.woff2",
-  weight: "100 900",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Otaku Solutions | Educating, Consulting & Building",
@@ -40,15 +32,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} antialiased`}>
+      <body
+        className={`${manrope.variable} ${newsreader.variable} ${dmMono.variable} antialiased`}
+      >
         <ConvexClientProvider>
           <SessionProvider>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="system"
-              enableSystem
-              disableTransitionOnChange
-            >
+            {/* One brand theme everywhere: no dark mode */}
+            <ThemeProvider attribute="class" forcedTheme="light" disableTransitionOnChange>
               <ModeProvider>
                 <PageBackground />
                 {children}

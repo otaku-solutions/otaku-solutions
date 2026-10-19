@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RULE } from "../program/program-sections";
+import { BUY_HOURS_URL } from "../nav-data";
 
 /* Figma "Page · Services" (Desktop 16:146) sections that only the Services page uses. */
 
@@ -98,6 +99,7 @@ export function BlockOfHours({ cards }: { cards: BlockCard[] }) {
       heading="How the block of hours works"
       intro="One rate and one block of hours for all three services. It’s a way to pay, not a bundle: use the hours on whichever service you need."
       cards={cards}
+      action={{ href: BUY_HOURS_URL, label: "Buy hours" }}
       footer={{
         href: "/retainer",
         label: "Ongoing work with no end date? That’s what the Retainer is for. →",
@@ -111,6 +113,7 @@ export function IndexCards({
   heading,
   intro,
   cards,
+  action,
   footer,
   id,
   growToFit = false,
@@ -118,6 +121,8 @@ export function IndexCards({
   heading: string;
   intro: string;
   cards: BlockCard[];
+  /** Primary button under the cards, opening an external page in a new tab. */
+  action?: { href: string; label: string };
   footer?: { href: string; label: string };
   id?: string;
   /** Cards grow past the standard height when their text needs it. */
@@ -154,6 +159,16 @@ export function IndexCards({
             </li>
           ))}
         </ul>
+        {action && (
+          <a
+            href={action.href}
+            target="_blank"
+            rel="noopener"
+            className="rounded-button bg-rust text-label-m text-cream flex min-h-[52px] items-center justify-center px-8 py-3.5 font-bold hover:opacity-90"
+          >
+            {action.label}
+          </a>
+        )}
         {footer && (
           <Link
             href={footer.href}

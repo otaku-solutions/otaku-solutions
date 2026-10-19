@@ -61,7 +61,7 @@ export default function AiAutomationPage() {
               numeral: "III",
               icon: I("map"),
               title: "Know the full range",
-              body: "automations, AI workflows, agents, alerts, applications and internal tools.",
+              body: "from a simple alert to a full internal app, and every workflow and agent in between.",
               note: "the full range",
             },
           ]}
@@ -243,7 +243,7 @@ export default function AiAutomationPage() {
             {
               icon: I("faq-calendar-check"),
               q: "How long do we keep access to the course?",
-              a: "12 months. Everyone who finishes also gets an Open Badge certificate they can share on LinkedIn.",
+              a: "12 months. Finish it and you get an Open Badge certificate to add to your LinkedIn profile.",
             },
             {
               icon: I("faq-phone"),

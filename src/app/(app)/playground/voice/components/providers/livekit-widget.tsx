@@ -150,7 +150,7 @@ export function LiveKitWidget({
         onClick={connect}
         disabled={connectionState === "connecting"}
         size="lg"
-        className="gap-2 bg-white hover:bg-white/90 text-black font-medium"
+        className="gap-2 bg-peach text-ink hover:bg-burnt-orange hover:text-cream font-bold"
       >
         {connectionState === "connecting" ? (
           <>

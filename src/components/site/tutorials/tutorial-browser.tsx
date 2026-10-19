@@ -96,7 +96,7 @@ export function PreferLive({ bookUrl }: { bookUrl: string }) {
           <ButtonLink href="/free" className="w-full sm:w-auto">
             See what’s free →
           </ButtonLink>
-          <ButtonLink href={bookUrl} external variant="secondary" className="w-full sm:w-auto">
+          <ButtonLink href={bookUrl} variant="secondary" className="w-full sm:w-auto">
             Book a free call
           </ButtonLink>
         </div>

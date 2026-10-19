@@ -119,13 +119,13 @@ export function LearningObjectives({
 
 export type WayCard = { icon: string; title: string; body: string };
 
-/** "How we do it · Built around you." on navy. */
+/** "The approach · Your work is the coursework." on navy. */
 export function HowWeDoIt({ intro, cards }: { intro: string; cards: WayCard[] }) {
   return (
     <section className="bg-navy text-cream py-16 sm:py-[110px]">
       <div className="container-site flex flex-col gap-[18px] sm:items-center sm:text-center">
-        <p className="eyebrow text-peach">HOW WE DO IT</p>
-        <h2 className="text-h1">Built around you.</h2>
+        <p className="eyebrow text-peach">THE APPROACH</p>
+        <h2 className="text-h1">Your work is the coursework.</h2>
         <p className="text-body-l max-w-[720px]">{intro}</p>
         <ul className="mt-6 grid w-full gap-6 sm:mt-[26px] sm:grid-cols-3 sm:text-left">
           {cards.map((c) => (

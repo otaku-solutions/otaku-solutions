@@ -47,12 +47,7 @@ export default function GlobalNotFound() {
               <ButtonLink href="/" className="w-full sm:w-auto">
                 Go to the homepage
               </ButtonLink>
-              <ButtonLink
-                href={BOOK_CALL_URL}
-                external
-                variant="secondary"
-                className="w-full sm:w-auto"
-              >
+              <ButtonLink href={BOOK_CALL_URL} variant="secondary" className="w-full sm:w-auto">
                 Book a free call
               </ButtonLink>
             </div>

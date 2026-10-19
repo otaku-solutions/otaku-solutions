@@ -31,7 +31,7 @@ export default function WorkshopsPage() {
         title="Custom workshops"
         tagline="One session, built for your team."
         intro="A hands-on workshop on AI and automation, built around your team’s work. Your people leave with new skills and a real use case, ready to use the next day."
-        stamps={["90 MINUTES TO A FULL DAY", "ONLINE OR ON-SITE", "BUILT FOR YOUR TEAM"]}
+        stamps={["90 MINUTES TO A FULL DAY", "AT YOUR OFFICE OR ONLINE", "BUILT FOR YOUR TEAM"]}
         membershipLink={false}
       />
       <main id="main">
@@ -43,7 +43,7 @@ export default function WorkshopsPage() {
             {
               icon: I("lightbulb-cream"),
               title: "AI-first operations",
-              body: "How to run your work with AI at the center, on top of the tools you already use.",
+              body: "How to run your work with AI at the center, on top of the software you already pay for.",
             },
             {
               icon: I("search-cream"),
@@ -64,17 +64,17 @@ export default function WorkshopsPage() {
             {
               icon: I("users-rust"),
               title: "Built for your team",
-              body: "Sized to your team, and built around one department’s challenges or your whole organization’s.",
+              body: "One department or the whole company, with examples pulled from the work they already do.",
             },
             {
               icon: I("clock-rust"),
               title: "Flexible length",
-              body: "A 90-minute intro session, a half day, or a full-day deep dive. Whatever fits your team’s time.",
+              body: "90 minutes to get started, a half day to go deeper, or a full day to build. You pick what the calendar allows.",
             },
             {
               icon: I("map-rust"),
-              title: "Online or on-site",
-              body: "Run it virtually, or bring it to your office.",
+              title: "Your office or a video call",
+              body: "We come to you, or run it over video.",
             },
           ]}
         />
@@ -100,17 +100,16 @@ export default function WorkshopsPage() {
             { q: "What language is it in?", a: "English." },
             {
               q: "How much does it cost?",
-              a: "It depends on the length, the format and the size of your team. Book a free call and we will scope it together.",
+              a: "It depends on the length, the format and the size of your team. Book a free call and you’ll leave it with a price.",
               bookCall: true,
             },
           ].map((item) => ({ icon: I("message-circle-rust"), ...item }))}
         />
         <PageTurn
           href={BOOK_CALL_URL}
-          external
           eyebrow="INTERESTED?"
           title="Book a free call"
-          body="Free, 20–30 minutes. Tell us about your team and we will scope the workshop together."
+          body="Free, 30 minutes. Tell us about your team and we will scope the workshop together."
           secondary={[
             { href: "/teams", label: "Want training all year? See Otaku for Teams →" },
             { href: "#programs", label: "Want a focused track? See the programs →" },

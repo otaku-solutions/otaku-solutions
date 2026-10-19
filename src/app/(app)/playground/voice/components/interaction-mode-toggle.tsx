@@ -40,7 +40,7 @@ export function InteractionModeToggle({
   return (
     <div
       className={cn(
-        "inline-flex rounded-lg border border-[#1a1a1a] bg-[#0f0f0f] p-0.5",
+        "inline-flex rounded-lg border border-border bg-secondary p-0.5",
         disabled && "opacity-50",
         className
       )}
@@ -59,8 +59,8 @@ export function InteractionModeToggle({
             className={cn(
               "flex min-h-[44px] items-center gap-2 rounded-md px-5 py-2 text-sm font-medium transition-all duration-200",
               isActive
-                ? "bg-white text-black"
-                : "text-[#a0a0a0] hover:text-white",
+                ? "bg-paper text-ink shadow-sm"
+                : "text-text-secondary hover:text-text-primary",
               disabled && "cursor-not-allowed"
             )}
           >

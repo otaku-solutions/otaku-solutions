@@ -77,7 +77,7 @@ export function AgentAvatar({
       {showStatus && agent.isOnline && (
         <span
           className={cn(
-            "absolute rounded-full bg-success border-2 border-[#0a0a0f]",
+            "absolute rounded-full bg-success border-2 border-background",
             statusSizeClasses[size]
           )}
         />

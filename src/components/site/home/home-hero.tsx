@@ -1,53 +1,64 @@
-import { getImageProps } from "next/image";
 import { ButtonLink } from "../button";
-import { HeroSky } from "../hero-sky";
 import { BOOK_CALL_URL } from "../nav-data";
 import { LONGEST_OPENER, RotatingOpener } from "../rotating-opener";
 import { SiteHeader } from "../site-header";
 
-const ALT = "";
-
-/** Figma "01 Hero" — Desktop 29:13 · Tablet 311:102 · Phone 311:531. */
+/**
+ * Homepage hero: a silent, looping day-cycle video of a flower field (sunrise → midday →
+ * sunset → night, ~30s, still camera) behind the copy. The poster frame doubles as the
+ * loading state and as the picture for visitors who prefer reduced motion.
+ */
 export function HomeHero() {
-  const common = { alt: ALT, sizes: "100vw", priority: true } as const;
-  const {
-    props: { srcSet: desktop },
-  } = getImageProps({ ...common, src: "/site/hero-night-desktop.jpg", width: 2132, height: 1199 });
-  const {
-    props: { srcSet: tablet },
-  } = getImageProps({ ...common, src: "/site/hero-night-tablet.jpg", width: 1312, height: 1536 });
-  const { props: phone } = getImageProps({
-    ...common,
-    src: "/site/hero-night-phone.jpg",
-    width: 706,
-    height: 1536,
-  });
-
   return (
-    <section data-story="hero" className="text-cream relative isolate overflow-hidden bg-[#737fd6]">
-      {/* Scroll story (desktop/tablet): the sky pans down toward the path */}
+    <section data-story="hero" className="text-cream relative isolate overflow-hidden bg-[#3b426d]">
+      {/* Scroll story (desktop/tablet): the field pans in as the hero scrolls away */}
       <div data-story="hero-art" className="absolute inset-0 -z-20 origin-bottom">
-        <picture>
-          <source media="(min-width: 1024px)" srcSet={desktop} />
-          <source media="(min-width: 640px)" srcSet={tablet} />
-          {/* eslint-disable-next-line jsx-a11y/alt-text */}
+        <div className="absolute inset-0 motion-safe:animate-[hero-drift_40s_ease-in-out_infinite_alternate]">
           <img
-            {...phone}
+            src="/site/hero-day-cycle-poster.jpg"
+            alt=""
             fetchPriority="high"
-            className="absolute inset-0 size-full object-cover motion-safe:animate-[hero-drift_40s_ease-in-out_infinite_alternate]"
+            className="absolute inset-0 size-full object-cover"
           />
-        </picture>
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/site/hero-day-cycle-poster.jpg"
+            aria-hidden
+            className="absolute inset-0 size-full object-cover motion-reduce:hidden"
+          >
+            <source
+              src="/site/hero-day-cycle-phone.mp4"
+              type="video/mp4"
+              media="(max-width: 639px)"
+            />
+            <source src="/site/hero-day-cycle-desktop.mp4" type="video/mp4" />
+          </video>
+        </div>
       </div>
-      <HeroSky />
-      {/* Text fade (readability), desktop */}
+
+      {/* Readability: the light changes through the loop, so the copy sits on a dark wash
+          sized for the brightest moment (midday). Phone: top-to-bottom wash behind the
+          full-width copy. Tablet/desktop: a soft pool behind the copy that fades out to the
+          right, plus a darker band at the bottom-left for the small print. */}
       <div
         aria-hidden
-        className="absolute inset-y-0 left-0 -z-10 hidden w-[68%] bg-gradient-to-r from-[rgb(23_26_56/0.55)] via-[rgb(23_26_56/0.3)] via-55% to-[rgb(23_26_56/0)] lg:block"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(20_22_48/0.55)_0%,rgb(20_22_48/0.5)_55%,rgb(20_22_48/0.62)_100%)] sm:hidden"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 hidden bg-[radial-gradient(ellipse_62%_75%_at_22%_52%,rgb(20_22_48/0.64)_0%,rgb(20_22_48/0.44)_45%,rgb(20_22_48/0)_100%),linear-gradient(90deg,rgb(20_22_48/0.45)_0%,rgb(20_22_48/0.2)_45%,rgb(20_22_48/0)_70%),linear-gradient(180deg,rgb(20_22_48/0.45)_0%,rgb(20_22_48/0)_18%,rgb(20_22_48/0)_62%,rgb(20_22_48/0.35)_100%)] sm:block"
       />
       <SiteHeader tone="cream" />
 
       <div className="container-site relative min-h-[848px] pt-6 pb-[120px] sm:min-h-[899px] sm:pt-[108px] sm:pb-[110px] lg:min-h-[810px] lg:pt-[130px]">
-        <div data-story="hero-copy" className="flex max-w-[720px] flex-col items-start gap-[22px]">
+        <div
+          data-story="hero-copy"
+          className="flex max-w-[720px] flex-col items-start gap-[22px] [text-shadow:0_2px_18px_rgb(14_16_38/0.55)]"
+        >
           {/* Invisible copy with the longest opener holds the height, so rotating words never
               push the rest of the hero up or down. */}
           <div className="grid">
@@ -64,10 +75,9 @@ export function HomeHero() {
             internal tools and automated workflows so your team spends its hours on the work only
             people can do.
           </p>
-          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:gap-4">
+          <div className="flex w-full flex-col gap-2.5 [text-shadow:none] sm:w-auto sm:flex-row sm:gap-4">
             <ButtonLink
               href={BOOK_CALL_URL}
-              external
               variant="onDarkSolid"
               className="bg-rust hover:bg-burnt-orange"
             >
@@ -77,8 +87,8 @@ export function HomeHero() {
               Start free →
             </ButtonLink>
           </div>
-          <p className="text-body-xs opacity-80 [text-shadow:0_1px_6px_rgb(18_20_46/0.9)]">
-            Free, 20–30 minutes. We look at what you need and scope it together.
+          <p className="text-body-xs font-semibold opacity-95 [text-shadow:0_1px_3px_rgb(14_16_38/0.7),0_1px_10px_rgb(14_16_38/0.6)]">
+            Free, 30 minutes. Bring the work that’s eating your week and leave with a plan.
           </p>
         </div>
       </div>

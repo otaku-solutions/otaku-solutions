@@ -30,7 +30,7 @@ export function LegalPage({
   title: string;
   intro: string;
   sections: LegalSection[];
-  /** Content above the first section (Refund policy "At a glance"). */
+  /** Content above the first section (Refund Policy "At a glance"). */
   before?: React.ReactNode;
 }) {
   return (

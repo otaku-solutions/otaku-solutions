@@ -35,8 +35,9 @@ export default function ServicesPage() {
         intro="Buy a block of hours and use it for any mix of education, consulting and development. Three hours might be one of each."
         stamps={["EDUCATION", "CONSULTING", "DEVELOPMENT"]}
         photo="/site/programs/services-photo.jpg"
-        callNote="Free, 20–30 minutes."
+        callNote=""
         callNoteInline
+        paidCall
         membershipLink={false}
       />
       <main id="main">
@@ -166,10 +167,10 @@ export default function ServicesPage() {
           href="/retainer"
           title="Interested in the Retainer?"
           body="Ongoing work with no end date? A flat monthly fee for unlimited requests, one active at a time."
-          secondary={{ href: BOOK_CALL_URL, label: "Or book the free call →", external: true }}
+          secondary={{ href: BOOK_CALL_URL, label: "Or book the free call →" }}
         />
       </main>
-      <SiteClose />
+      <SiteClose paidCall />
       <SiteFooter />
     </>
   );

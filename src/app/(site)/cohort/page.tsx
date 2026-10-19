@@ -18,7 +18,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Live Cohort: build your first app with AI | Otaku Solutions" },
   description:
-    "A 5-week live cohort starting Thu, Oct 8. Go from never having built software to shipping a real app or tool with your favorite AI coding agent.",
+    "A 5-week live cohort starting Thu, Nov 5. Go from never having built software to shipping a real app or tool with your favorite AI coding agent.",
   alternates: { canonical: "/cohort" },
 };
 
@@ -31,7 +31,7 @@ export default function CohortPage() {
       <PhoneBar />
       <ProgramHero
         motion="cohort"
-        eyebrow="FOR INDIVIDUALS · LIVE COHORT · STARTS THU, OCT 8"
+        eyebrow="FOR INDIVIDUALS · LIVE COHORT · STARTS THU, NOV 5"
         title="Build your first app or tool with your favorite AI coding agent"
         titleSize="h2"
         stackOnTablet
@@ -76,13 +76,13 @@ export default function CohortPage() {
               numeral: "II",
               icon: I("layout-dashboard-rust"),
               title: "Learn to build the tools you actually need",
-              body: "The patterns that work for internal tools, dashboards, portals and small apps, and how to spot the ones that match your work.",
+              body: "Internal tools, dashboards, client portals, small apps: what each one is good for, and which one fits the problem in front of you.",
             },
             {
               numeral: "III",
               icon: I("rocket-rust"),
               title: "Ship your first app or tool",
-              body: "At least one real tool from your own work, built end to end and live, yours to keep using after the cohort. And the know-how to build the next one.",
+              body: "A working tool from your own job, live on the web and still yours when the five weeks end. Plus enough practice to build the second one without us.",
             },
           ]}
         />
@@ -93,18 +93,18 @@ export default function CohortPage() {
           parts={COHORT_TOUR}
         />
         <Schedule
-          label="OCT 8 – NOV 13 · EVERY SESSION AT 11AM PACIFIC"
-          intro="One live session on Monday and office hours on Wednesday every week, plus a kickoff on Thursday, Oct 8. All at 11am Pacific (2pm Eastern). Every session is recorded."
+          label="NOV 5 – DEC 11 · EVERY SESSION AT 11AM PACIFIC"
+          intro="One live session on Monday and office hours on Wednesday every week, plus a kickoff on Thursday, Nov 5. All at 11am Pacific (2pm Eastern). Every session is recorded."
           time="11am PT"
           weeks={[
             {
               label: "Kickoff week",
-              dates: ["Oct 5", "Oct 6", "Oct 7", "Oct 8", "Oct 9"],
+              dates: ["Nov 2", "Nov 3", "Nov 4", "Nov 5", "Nov 6"],
               events: { 3: { kind: "key", title: "Kickoff", sub: "How the five weeks run" } },
             },
             {
               label: "Week 1",
-              dates: ["Oct 12", "Oct 13", "Oct 14", "Oct 15", "Oct 16"],
+              dates: ["Nov 9", "Nov 10", "Nov 11", "Nov 12", "Nov 13"],
               events: {
                 0: {
                   kind: "live",
@@ -116,7 +116,7 @@ export default function CohortPage() {
             },
             {
               label: "Week 2",
-              dates: ["Oct 19", "Oct 20", "Oct 21", "Oct 22", "Oct 23"],
+              dates: ["Nov 16", "Nov 17", "Nov 18", "Nov 19", "Nov 20"],
               events: {
                 0: { kind: "live", title: "Plan your build", sub: "Map your use cases" },
                 2: { kind: "office", title: "Office hours #2", sub: "Help with your plan" },
@@ -124,7 +124,7 @@ export default function CohortPage() {
             },
             {
               label: "Week 3",
-              dates: ["Oct 26", "Oct 27", "Oct 28", "Oct 29", "Oct 30"],
+              dates: ["Nov 23", "Nov 24", "Nov 25", "Nov 26", "Nov 27"],
               events: {
                 0: { kind: "live", title: "Build a tool", sub: "Dashboard, admin panel or portal" },
                 2: { kind: "office", title: "Office hours #3", sub: "Help building" },
@@ -132,7 +132,7 @@ export default function CohortPage() {
             },
             {
               label: "Week 4",
-              dates: ["Nov 2", "Nov 3", "Nov 4", "Nov 5", "Nov 6"],
+              dates: ["Nov 30", "Dec 1", "Dec 2", "Dec 3", "Dec 4"],
               events: {
                 0: { kind: "live", title: "Connect it", sub: "Your real data and apps" },
                 2: { kind: "office", title: "Office hours #4", sub: "Help building" },
@@ -140,7 +140,7 @@ export default function CohortPage() {
             },
             {
               label: "Week 5",
-              dates: ["Nov 9", "Nov 10", "Nov 11", "Nov 12", "Nov 13"],
+              dates: ["Dec 7", "Dec 8", "Dec 9", "Dec 10", "Dec 11"],
               events: {
                 0: { kind: "live", title: "Ship it", sub: "Put it live" },
                 2: { kind: "office", title: "Office hours #5", sub: "Final help" },
@@ -159,7 +159,7 @@ export default function CohortPage() {
               title: "Cohort pass",
               price: "$597",
               per: "",
-              note: "One seat in the cohort, plus 3 months of Membership. $297 if you’re already a member, applied automatically at checkout.",
+              note: "Your seat for all five weeks, with 3 months of Membership included. Already a member? It’s $297, applied automatically at checkout.",
             },
             {
               tab: "Annual",
@@ -179,7 +179,7 @@ export default function CohortPage() {
               a: "Plan for about 3–4 hours a week: the live session and office hours, plus an hour or two building your own tool.",
             },
             {
-              q: "What if I miss a live session?",
+              q: "I can’t make one of the live sessions. Now what?",
               a: "Every session is recorded. Watch the recording, then bring your questions to that week’s office hours.",
             },
             {
@@ -187,27 +187,27 @@ export default function CohortPage() {
               a: "None. You can start without ever having built software.",
             },
             {
-              q: "Does the cohort include a course?",
+              q: "Do I get the self-paced lessons too?",
               a: "Yes. The cohort pass includes 3 months of Membership, with the whole self-paced library.",
             },
             {
-              q: "Do I need to bring my own tools and accounts?",
+              q: "What do I need before kickoff?",
               a: "Yes: a paid plan for the tool you pick. Claude Code needs a paid Claude plan, Codex needs a paid ChatGPT plan, and Cursor has its own plans. Bring your own files and data to build with.",
             },
             {
-              q: "Can I expense it through my company?",
-              a: "Yes. You get a receipt when you pay, which you can hand to your company.",
+              q: "Can my company pay for it?",
+              a: "Often, yes. Many companies have a training or learning budget that covers this. You get a receipt when you pay, which you can hand in to get reimbursed.",
             },
             {
               q: "I’m already a member. Do I pay full price?",
               a: "No. The annual Membership includes the cohort. On any other plan, members pay $297 for the cohort pass instead of $597, and the member price is applied automatically at checkout.",
             },
             {
-              q: "Is there a refund policy?",
+              q: "Can I get my money back?",
               a: "Yes. A full refund any time before the kickoff session. After kickoff there’s no refund, but you can move to the next cohort.",
             },
             {
-              q: "Can my team do this together?",
+              q: "I want my whole team in. Is there an option for that?",
               a: "Yes. Companies get Otaku for Teams, which covers everyone all year, or one of the four Programs, scoped on a call to what the company is trying to accomplish.",
             },
             { q: "What language is it in?", a: "English." },
