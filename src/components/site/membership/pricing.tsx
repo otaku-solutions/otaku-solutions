@@ -81,8 +81,11 @@ export function Pricing({
                   {p.eyebrow}
                 </p>
                 <h3 className={p.title.length > 14 ? "text-h5" : "text-h4"}>{p.title}</h3>
-                <p className="text-h1 font-serif leading-[1.1] font-semibold">{p.price}</p>
-                {p.per && <p className="text-body-s text-muted">{p.per}</p>}
+                {/* "/ year" sits beside the price on one baseline, not on a line of its own */}
+                <p className="flex flex-wrap items-baseline justify-center gap-x-1.5">
+                  <span className="text-h1 font-serif leading-[1.1] font-semibold">{p.price}</span>
+                  {p.per && <span className="text-body-s text-muted whitespace-nowrap">{p.per}</span>}
+                </p>
                 <p className="text-body-s">{p.note}</p>
                 <a href={ctaHref} className="text-label-s text-rust font-bold hover:underline">
                   Join the waitlist →

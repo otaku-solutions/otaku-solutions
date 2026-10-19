@@ -34,6 +34,7 @@ export default function CohortPage() {
         eyebrow="FOR INDIVIDUALS · LIVE COHORT · STARTS THU, NOV 5"
         title="Build your first app or tool with your favorite AI coding agent"
         titleSize="h2"
+        stackOnTablet
         tagline="A 5-week live cohort."
         intro="Go from never having built software to shipping a real app or tool from your own work."
         stamps={["5 WEEKS", "LIVE", "OFFICE HOURS EVERY WEEK", "OPEN BADGE CERTIFICATE"]}

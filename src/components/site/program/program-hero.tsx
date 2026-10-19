@@ -9,8 +9,8 @@ const STAMP_TILT = ["rotate-[4deg]", "-rotate-2", "rotate-2"];
 
 /**
  * Program / Services page hero (Figma "Hero · full-bleed", e.g. 95:51 / 323:7616 / 323:8251).
- * Notebook card on lilac; the taped stand-in photo sits beside it on desktop,
- * beside it on tablet (smaller) and desktop, and is left out on phone.
+ * Notebook card on lilac; the taped stand-in photo sits beside it on tablet (smaller) and
+ * desktop (or under it on tablet with `stackOnTablet`), and is left out on phone.
  */
 export function ProgramHero({
   title,
@@ -26,6 +26,7 @@ export function ProgramHero({
   paidCall = false,
   cta,
   titleSize = "display",
+  stackOnTablet = false,
 }: {
   title: string;
   /** Two lines on tablet/desktop, or one string for a single-line tagline. */
@@ -48,13 +49,16 @@ export function ProgramHero({
   cta?: React.ReactNode;
   /** Cohort's long title sits at heading-2 size. */
   titleSize?: "display" | "h2";
+  /** Tablet: the card on top and the photo centered under it (Figma Cohort tablet 343:10624),
+   * instead of side by side. Desktop is unchanged. */
+  stackOnTablet?: boolean;
 }) {
   return (
     <section className="bg-lilac relative">
       <SiteHeader tone="ink" />
-      <div className="container-site flex flex-col items-center gap-10 pt-6 pb-10 sm:flex-row sm:items-center sm:gap-8 sm:pt-[104px] sm:pb-[72px] lg:grid lg:min-h-[760px] lg:grid-cols-[640px_1fr] lg:items-center lg:gap-0 lg:pt-[118px] lg:pb-[27px]">
+      <div className={`container-site flex flex-col items-center gap-10 pt-6 pb-10 sm:pt-[104px] sm:pb-[72px] ${stackOnTablet ? "sm:items-start sm:gap-12" : "sm:flex-row sm:items-center sm:gap-8"} lg:grid lg:min-h-[760px] lg:grid-cols-[640px_1fr] lg:items-center lg:gap-0 lg:pt-[118px] lg:pb-[27px]`}>
         {/* Notebook page */}
-        <div className="bg-paper shadow-paper relative flex w-full flex-col items-start gap-4 rounded-[6px] py-7 pr-5 pl-11 sm:min-w-0 sm:flex-1 sm:py-10 sm:pr-8 sm:pl-14 lg:py-11 lg:pr-12 lg:pl-[72px]">
+        <div className={`bg-paper shadow-paper relative flex w-full flex-col items-start gap-4 rounded-[6px] py-7 pr-5 pl-11 sm:min-w-0 ${stackOnTablet ? "sm:max-w-[600px] lg:max-w-none" : "sm:flex-1"} sm:py-10 sm:pr-8 sm:pl-14 lg:py-11 lg:pr-12 lg:pl-[72px]`}>
           <span
             aria-hidden
             className="bg-peach absolute top-0 bottom-12 left-7 w-0.5 sm:left-10 lg:left-12"
@@ -106,7 +110,7 @@ export function ProgramHero({
         </div>
 
         {/* Taped stand-in photo (tablet + desktop) */}
-        <div className="relative hidden shrink-0 self-center sm:block sm:w-[29%] sm:max-w-[260px] lg:mr-[100px] lg:w-[340px] lg:max-w-none lg:justify-self-end">
+        <div className={`relative hidden shrink-0 self-center sm:block ${stackOnTablet ? "sm:w-[300px]" : "sm:w-[29%] sm:max-w-[260px]"} lg:mr-[100px] lg:w-[340px] lg:max-w-none lg:justify-self-end`}>
           <div className="bg-paper rotate-2 rounded-[22px] p-2.5 shadow-[0_14px_30px_rgb(31_31_51/0.18)]">
             {photo ? (
               <Image
