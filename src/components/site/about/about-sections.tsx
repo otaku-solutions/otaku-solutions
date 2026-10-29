@@ -11,7 +11,6 @@ const CREDENTIALS = [
   },
   { icon: "bot-rust-xs", text: "Building AI automation since ChatGPT launched" },
   { icon: "briefcase-rust-xs", text: "Running Otaku Solutions since 2020" },
-  { icon: "award-rust-xs", text: "Claude Code Los Angeles Ambassador" },
   { icon: "award-rust-xs", text: "Gamma Ambassador" },
   { icon: "workflow-rust-xs", text: "Creator of Zapier, Make and n8n nodes" },
   { icon: "layers-rust-xs", text: "WordPress, GoHighLevel and 20+ CRMs" },
