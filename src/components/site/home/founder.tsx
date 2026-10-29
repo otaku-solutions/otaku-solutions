@@ -20,7 +20,7 @@ export function HomeFounder({ eyebrow = "CAO · CTO" }: { eyebrow?: string }) {
           <p className="text-eyebrow text-rust font-semibold tracking-[0.06em]">{eyebrow}</p>
           <h2 className="text-h3 lg:whitespace-nowrap">Built by Tylan Miller, CAO · CTO</h2>
           <p className="text-nav text-ink-soft font-medium whitespace-pre-wrap">
-            16 years of API &amp; workflow experience{"  ·  "}Claude Code Los Angeles Ambassador
+            16 years of API &amp; workflow experience
             {"  ·  "}Zapier, Make &amp; n8n node creator
           </p>
         </div>
