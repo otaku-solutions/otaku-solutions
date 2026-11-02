@@ -13,7 +13,7 @@ export function AnnouncementBar() {
     >
       <span>
         LIVE COHORT · Build your first app or tool with your favorite AI coding agent · 5 weeks ·
-        Starts&nbsp;Nov&nbsp;5
+        Starts&nbsp;Nov&nbsp;19
       </span>
       <span className="shrink-0 whitespace-nowrap text-peach">Find out more →</span>
     </Link>

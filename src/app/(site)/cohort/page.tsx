@@ -19,7 +19,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Live Cohort: build your first app with AI | Otaku Solutions" },
   description:
-    "A 5-week live cohort starting Thu, Nov 5. Go from never having built software to shipping a real app or tool with your favorite AI coding agent.",
+    "A 5-week live cohort starting Thu, Nov 19. Go from never having built software to shipping a real app or tool with your favorite AI coding agent.",
   alternates: { canonical: "/cohort" },
 };
 
@@ -32,7 +32,7 @@ export default function CohortPage() {
       <PhoneBar />
       <ProgramHero
         motion="cohort"
-        eyebrow="FOR INDIVIDUALS · LIVE COHORT · STARTS THU, NOV 5"
+        eyebrow="FOR INDIVIDUALS · LIVE COHORT · STARTS THU, NOV 19"
         title="Build your first app or tool with your favorite AI coding agent"
         titleSize="h2"
         stackOnTablet
@@ -94,18 +94,19 @@ export default function CohortPage() {
           parts={COHORT_TOUR}
         />
         <Schedule
-          label="NOV 5 – DEC 11 · EVERY SESSION AT 11AM PACIFIC"
-          intro="One live session on Monday and office hours on Wednesday every week, plus a kickoff on Thursday, Nov 5. All at 11am Pacific (2pm Eastern). Every session is recorded."
+          label="NOV 19 – JAN 15 · EVERY SESSION AT 11AM PACIFIC"
+          intro="One live session on Monday and office hours on Wednesday, plus a kickoff on Thursday, Nov 19. No sessions in Thanksgiving week or over the holidays (Dec 21 – Jan 1). All at 11am Pacific (2pm Eastern). Every session is recorded."
           time="11am PT"
           weeks={[
             {
               label: "Kickoff week",
-              dates: ["Nov 2", "Nov 3", "Nov 4", "Nov 5", "Nov 6"],
+              dates: ["Nov 16", "Nov 17", "Nov 18", "Nov 19", "Nov 20"],
               events: { 3: { kind: "key", title: "Kickoff", sub: "How the five weeks run" } },
             },
+            { label: "Thanksgiving", note: "Nov 23 – 27 · No sessions" },
             {
               label: "Week 1",
-              dates: ["Nov 9", "Nov 10", "Nov 11", "Nov 12", "Nov 13"],
+              dates: ["Nov 30", "Dec 1", "Dec 2", "Dec 3", "Dec 4"],
               events: {
                 0: {
                   kind: "live",
@@ -117,7 +118,7 @@ export default function CohortPage() {
             },
             {
               label: "Week 2",
-              dates: ["Nov 16", "Nov 17", "Nov 18", "Nov 19", "Nov 20"],
+              dates: ["Dec 7", "Dec 8", "Dec 9", "Dec 10", "Dec 11"],
               events: {
                 0: { kind: "live", title: "Plan your build", sub: "Map your use cases" },
                 2: { kind: "office", title: "Office hours #2", sub: "Help with your plan" },
@@ -125,15 +126,16 @@ export default function CohortPage() {
             },
             {
               label: "Week 3",
-              dates: ["Nov 23", "Nov 24", "Nov 25", "Nov 26", "Nov 27"],
+              dates: ["Dec 14", "Dec 15", "Dec 16", "Dec 17", "Dec 18"],
               events: {
                 0: { kind: "live", title: "Build a tool", sub: "Dashboard, admin panel or portal" },
                 2: { kind: "office", title: "Office hours #3", sub: "Help building" },
               },
             },
+            { label: "Holidays", note: "Dec 21 – Jan 1 · No sessions" },
             {
               label: "Week 4",
-              dates: ["Nov 30", "Dec 1", "Dec 2", "Dec 3", "Dec 4"],
+              dates: ["Jan 4", "Jan 5", "Jan 6", "Jan 7", "Jan 8"],
               events: {
                 0: { kind: "live", title: "Connect it", sub: "Your real data and apps" },
                 2: { kind: "office", title: "Office hours #4", sub: "Help building" },
@@ -141,7 +143,7 @@ export default function CohortPage() {
             },
             {
               label: "Week 5",
-              dates: ["Dec 7", "Dec 8", "Dec 9", "Dec 10", "Dec 11"],
+              dates: ["Jan 11", "Jan 12", "Jan 13", "Jan 14", "Jan 15"],
               events: {
                 0: { kind: "live", title: "Ship it", sub: "Put it live" },
                 2: { kind: "office", title: "Office hours #5", sub: "Final help" },
