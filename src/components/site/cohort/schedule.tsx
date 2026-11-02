@@ -1,7 +1,7 @@
 /*
  * "The schedule" (Figma 245:4359; tablet 343:10622, phone 343:11303). A Mon–Fri calendar on
  * desktop and tablet (tighter on tablet); on phone it becomes a list by week that only
- * shows the days with a session.
+ * shows the days with a session. A break (no sessions) is one row with a note.
  */
 
 const EYEBROW = "text-eyebrow font-bold tracking-[0.08em] uppercase";
@@ -16,6 +16,11 @@ export type ScheduleWeek = {
   /** Sessions by weekday index (0 = Monday). */
   events: Partial<Record<0 | 1 | 2 | 3 | 4, ScheduleEvent>>;
 };
+
+/** A stretch with no sessions, shown as one full-width row, e.g. "Nov 23 – 27 · No sessions". */
+export type ScheduleBreak = { label: string; note: string };
+
+const isBreak = (w: ScheduleWeek | ScheduleBreak): w is ScheduleBreak => "note" in w;
 
 const TONE: Record<Kind, { box: string; time: string }> = {
   key: { box: "bg-burnt-orange text-cream", time: "text-tape" },
@@ -52,7 +57,7 @@ export function Schedule({
   intro: string;
   /** Session time shown on every event ("11am PT"). */
   time: string;
-  weeks: ScheduleWeek[];
+  weeks: (ScheduleWeek | ScheduleBreak)[];
 }) {
   return (
     <section className="bg-lilac py-16 sm:pt-[90px] sm:pb-[100px]">
@@ -98,20 +103,29 @@ export function Schedule({
                   >
                     {w.label}
                   </th>
-                  {w.dates.map((date, i) => {
-                    const event = w.events[i as 0 | 1 | 2 | 3 | 4];
-                    return (
-                      <td
-                        key={date}
-                        className="border-lilac-rule h-[104px] border-l px-1.5 pt-2.5 pb-3 align-top lg:px-2.5"
-                      >
-                        <div className="flex flex-col gap-1.5">
-                          <p className="text-meta text-muted font-medium">{date}</p>
-                          {event && <Event event={event} time={time} />}
-                        </div>
-                      </td>
-                    );
-                  })}
+                  {isBreak(w) ? (
+                    <td
+                      colSpan={5}
+                      className="border-lilac-rule text-meta text-muted border-l px-2.5 py-4 font-medium lg:px-4"
+                    >
+                      {w.note}
+                    </td>
+                  ) : (
+                    w.dates.map((date, i) => {
+                      const event = w.events[i as 0 | 1 | 2 | 3 | 4];
+                      return (
+                        <td
+                          key={date}
+                          className="border-lilac-rule h-[104px] border-l px-1.5 pt-2.5 pb-3 align-top lg:px-2.5"
+                        >
+                          <div className="flex flex-col gap-1.5">
+                            <p className="text-meta text-muted font-medium">{date}</p>
+                            {event && <Event event={event} time={time} />}
+                          </div>
+                        </td>
+                      );
+                    })
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -123,20 +137,24 @@ export function Schedule({
           {weeks.map((w, wi) => (
             <li key={w.label} className={wi > 0 ? "border-lilac-rule border-t" : ""}>
               <h3 className="text-h6 px-4 pt-4 font-serif font-semibold">{w.label}</h3>
-              <ul className="flex flex-col gap-2.5 px-2.5 pt-2 pb-4">
-                {w.dates.map((date, i) => {
-                  const event = w.events[i as 0 | 1 | 2 | 3 | 4];
-                  if (!event) return null;
-                  return (
-                    <li key={date} className="flex flex-col gap-1.5 pt-2">
-                      <p className={`${EYEBROW} text-muted`}>
-                        {DAYS[i]} · {date.toUpperCase()}
-                      </p>
-                      <Event event={event} time={time} />
-                    </li>
-                  );
-                })}
-              </ul>
+              {isBreak(w) ? (
+                <p className="text-meta text-muted px-4 pt-1 pb-4 font-medium">{w.note}</p>
+              ) : (
+                <ul className="flex flex-col gap-2.5 px-2.5 pt-2 pb-4">
+                  {w.dates.map((date, i) => {
+                    const event = w.events[i as 0 | 1 | 2 | 3 | 4];
+                    if (!event) return null;
+                    return (
+                      <li key={date} className="flex flex-col gap-1.5 pt-2">
+                        <p className={`${EYEBROW} text-muted`}>
+                          {DAYS[i]} · {date.toUpperCase()}
+                        </p>
+                        <Event event={event} time={time} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </li>
           ))}
         </ol>

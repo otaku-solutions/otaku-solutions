@@ -7,7 +7,7 @@ export const contentType = shareContentType;
 
 export default function Image() {
   return shareImage({
-    eyebrow: "FOR INDIVIDUALS · LIVE COHORT · STARTS THU, NOV 5",
+    eyebrow: "FOR INDIVIDUALS · LIVE COHORT · STARTS THU, NOV 19",
     title: "Build your first app or tool with your favorite AI coding agent",
     tagline: "A 5-week live cohort.",
     photo: "cohort.jpg",
