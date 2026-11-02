@@ -25,7 +25,11 @@ export default function HomePage() {
     <>
       <AnnouncementBar />
       <PhoneBar tone="cream" />
-      <HomeHero />
+      {/* ScrollStory pins the hero, which moves it into a GSAP .pin-spacer. This wrapper
+          keeps that spacer inside a node React owns, so leaving the page can remove it. */}
+      <div>
+        <HomeHero />
+      </div>
       <main id="main">
         <HomeServices />
         <HomeHours />
