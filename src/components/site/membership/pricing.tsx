@@ -16,6 +16,8 @@ export type Plan = {
   price: string;
   per: string;
   note: string;
+  /** Hub checkout for this price. */
+  href: string;
   highlight?: boolean;
 };
 
@@ -23,18 +25,18 @@ const TILT = ["rotate-[1.5deg]", "-rotate-1", "rotate-1", "rotate-[-1.5deg]"];
 
 export function Pricing({
   plans,
-  ctaHref,
+  ctaLabel,
   title = "Pricing",
 }: {
   plans: Plan[];
-  ctaHref: string;
+  ctaLabel: string;
   title?: string;
 }) {
   const [pick, setPick] = useState(0);
   const pair = plans.length <= 2;
 
   return (
-    <section className="bg-lilac sm:py-section py-16">
+    <section id="pricing" className="bg-lilac sm:py-section scroll-mt-6 py-16">
       <div className="container-site flex flex-col items-center gap-8 text-center">
         <h2 className="text-h2">{title}</h2>
 
@@ -87,8 +89,8 @@ export function Pricing({
                   {p.per && <span className="text-body-s text-muted whitespace-nowrap">{p.per}</span>}
                 </p>
                 <p className="text-body-s">{p.note}</p>
-                <a href={ctaHref} className="text-label-s text-rust font-bold hover:underline">
-                  Join the waitlist →
+                <a href={p.href} className="text-label-s text-rust font-bold hover:underline">
+                  {ctaLabel}
                 </a>
               </div>
               <span

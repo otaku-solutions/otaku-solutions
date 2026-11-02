@@ -45,7 +45,7 @@ export function ProgramHero({
   membershipLink?: boolean;
   /** Book through the paid checkout instead of the free call (Services). */
   paidCall?: boolean;
-  /** Replaces the free-call button and note (Membership: the waitlist form). */
+  /** Replaces the free-call button and note (Membership and Cohort: checkout). */
   cta?: React.ReactNode;
   /** Cohort's long title sits at heading-2 size. */
   titleSize?: "display" | "h2";

@@ -1,3 +1,4 @@
+import { ButtonLink } from "@/components/site/button";
 import { ComparisonTable } from "@/components/site/comparison-table";
 import { MEMBERSHIP_TOUR } from "@/components/site/membership/membership-tour";
 import { Pricing } from "@/components/site/membership/pricing";
@@ -9,14 +10,14 @@ import { EngagementSteps } from "@/components/site/services/services-sections";
 import { PhoneBar } from "@/components/site/site-header";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
+import { CHECKOUT } from "@/components/site/nav-data";
 import { IconCards, ProgramCards } from "@/components/site/teams/teams-sections";
-import { WaitlistForm } from "@/components/site/waitlist-form";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: { absolute: "Membership: learn AI at your own pace | Otaku Solutions" },
   description:
-    "The four team programs, self-paced, plus a weekly live workshop, office hours and a members' community. From $99 a month. Join the waitlist.",
+    "The four team programs, self-paced, plus a weekly live workshop, office hours and a members' community. From $99 a month.",
   alternates: { canonical: "/membership" },
 };
 
@@ -24,7 +25,7 @@ const I = (name: string) => `/site/icons/${name}.svg`;
 const yes = (text?: string) => ({ mark: "yes" as const, text });
 const no = { mark: "no" as const };
 
-/** Figma "Page · Membership (waitlist)" — Desktop 16:194 · Phone 341:11452. */
+/** Figma "Page · Membership" — Desktop 16:194 · Phone 341:11452. Plans check out on the hub. */
 export default function MembershipPage() {
   return (
     <>
@@ -32,13 +33,13 @@ export default function MembershipPage() {
       {/* No stand-in photo in Figma yet (423:7188 is an empty slot) */}
       <ProgramHero
         motion="membership"
-        eyebrow="FOR INDIVIDUALS · OPENING SOON"
+        eyebrow="FOR INDIVIDUALS"
         title="Membership"
         tagline="Keep learning without booking anything."
-        intro="The same four programs teams get, self-paced, with a weekly live workshop, office hours and a members’ community. Join the waitlist and we’ll tell you when it opens."
+        intro="The same four programs teams get, self-paced, with a weekly live workshop, office hours and a members’ community."
         stamps={["FROM $99 A MONTH", "CANCEL ANY TIME", "NO EXPERIENCE NEEDED"]}
         membershipLink={false}
-        cta={<WaitlistForm list="membership" id="waitlist" />}
+        cta={<ButtonLink href="#pricing">Choose a plan</ButtonLink>}
       />
       <main id="main">
         <IconCards
@@ -97,7 +98,7 @@ export default function MembershipPage() {
           link={{ href: "/cohort", label: "See the cohort →" }}
         />
         <Pricing
-          ctaHref="#waitlist"
+          ctaLabel="Join →"
           plans={[
             {
               tab: "Monthly",
@@ -106,6 +107,7 @@ export default function MembershipPage() {
               price: "$99",
               per: "/ month",
               note: "Cancel any time.",
+              href: CHECKOUT.membershipMonthly,
             },
             {
               tab: "Quarterly",
@@ -114,6 +116,7 @@ export default function MembershipPage() {
               price: "$269",
               per: "/ quarter",
               note: "Save 9%.",
+              href: CHECKOUT.membershipQuarterly,
             },
             {
               tab: "6 months",
@@ -122,6 +125,7 @@ export default function MembershipPage() {
               price: "$499",
               per: "/ 6 months",
               note: "Save 16%.",
+              href: CHECKOUT.membership6Months,
             },
             {
               tab: "Annual",
@@ -130,6 +134,7 @@ export default function MembershipPage() {
               price: "$897",
               per: "/ year",
               note: "Save 24%, and the live cohort is included.",
+              href: CHECKOUT.membershipAnnual,
               highlight: true,
             },
           ]}
