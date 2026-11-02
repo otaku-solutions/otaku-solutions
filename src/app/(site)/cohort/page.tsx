@@ -1,6 +1,8 @@
+import { ButtonLink } from "@/components/site/button";
 import { COHORT_TOUR } from "@/components/site/cohort/cohort-tour";
 import { Schedule } from "@/components/site/cohort/schedule";
 import { Pricing } from "@/components/site/membership/pricing";
+import { CHECKOUT } from "@/components/site/nav-data";
 import { ProgramHero } from "@/components/site/program/program-hero";
 import { ProgramQuestions } from "@/components/site/program/program-questions";
 import {
@@ -12,7 +14,6 @@ import { ProgramTour } from "@/components/site/program/program-tour";
 import { PhoneBar } from "@/components/site/site-header";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
-import { WaitlistForm } from "@/components/site/waitlist-form";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 
 const I = (name: string) => `/site/icons/${name}.svg`;
 
-/** Figma "Page · Cohort (waitlist)" — Desktop 23:12 · Tablet 343:10622 · Phone 343:11232. */
+/** Figma "Page · Cohort" — Desktop 23:12 · Tablet 343:10622 · Phone 343:11232. Seats check out on the hub. */
 export default function CohortPage() {
   return (
     <>
@@ -39,7 +40,7 @@ export default function CohortPage() {
         intro="Go from never having built software to shipping a real app or tool from your own work."
         stamps={["5 WEEKS", "LIVE", "OFFICE HOURS EVERY WEEK", "OPEN BADGE CERTIFICATE"]}
         membershipLink={false}
-        cta={<WaitlistForm list="cohort" id="waitlist" label="Join the cohort waitlist →" />}
+        cta={<ButtonLink href={CHECKOUT.cohortPass}>Get your seat · $597</ButtonLink>}
       />
       <main id="main">
         <WhyItSticks
@@ -151,7 +152,7 @@ export default function CohortPage() {
         />
         <Pricing
           title="Join the cohort"
-          ctaHref="#waitlist"
+          ctaLabel="Check out →"
           plans={[
             {
               tab: "Cohort pass",
@@ -160,6 +161,7 @@ export default function CohortPage() {
               price: "$597",
               per: "",
               note: "Your seat for all five weeks, with 3 months of Membership included. Already a member? It’s $297, applied automatically at checkout.",
+              href: CHECKOUT.cohortPass,
             },
             {
               tab: "Annual",
@@ -168,6 +170,7 @@ export default function CohortPage() {
               price: "$897",
               per: "/ year",
               note: "The cohort included, plus 12 months of the library, weekly live workshops, office hours and the community.",
+              href: CHECKOUT.membershipAnnual,
               highlight: true,
             },
           ]}
