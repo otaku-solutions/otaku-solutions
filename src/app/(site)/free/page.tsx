@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/components/site/button";
 import { AFO_MODULES, VCL_MODULES } from "@/components/site/free/free-courses";
 import { CourseSection, LIVE_TOUR } from "@/components/site/free/free-sections";
+import { NewsletterForm } from "@/components/site/newsletter-form";
 import { ProgramHero } from "@/components/site/program/program-hero";
 import { ProgramQuestions } from "@/components/site/program/program-questions";
 import { PageTurn } from "@/components/site/program/program-sections";
@@ -67,6 +68,16 @@ export default function FreePage() {
           weeks="FREE"
           parts={LIVE_TOUR}
         />
+        <section id="newsletter" className="bg-cream scroll-mt-6 py-12 sm:py-[72px]">
+          <div className="container-site flex flex-col gap-5">
+            <div className="flex flex-col gap-1.5">
+              <p className="text-label-xxs text-rust font-bold">FREE · BY EMAIL</p>
+              <h2 className="text-h3">Get new tutorials and workshop dates by email</h2>
+              <p className="text-body-s">You’ll confirm by email. Unsubscribe any time.</p>
+            </div>
+            <NewsletterForm />
+          </div>
+        </section>
         <ProgramQuestions
           items={[
             {
