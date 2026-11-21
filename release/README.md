@@ -4,7 +4,7 @@ otakusolutions.io runs on the Hostinger VPS under Coolify (app `otaku-solutions`
 
 1. `.github/workflows/image-app.yml` builds the image on GitHub. On a pull request it builds it and starts it to check
    it answers on port 3000.
-2. On `master` it publishes `ghcr.io/hamchowderr/otaku-solutions:sha-<commit>` (a private package; the VPS pulls it
+2. On `master` it publishes `ghcr.io/otaku-solutions/otaku-solutions:sha-<commit>` (a private package; the VPS pulls it
    with its `read:packages` login) and moves the branch `release/otaku-solutions` to that commit.
 3. Coolify deploys from `release/otaku-solutions` with `release/otaku-solutions.Dockerfile` and "Include source commit
    in build" on, so a deploy only downloads the image that already exists.
