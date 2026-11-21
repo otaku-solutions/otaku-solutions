@@ -1,0 +1,39 @@
+# The website (otakusolutions.io, Coolify app otaku-solutions). Builds its image on GitHub and starts it to check it
+# answers; on master it also publishes the image and moves release/otaku-solutions (image.yml).
+name: Site image
+
+on:
+  pull_request:
+    paths-ignore:
+      - '**.md'
+  push:
+    branches: [master]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+concurrency:
+  group: otaku-solutions-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  image:
+    uses: ./.github/workflows/image.yml
+    with:
+      image: otaku-solutions
+      context: .
+      file: Dockerfile
+      check-port: '3000'
+      check-path: /
+      # Repository variables (Settings, Secrets and variables, Actions, Variables). Copies of Infisical
+      # otaku-internal, prod, /otaku-solutions.
+      build-args: |
+        NEXT_PUBLIC_CONVEX_URL=${{ vars.NEXT_PUBLIC_CONVEX_URL }}
+        NEXT_PUBLIC_LIVEKIT_URL=${{ vars.NEXT_PUBLIC_LIVEKIT_URL }}
+        NEXT_PUBLIC_MATOMO_SITE_ID=${{ vars.NEXT_PUBLIC_MATOMO_SITE_ID }}
+        NEXT_PUBLIC_MATOMO_URL=${{ vars.NEXT_PUBLIC_MATOMO_URL }}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
