@@ -17,7 +17,8 @@ ENV NEXT_PUBLIC_CONVEX_URL=$NEXT_PUBLIC_CONVEX_URL \
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build && npm prune --omit=dev
+# The TypeScript check in `next build` needs more than Node's default ~2 GB heap (the private-repo runner has 7 GB).
+RUN NODE_OPTIONS=--max-old-space-size=5120 npm run build && npm prune --omit=dev
 
 FROM node:24-alpine
 WORKDIR /app
