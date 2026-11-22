@@ -21,8 +21,11 @@ COPY . .
 RUN NODE_OPTIONS=--max-old-space-size=5120 npm run build && npm prune --omit=dev
 
 FROM node:24-alpine
+# tini runs as PID 1 and reaps orphans, such as health-check processes the host cut off.
+RUN apk add --no-cache tini
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=build /app ./
 EXPOSE 3000
-CMD ["npx", "next", "start"]
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["node_modules/.bin/next", "start"]
