@@ -127,7 +127,7 @@ export default function PartnersPage() {
           id="partners"
           growToFit
           heading="Partners: what you earn"
-          intro="Our starting partner rate is 40% on qualifying business, paid on the revenue we actually collect."
+          intro="Our starting partner rate is 40% of what a client you refer pays in their first 3 months, then 20% for as long as they stay a client. Paid on the revenue we actually collect."
           cards={[
             {
               icon: I("wrench-rust-lg"),
@@ -135,7 +135,7 @@ export default function PartnersPage() {
               title: "Services and teams",
               price: "40%",
               unit: "of collected revenue",
-              body: "Block of hours, Otaku for Teams, the programs and custom workshops.",
+              body: "Block of hours, Otaku for Teams, the programs and custom workshops in the client’s first 3 months. 20% on their work after that.",
               highlight: true,
             },
             {
@@ -144,7 +144,7 @@ export default function PartnersPage() {
               title: "Monthly work",
               price: "40%",
               unit: "of collected revenue, first 3 months",
-              body: "Paid on the client’s first three monthly payments.",
+              body: "Then 20% of every monthly payment for as long as the client stays.",
             },
           ]}
           footer={{ href: "/services", label: "See the services you can refer →" }}
@@ -206,7 +206,7 @@ export default function PartnersPage() {
             },
             {
               q: "Is a customer mine for good once they buy?",
-              a: "No. Each commission belongs to one sale and its time limit: 12 months for Membership, 3 months for the Retainer, one-time for the Cohort pass and one-time work.",
+              a: "As a partner, yes, for as long as they stay a client: 40% of what they pay in their first 3 months, then 20% of everything after. Affiliate sales keep their own limits: 12 months for Membership, one-time for the Cohort pass.",
             },
             {
               q: "When and how am I paid?",
