@@ -16,9 +16,9 @@
     "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^3.0.9",
-    "@ai-sdk/mcp": "^1.0.5",
-    "@ai-sdk/openai": "^3.0.7",
+    "@ai-sdk/anthropic": "^3.0.143",
+    "@ai-sdk/mcp": "^1.0.105",
+    "@ai-sdk/openai": "^3.0.145",
     "@auth/core": "^0.34.3",
     "@calcom/embed-react": "^1.5.3",
     "@livekit/components-react": "^2.9.19",
@@ -54,7 +54,7 @@
     "@react-email/render": "^2.0.4",
     "@vapi-ai/web": "^2.5.2",
     "@xyflow/react": "^12.10.0",
-    "ai": "^6.0.26",
+    "ai": "^6.0.336",
     "animejs": "^3.2.2",
     "bcrypt": "^6.0.0",
     "class-variance-authority": "^0.7.1",
