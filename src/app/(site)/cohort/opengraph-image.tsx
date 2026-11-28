@@ -1,3 +1,4 @@
+import { COHORT } from "@/components/site/promo-dates";
 import { shareContentType, shareImage, shareSize } from "@/components/site/og/share-image";
 
 export const alt =
@@ -7,7 +8,7 @@ export const contentType = shareContentType;
 
 export default function Image() {
   return shareImage({
-    eyebrow: "FOR INDIVIDUALS · LIVE COHORT · STARTS THU, NOV 19",
+    eyebrow: `FOR INDIVIDUALS · LIVE COHORT · ${COHORT.eyebrowDate}`,
     title: "Build your first app or tool with your favorite AI coding agent",
     tagline: "A 5-week live cohort.",
     photo: "cohort.jpg",

@@ -11,8 +11,8 @@ type Kind = "key" | "live" | "office";
 export type ScheduleEvent = { kind: Kind; title: string; sub: string };
 export type ScheduleWeek = {
   label: string;
-  /** Mon–Fri dates, e.g. "Oct 12". */
-  dates: [string, string, string, string, string];
+  /** Mon–Fri dates, e.g. "Oct 12". Left out until the dates are announced. */
+  dates?: [string, string, string, string, string];
   /** Sessions by weekday index (0 = Monday). */
   events: Partial<Record<0 | 1 | 2 | 3 | 4, ScheduleEvent>>;
 };
@@ -40,7 +40,7 @@ function Event({ event, time }: { event: ScheduleEvent; time: string }) {
     <div
       className={`flex w-full flex-col gap-[3px] rounded-[8px] p-2 leading-[1.4] lg:p-2.5 ${tone.box}`}
     >
-      <p className={`text-[0.625rem] font-bold ${tone.time}`}>{time}</p>
+      {time && <p className={`text-[0.625rem] font-bold ${tone.time}`}>{time}</p>}
       <p className="text-label-xs font-bold">{event.title}</p>
       <p className="text-caption">{event.sub}</p>
     </div>
@@ -111,15 +111,16 @@ export function Schedule({
                       {w.note}
                     </td>
                   ) : (
-                    w.dates.map((date, i) => {
+                    DAYS.map((day, i) => {
+                      const date = w.dates?.[i];
                       const event = w.events[i as 0 | 1 | 2 | 3 | 4];
                       return (
                         <td
-                          key={date}
+                          key={day}
                           className="border-lilac-rule h-[104px] border-l px-1.5 pt-2.5 pb-3 align-top lg:px-2.5"
                         >
                           <div className="flex flex-col gap-1.5">
-                            <p className="text-meta text-muted font-medium">{date}</p>
+                            {date && <p className="text-meta text-muted font-medium">{date}</p>}
                             {event && <Event event={event} time={time} />}
                           </div>
                         </td>
@@ -141,13 +142,14 @@ export function Schedule({
                 <p className="text-meta text-muted px-4 pt-1 pb-4 font-medium">{w.note}</p>
               ) : (
                 <ul className="flex flex-col gap-2.5 px-2.5 pt-2 pb-4">
-                  {w.dates.map((date, i) => {
+                  {DAYS.map((day, i) => {
+                    const date = w.dates?.[i];
                     const event = w.events[i as 0 | 1 | 2 | 3 | 4];
                     if (!event) return null;
                     return (
-                      <li key={date} className="flex flex-col gap-1.5 pt-2">
+                      <li key={day} className="flex flex-col gap-1.5 pt-2">
                         <p className={`${EYEBROW} text-muted`}>
-                          {DAYS[i]} · {date.toUpperCase()}
+                          {date ? `${day} · ${date.toUpperCase()}` : day}
                         </p>
                         <Event event={event} time={time} />
                       </li>

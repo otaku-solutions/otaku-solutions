@@ -18,7 +18,7 @@ const CARDS = [
     points: [
       "A kickoff, then a live session and office hours every week",
       "Ship something every week, and present it on demo day",
-      "$297 for members, applied automatically at checkout",
+      "Full refund any time before kickoff",
     ],
   },
 ];

@@ -10,6 +10,7 @@ import {
   Terms,
   TypesVisual,
 } from "@/components/site/retainer/retainer-sections";
+import { RetainerDealBar } from "@/components/site/retainer/retainer-deal-bar";
 import { EngagementSteps, ServiceVisual } from "@/components/site/services/services-sections";
 import { PhoneBar } from "@/components/site/site-header";
 import { SiteClose } from "@/components/site/site-close";
@@ -29,6 +30,7 @@ const I = (name: string) => `/site/icons/${name}.svg`;
 export default function RetainerPage() {
   return (
     <>
+      <RetainerDealBar />
       <PhoneBar />
       {/* No stand-in photo in Figma yet (423:7179 is an empty slot) */}
       <ProgramHero
