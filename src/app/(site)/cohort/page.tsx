@@ -11,19 +11,34 @@ import {
   WhyItSticks,
 } from "@/components/site/program/program-sections";
 import { ProgramTour } from "@/components/site/program/program-tour";
+import { BLACK_FRIDAY_ENDS_AT, COHORT, currentLine } from "@/components/site/promo-dates";
 import { PhoneBar } from "@/components/site/site-header";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
+import { TimedText, type TimedNote } from "@/components/site/timed-bar";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: { absolute: "Live Cohort: build your first app with AI | Otaku Solutions" },
-  description:
-    "A 5-week live cohort starting Thu, Nov 19. Go from never having built software to shipping a real app or tool with your favorite AI coding agent.",
+  description: `A 5-week live cohort. ${COHORT.descriptionDate} Go from never having built software to shipping a real app or tool with your favorite AI coding agent.`,
   alternates: { canonical: "/cohort" },
 };
 
 const I = (name: string) => `/site/icons/${name}.svg`;
+
+// Under the checkout button. Black Friday strings approved 2026-11-27.
+const SEAT_NOTES: readonly TimedNote[] = [
+  {
+    id: "black-friday",
+    until: BLACK_FRIDAY_ENDS_AT,
+    text: "$597. Full refund any time before kickoff. Seats close Mon Nov 30, 11:59pm PT.",
+  },
+  {
+    id: "standard",
+    until: Number.POSITIVE_INFINITY,
+    text: "$597. Full refund any time before kickoff.",
+  },
+];
 
 /** Figma "Page · Cohort" — Desktop 23:12 · Tablet 343:10622 · Phone 343:11232. Seats check out on the hub. */
 export default function CohortPage() {
@@ -32,7 +47,7 @@ export default function CohortPage() {
       <PhoneBar />
       <ProgramHero
         motion="cohort"
-        eyebrow="FOR INDIVIDUALS · LIVE COHORT · STARTS THU, NOV 19"
+        eyebrow={`FOR INDIVIDUALS · LIVE COHORT · ${COHORT.eyebrowDate}`}
         title="Build your first app or tool with your favorite AI coding agent"
         titleSize="h2"
         stackOnTablet
@@ -40,7 +55,16 @@ export default function CohortPage() {
         intro="Go from never having built software to shipping a real app or tool from your own work."
         stamps={["5 WEEKS", "LIVE", "OFFICE HOURS EVERY WEEK", "OPEN BADGE CERTIFICATE"]}
         membershipLink={false}
-        cta={<ButtonLink href={CHECKOUT.cohortPass}>Get your seat · $597</ButtonLink>}
+        cta={
+          <div className="flex w-full flex-col items-start gap-2.5">
+            <ButtonLink href={CHECKOUT.cohortPass}>Get your seat · $597</ButtonLink>
+            <TimedText
+              lines={SEAT_NOTES}
+              initialId={currentLine(SEAT_NOTES, Date.now())?.id ?? null}
+              className="text-body-s text-pretty"
+            />
+          </div>
+        }
       />
       <main id="main">
         <WhyItSticks
@@ -93,65 +117,7 @@ export default function CohortPage() {
           weeks="A KICKOFF, THEN 5 WEEKS"
           parts={COHORT_TOUR}
         />
-        <Schedule
-          label="NOV 19 – JAN 15 · EVERY SESSION AT 11AM PACIFIC"
-          intro="One live session on Monday and office hours on Wednesday, plus a kickoff on Thursday, Nov 19. No sessions in Thanksgiving week or over the holidays (Dec 21 – Jan 1). All at 11am Pacific (2pm Eastern). Every session is recorded."
-          time="11am PT"
-          weeks={[
-            {
-              label: "Kickoff week",
-              dates: ["Nov 16", "Nov 17", "Nov 18", "Nov 19", "Nov 20"],
-              events: { 3: { kind: "key", title: "Kickoff", sub: "How the five weeks run" } },
-            },
-            { label: "Thanksgiving", note: "Nov 23 – 27 · No sessions" },
-            {
-              label: "Week 1",
-              dates: ["Nov 30", "Dec 1", "Dec 2", "Dec 3", "Dec 4"],
-              events: {
-                0: {
-                  kind: "live",
-                  title: "Set it up for your work",
-                  sub: "Context, files and connections",
-                },
-                2: { kind: "office", title: "Office hours #1", sub: "Help setting up" },
-              },
-            },
-            {
-              label: "Week 2",
-              dates: ["Dec 7", "Dec 8", "Dec 9", "Dec 10", "Dec 11"],
-              events: {
-                0: { kind: "live", title: "Plan your build", sub: "Map your use cases" },
-                2: { kind: "office", title: "Office hours #2", sub: "Help with your plan" },
-              },
-            },
-            {
-              label: "Week 3",
-              dates: ["Dec 14", "Dec 15", "Dec 16", "Dec 17", "Dec 18"],
-              events: {
-                0: { kind: "live", title: "Build a tool", sub: "Dashboard, admin panel or portal" },
-                2: { kind: "office", title: "Office hours #3", sub: "Help building" },
-              },
-            },
-            { label: "Holidays", note: "Dec 21 – Jan 1 · No sessions" },
-            {
-              label: "Week 4",
-              dates: ["Jan 4", "Jan 5", "Jan 6", "Jan 7", "Jan 8"],
-              events: {
-                0: { kind: "live", title: "Connect it", sub: "Your real data and apps" },
-                2: { kind: "office", title: "Office hours #4", sub: "Help building" },
-              },
-            },
-            {
-              label: "Week 5",
-              dates: ["Jan 11", "Jan 12", "Jan 13", "Jan 14", "Jan 15"],
-              events: {
-                0: { kind: "live", title: "Ship it", sub: "Put it live" },
-                2: { kind: "office", title: "Office hours #5", sub: "Final help" },
-                4: { kind: "key", title: "Demo day", sub: "Present what you built" },
-              },
-            },
-          ]}
-        />
+        <Schedule {...COHORT.schedule} />
         <Pricing
           title="Join the cohort"
           ctaLabel="Check out →"
@@ -162,7 +128,7 @@ export default function CohortPage() {
               title: "Cohort pass",
               price: "$597",
               per: "",
-              note: "Your seat for all five weeks, with 3 months of Membership included. Already a member? It’s $297, applied automatically at checkout.",
+              note: "Your seat for all five weeks, with 3 months of Membership included.",
               href: CHECKOUT.cohortPass,
             },
             {
@@ -204,8 +170,8 @@ export default function CohortPage() {
               a: "Often, yes. Many companies have a training or learning budget that covers this. You get a receipt when you pay, which you can hand in to get reimbursed.",
             },
             {
-              q: "I’m already a member. Do I pay full price?",
-              a: "No. The annual Membership includes the cohort. On any other plan, members pay $297 for the cohort pass instead of $597, and the member price is applied automatically at checkout.",
+              q: "I’m already a member. Is the cohort included?",
+              a: "Yes, with the annual Membership. On any other plan, the cohort pass is bought separately.",
             },
             {
               q: "Can I get my money back?",
