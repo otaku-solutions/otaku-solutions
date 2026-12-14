@@ -34,6 +34,7 @@ export const tutorialCategories: TutorialCategoryItem[] = [
   { id: "google-sheets", label: "Google Sheets", icon: "Sheet" },
   { id: "perplexity", label: "Perplexity", icon: "Search" },
   { id: "chatgpt", label: "ChatGPT", icon: "MessageSquare" },
+  { id: "fluent", label: "Fluent", icon: "Users" },
 ];
 
 export const tutorials: Tutorial[] = [
@@ -1261,6 +1262,90 @@ response = client.chat.completions.create(
         "Webhooks enable real-time automations without the overhead of polling. Most SaaS apps support webhooks—check their API documentation to get started.",
     },
     relatedTutorials: ["triggers-and-actions", "make-http-module"],
+  },
+  {
+    id: "29",
+    slug: "google-sheet-to-fluentcommunity-member",
+    title: "Google Sheet to Community Member on the Free Fluent Plugins",
+    description:
+      "Turn a new row in a Google Sheet into a WordPress user who is in your FluentCommunity space, enrolled in a course, and emailed a link to set a password.",
+    category: "fluent",
+    tags: ["fluentcrm", "fluentcommunity", "google-sheets", "apps-script", "wordpress"],
+    views: 0,
+    likes: 0,
+    duration: "8 min read",
+    content: {
+      intro:
+        "People sign up somewhere else (a sales call, an event list, a form in another tool) and land in a Google Sheet. This automation reads each new row every five minutes, makes the person a WordPress user, adds them to a FluentCommunity space, enrolls them in a course, and FluentCRM emails them a link to set their password. Everything here runs on the free FluentCRM and FluentCommunity plugins from wordpress.org.",
+      sections: [
+        {
+          title: "What You Need",
+          content:
+            "A WordPress site with FluentCRM and FluentCommunity installed (we tested FluentCRM 3.3.7 and FluentCommunity 2.18.0), an application password for an admin user (Users > Profile > Application Passwords), and a Google Sheet whose first three columns are Email, First name and Last name. The fourth column is left empty: the script writes what it did there.",
+        },
+        {
+          title: "Why the Sheet Makes the Calls",
+          content:
+            "On the free plugins, FluentCRM's \"Create WordPress User\" action and FluentCommunity's \"Add to Space\" and \"Enroll to Courses\" automation actions are Pro features, and so are FluentCommunity's incoming webhooks. WordPress's own REST API and FluentCommunity's REST routes are free, so the sheet does the work with three calls, signed in with the application password.",
+          code: {
+            language: "http",
+            code: `POST /wp-json/wp/v2/users
+{ "username": "dee-4821", "email": "dee@example.com", "password": "<long random>" }
+
+POST /wp-json/fluent-community/v2/spaces/members/members
+{ "user_id": 3 }
+
+POST /wp-json/fluent-community/v2/admin/courses/2/students
+{ "user_id": 3 }`,
+          },
+        },
+        {
+          title: "The Welcome Email",
+          content:
+            "Adding someone to a space or a course sends no email by itself, so the person needs a way in. In FluentCRM, make a new automation with the free \"New User Sign Up\" trigger and one \"Send Custom Email\" action. Put the smart code {{user.password_reset_direct_link}} in the email as the button link: it takes them straight to the page where they choose a password, then they log in to your community portal.",
+        },
+        {
+          title: "Watch the User Roles Filter",
+          content:
+            "The \"New User Sign Up\" trigger has a Targeted User Roles filter. Leave it empty for this setup. When a user is made through the REST API with a role, WordPress adds the role after the sign-up event fires, so a filter set to Subscriber skips them and no email goes out. Leave the role out of the call, as the script does, and the user gets your site's default role.",
+        },
+        {
+          title: "The Apps Script",
+          content:
+            "In the sheet, open Extensions > Apps Script, paste the script, fill in the settings and run setup() once. It saves the application password in the script's properties, adds a trigger that runs every five minutes, and handles the first rows. Each row gets \"Added\" with the date and user ID, or the error WordPress gave. If the email already has an account, the script uses it instead of making a second one, and rows that already have a status are skipped.",
+          code: {
+            language: "javascript",
+            code: `const SETTINGS = {
+  siteUrl: 'https://your-site.com',  // no trailing slash
+  wpUser: 'admin',                     // an admin username
+  appPassword: '',                     // the application password
+  spaceSlug: 'members',                // the space's slug
+  courseId: 0,                         // the course's ID (0 = skip)
+};`,
+          },
+        },
+        {
+          title: "Try It in WordPress Playground",
+          content:
+            "This link opens a throwaway WordPress in your browser with both plugins, a Members space, a Getting Started course, the welcome automation, and one sample member already added by the same three calls. It opens on the FluentCRM dashboard, which shows the welcome email that went out. Playground lives only in your browser tab, so a Google Sheet can't reach it: connect the script to a real site when you're ready.",
+          links: [
+            {
+              label: "Open the example in WordPress Playground",
+              href: "https://playground.wordpress.net/#%7B%22%24schema%22%3A%22https%3A%2F%2Fplayground.wordpress.net%2Fblueprint-schema.json%22%2C%22meta%22%3A%7B%22title%22%3A%22FluentCRM%20%2B%20FluentCommunity%3A%20welcome%20new%20members%22%2C%22author%22%3A%22chowderr%22%7D%2C%22preferredVersions%22%3A%7B%22php%22%3A%228.3%22%2C%22wp%22%3A%22latest%22%7D%2C%22landingPage%22%3A%22%2Fwp-admin%2Fadmin.php%3Fpage%3Dfluentcrm-admin%22%2C%22login%22%3Atrue%2C%22plugins%22%3A%5B%22fluent-crm%22%2C%22fluent-community%22%5D%2C%22steps%22%3A%5B%7B%22step%22%3A%22setSiteOptions%22%2C%22options%22%3A%7B%22permalink_structure%22%3A%22%2F%25postname%25%2F%22%7D%7D%2C%7B%22step%22%3A%22runPHP%22%2C%22code%22%3A%22%3C%3Fphp%5Cnrequire%20%27%2Fwordpress%2Fwp-load.php%27%3B%5Cnwp_set_current_user%281%29%3B%5Cnfluentcrm_update_option%28%27fluentcrm_setup_wizard_ran%27%2C%20%27yes%27%29%3B%5Cnfunction%20ap_rest%28%24method%2C%20%24route%2C%20%24body%20%3D%20%5B%5D%29%20%7B%5Cn%20%20%20%20%24req%20%3D%20new%20WP_REST_Request%28%24method%2C%20%24route%29%3B%5Cn%20%20%20%20if%20%28%24body%29%20%7B%20%24req-%3Eset_header%28%27content-type%27%2C%20%27application%2Fjson%27%29%3B%20%24req-%3Eset_body%28wp_json_encode%28%24body%29%29%3B%20%7D%5Cn%20%20%20%20return%20rest_do_request%28%24req%29-%3Eget_data%28%29%3B%5Cn%7D%5Cnap_rest%28%27POST%27%2C%20%27%2Ffluent-community%2Fv2%2Fspaces%27%2C%20%5B%27space%27%20%3D%3E%20%5B%27title%27%20%3D%3E%20%27Members%27%2C%20%27privacy%27%20%3D%3E%20%27private%27%2C%20%27description%27%20%3D%3E%20%27Members%20only%27%5D%5D%29%3B%5Cnap_rest%28%27POST%27%2C%20%27%2Ffluent-community%2Fv2%2Fadmin%2Fcourses%27%2C%20%5B%27title%27%20%3D%3E%20%27Getting%20Started%27%2C%20%27description%27%20%3D%3E%20%27Start%20here%27%2C%20%27privacy%27%20%3D%3E%20%27private%27%2C%20%27course_type%27%20%3D%3E%20%27self_paced%27%2C%20%27status%27%20%3D%3E%20%27published%27%5D%29%3B%5Cn%24f%20%3D%20ap_rest%28%27POST%27%2C%20%27%2Ffluent-crm%2Fv2%2Ffunnels%27%2C%20%5B%27funnel%27%20%3D%3E%20%5B%27title%27%20%3D%3E%20%27Welcome%20new%20members%27%2C%20%27trigger_name%27%20%3D%3E%20%27user_register%27%5D%5D%29%3B%5Cnap_rest%28%27POST%27%2C%20%27%2Ffluent-crm%2Fv2%2Ffunnels%2F%27%20.%20%24f%5B%27funnel%27%5D-%3Eid%20.%20%27%2Fsequences%27%2C%20json_decode%28%27%7B%5C%22funnel_settings%5C%22%3A%20%7B%5C%22subscription_status%5C%22%3A%20%5C%22subscribed%5C%22%7D%2C%20%5C%22conditions%5C%22%3A%20%7B%5C%22update_type%5C%22%3A%20%5C%22update%5C%22%2C%20%5C%22user_roles%5C%22%3A%20%5B%5D%7D%2C%20%5C%22status%5C%22%3A%20%5C%22published%5C%22%2C%20%5C%22sequences%5C%22%3A%20%5B%7B%5C%22action_name%5C%22%3A%20%5C%22send_custom_email%5C%22%2C%20%5C%22type%5C%22%3A%20%5C%22action%5C%22%2C%20%5C%22title%5C%22%3A%20%5C%22Send%20Custom%20Email%5C%22%2C%20%5C%22description%5C%22%3A%20%5C%22Welcome%20email%5C%22%2C%20%5C%22settings%5C%22%3A%20%7B%5C%22send_email_to_type%5C%22%3A%20%5C%22contact%5C%22%2C%20%5C%22send_email_custom%5C%22%3A%20%5C%22%5C%22%2C%20%5C%22is_scheduled%5C%22%3A%20%5C%22no%5C%22%2C%20%5C%22campaign%5C%22%3A%20%7B%5C%22email_subject%5C%22%3A%20%5C%22Your%20account%20is%20ready%5C%22%2C%20%5C%22email_pre_header%5C%22%3A%20%5C%22%5C%22%2C%20%5C%22email_body%5C%22%3A%20%5C%22%3Cp%3EHi%20%7B%7Bcontact.first_name%7D%7D%2C%3C%2Fp%3E%3Cp%3EYour%20account%20is%20ready.%20Set%20your%20password%20here%3A%3C%2Fp%3E%3Cp%3E%3Ca%20href%3D%5C%5C%5C%5C%5C%22%7B%7Buser.password_reset_direct_link%7D%7D%5C%5C%5C%5C%5C%22%3ESet%20my%20password%3C%2Fa%3E%3C%2Fp%3E%3Cp%3EThen%20sign%20in%20to%20the%20community%3A%20%3Ca%20href%3D%5C%5C%5C%5C%5C%22%7B%7Bwp.url%7D%7D%2Fportal%5C%5C%5C%5C%5C%22%3E%7B%7Bwp.url%7D%7D%2Fportal%3C%2Fa%3E%3C%2Fp%3E%5C%22%2C%20%5C%22design_template%5C%22%3A%20%5C%22simple%5C%22%2C%20%5C%22template_id%5C%22%3A%20%5C%22%5C%22%2C%20%5C%22settings%5C%22%3A%20%7B%5C%22mailer_settings%5C%22%3A%20%7B%5C%22from_name%5C%22%3A%20%5C%22%5C%22%2C%20%5C%22from_email%5C%22%3A%20%5C%22%5C%22%2C%20%5C%22reply_to_name%5C%22%3A%20%5C%22%5C%22%2C%20%5C%22reply_to_email%5C%22%3A%20%5C%22%5C%22%2C%20%5C%22is_custom%5C%22%3A%20%5C%22no%5C%22%7D%7D%7D%7D%7D%5D%7D%27%2C%20true%29%29%3B%5Cn%22%7D%2C%7B%22step%22%3A%22runPHP%22%2C%22code%22%3A%22%3C%3Fphp%5Cnrequire%20%27%2Fwordpress%2Fwp-load.php%27%3B%5Cnwp_set_current_user%281%29%3B%5Cnfunction%20ap_rest%28%24method%2C%20%24route%2C%20%24body%20%3D%20%5B%5D%29%20%7B%5Cn%20%20%20%20%24req%20%3D%20new%20WP_REST_Request%28%24method%2C%20%24route%29%3B%5Cn%20%20%20%20if%20%28%24body%29%20%7B%20%24req-%3Eset_header%28%27content-type%27%2C%20%27application%2Fjson%27%29%3B%20%24req-%3Eset_body%28wp_json_encode%28%24body%29%29%3B%20%7D%5Cn%20%20%20%20return%20rest_do_request%28%24req%29-%3Eget_data%28%29%3B%5Cn%7D%5Cn%24course%20%3D%20%5C%5CFluentCommunity%5C%5CModules%5C%5CCourse%5C%5CModel%5C%5CCourse%3A%3Awhere%28%27slug%27%2C%20%27getting-started%27%29-%3Efirst%28%29%3B%5Cn%2F%2F%20What%20your%20outside%20app%20does%20for%20each%20new%20person%3A%20three%20REST%20calls.%5Cn%24user%20%3D%20ap_rest%28%27POST%27%2C%20%27%2Fwp%2Fv2%2Fusers%27%2C%20%5B%27username%27%20%3D%3E%20%27cora%27%2C%20%27email%27%20%3D%3E%20%27cora%40example.com%27%2C%20%27first_name%27%20%3D%3E%20%27Cora%27%2C%20%27last_name%27%20%3D%3E%20%27Ellis%27%2C%20%27password%27%20%3D%3E%20wp_generate_password%2824%29%5D%29%3B%5Cnap_rest%28%27POST%27%2C%20%27%2Ffluent-community%2Fv2%2Fspaces%2Fmembers%2Fmembers%27%2C%20%5B%27user_id%27%20%3D%3E%20%24user%5B%27id%27%5D%5D%29%3B%5Cnap_rest%28%27POST%27%2C%20%27%2Ffluent-community%2Fv2%2Fadmin%2Fcourses%2F%27%20.%20%24course-%3Eid%20.%20%27%2Fstudents%27%2C%20%5B%27user_id%27%20%3D%3E%20%24user%5B%27id%27%5D%5D%29%3B%5Cn%22%7D%5D%7D",
+            },
+          ],
+        },
+      ],
+      conclusion:
+        "Three REST calls and one free FluentCRM automation give you sign-ups from anywhere without Pro add-ons. The same calls work from any tool that can send a web request, so the sheet is only one way to start them.",
+    },
+    relatedTutorials: ["google-sheets-automation", "webhook-fundamentals"],
+    files: {
+      interest: "sheet-to-member",
+      title: "Get the files",
+      description:
+        "We'll email you the full Apps Script and the Playground setup file. You'll also get our newsletter, and you can leave it any time.",
+    },
   },
 ];
 

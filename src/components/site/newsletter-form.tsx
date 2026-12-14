@@ -32,7 +32,17 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 const TRY_AGAIN = "Something went wrong. Please try again in a moment.";
 
-export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) {
+/**
+ * `interest` names files the Hub emails after the person confirms (a tutorial's
+ * `files.interest`); without it the form is a plain newsletter sign-up.
+ */
+export function NewsletterForm({
+  tone = "light",
+  interest,
+}: {
+  tone?: "light" | "dark";
+  interest?: string;
+}) {
   const fieldId = useId();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
@@ -88,7 +98,7 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) 
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, company: form.get("company"), turnstile: token }),
+        body: JSON.stringify({ email, company: form.get("company"), turnstile: token, interest }),
       });
       if (res.ok) {
         setState("done");
@@ -115,7 +125,11 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) 
     return (
       <div role="status" className="bg-green-light text-ink w-full rounded-[12px] px-5 py-4 sm:max-w-[447px]">
         <p className="text-h5 font-serif font-semibold">Check your inbox.</p>
-        <p className="text-body-s">Click the link in our email to confirm, and you’re on the list.</p>
+        <p className="text-body-s">
+          {interest
+            ? "Click the link in our email to confirm, and we’ll send the files right after."
+            : "Click the link in our email to confirm, and you’re on the list."}
+        </p>
       </div>
     );
   }

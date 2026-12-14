@@ -15,13 +15,15 @@ export type TutorialCategory =
   | "linkedin"
   | "google-sheets"
   | "perplexity"
-  | "chatgpt";
+  | "chatgpt"
+  | "fluent";
 
 export interface TutorialSection {
   title: string;
   content: string;
   image?: string;
   code?: { language: string; code: string };
+  links?: { label: string; href: string }[];
 }
 
 export interface TutorialContent {
@@ -43,6 +45,8 @@ export interface Tutorial {
   duration: string;
   content: TutorialContent;
   relatedTutorials?: string[];
+  /** Files emailed after a newsletter sign-up; `interest` names them for the Hub. */
+  files?: { interest: string; title: string; description: string };
 }
 
 export type SortOption = "popular" | "newest" | "alphabetical";

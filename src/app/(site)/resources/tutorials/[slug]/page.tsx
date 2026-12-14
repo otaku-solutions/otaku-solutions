@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/site/button";
 import { dmMono } from "@/components/site/fonts";
+import { NewsletterForm } from "@/components/site/newsletter-form";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PhoneBar, SiteHeader } from "@/components/site/site-header";
 import { CodeBlock } from "@/components/site/tutorials/code-block";
@@ -59,6 +60,7 @@ export default async function TutorialPage({ params }: Props) {
   const { intro, sections, conclusion } = t.content;
   const toc = [
     ...sections.map((s) => ({ id: anchor(s.title), title: s.title })),
+    ...(t.files ? [{ id: "get-the-files", title: t.files.title }] : []),
     ...(conclusion ? [{ id: "wrap-up", title: "Wrap-up" }] : []),
   ];
   const related = keepGoing(t);
@@ -114,8 +116,32 @@ export default async function TutorialPage({ params }: Props) {
                 </h2>
                 <p className="text-body-m">{s.content}</p>
                 {s.code && <CodeBlock language={s.code.language} code={s.code.code} />}
+                {s.links?.map((l) => (
+                  <ButtonLink
+                    key={l.href}
+                    href={l.href}
+                    external={l.href.startsWith("http")}
+                    variant="secondary"
+                    className="w-full sm:w-auto sm:self-start"
+                  >
+                    {l.label} →
+                  </ButtonLink>
+                ))}
               </section>
             ))}
+            {t.files && (
+              <section
+                id="get-the-files"
+                aria-labelledby="get-the-files-title"
+                className="border-rule flex scroll-mt-24 flex-col gap-3 rounded-[16px] border p-6 sm:p-7"
+              >
+                <h2 id="get-the-files-title" className="text-h5">
+                  {t.files.title}
+                </h2>
+                <p className="text-body-m">{t.files.description}</p>
+                <NewsletterForm interest={t.files.interest} />
+              </section>
+            )}
             {conclusion && (
               <section
                 id="wrap-up"
