@@ -1,3 +1,4 @@
+import { COHORT } from "@/components/site/cohort/cohort-dates";
 import Link from "next/link";
 
 /**
@@ -9,13 +10,13 @@ export function AnnouncementBar() {
   return (
     <Link
       href="/cohort"
-      className="flex items-center justify-center gap-4 bg-navy px-6 py-3 text-left text-label-xs font-bold text-cream hover:underline sm:px-0 sm:whitespace-nowrap"
+      className="bg-navy text-label-xs text-cream flex items-center justify-center gap-4 px-6 py-3 text-left font-bold hover:underline sm:px-0 sm:whitespace-nowrap"
     >
       <span>
         LIVE COHORT · Build your first app or tool with your favorite AI coding agent · 5 weeks ·
-        Starts&nbsp;Nov&nbsp;19
+        {COHORT.barDate.replace(/ /g, "\u00a0")}
       </span>
-      <span className="shrink-0 whitespace-nowrap text-peach">Find out more →</span>
+      <span className="text-peach shrink-0 whitespace-nowrap">Find out more →</span>
     </Link>
   );
 }
