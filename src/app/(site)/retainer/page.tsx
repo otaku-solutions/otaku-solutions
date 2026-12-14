@@ -108,12 +108,12 @@ export default function RetainerPage() {
             },
             {
               title: "Same-day response",
-              tag: "PRIVATE CHANNEL",
+              tag: "CLIENT DESK + EMAIL",
               icon: I("message-circle-cream-sm"),
               iconLarge: I("message-circle-cream"),
               visual: <ChannelVisual />,
               body: [
-                "In a private channel.",
+                "Through your Client Desk and email.",
                 "Sent before 10pm your time on a business day, the reply lands that day.",
               ],
             },

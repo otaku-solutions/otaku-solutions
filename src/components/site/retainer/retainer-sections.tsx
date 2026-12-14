@@ -33,14 +33,14 @@ export function QueueVisual() {
   );
 }
 
-/** "Same-day response": a private channel with a same-day reply. */
+/** "Same-day response": a request through Client Desk with a same-day reply. */
 export function ChannelVisual() {
   const MSG = "flex flex-col gap-1 rounded-[12px] px-[18px] py-3";
   const WHO = "text-[0.6875rem] leading-[1.4] font-bold tracking-[0.08em]";
   return (
     <div className={PANEL}>
       <div className={`${CARD} gap-3.5`}>
-        <p className="text-label-s text-muted font-bold"># your-private-channel</p>
+        <p className="text-label-s text-muted font-bold">YOUR CLIENT DESK</p>
         <div className={`${MSG} bg-white`}>
           <p className={`${WHO} text-muted`}>YOU · 2:15 PM</p>
           <p className="text-body-m sm:text-body-l">
