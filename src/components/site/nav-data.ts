@@ -29,8 +29,8 @@ export const CHECKOUT = {
 
 // External destinations that aren't in the Figma file yet.
 export const EXTERNAL = {
-  liveWorkshops: "#",
-  youtube: "#",
+  liveWorkshops: "https://luma.com/otaku-solutions",
+  youtube: "https://www.youtube.com/@otakusolutions",
   // Fluent Forms application on the hub; each submission becomes a pending FluentAffiliate affiliate.
   partnerApplication: "https://hub.otakusolutions.io/partner-application/",
 } as const;
