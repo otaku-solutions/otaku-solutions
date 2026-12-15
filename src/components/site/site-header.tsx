@@ -162,15 +162,11 @@ function DesktopNav({ onDark }: { onDark: boolean }) {
             >
               {group.label} ▾
             </button>
-            {isOpen && (
-              <div id={id} className="absolute top-full left-0 z-50 pt-3">
-                <Dropdown
-                  heading={group.heading}
-                  items={group.items}
-                  onPick={() => setOpen(null)}
-                />
-              </div>
-            )}
+            {/* Always in the HTML, hidden until opened, so crawlers find every page
+                the menu links to (otaku-7ej.10). */}
+            <div id={id} hidden={!isOpen} className="absolute top-full left-0 z-50 pt-3">
+              <Dropdown heading={group.heading} items={group.items} onPick={() => setOpen(null)} />
+            </div>
           </div>
         );
       })}
