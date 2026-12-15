@@ -6,7 +6,7 @@ export const contentType = shareContentType;
 
 export default function Image() {
   return shareImage({
-    eyebrow: "FOR INDIVIDUALS · OPENING SOON",
+    eyebrow: "FOR INDIVIDUALS · FROM $99 A MONTH",
     title: "Membership",
     tagline: "Keep learning without booking anything.",
     photo: "membership.jpg",
