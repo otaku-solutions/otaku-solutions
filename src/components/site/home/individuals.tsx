@@ -2,7 +2,7 @@ import { ButtonLink } from "../button";
 
 const CARDS = [
   {
-    eyebrow: "MEMBERSHIP · OPENING SOON",
+    eyebrow: "MEMBERSHIP · FROM $99 A MONTH",
     title: "Membership",
     href: "/membership",
     points: [
