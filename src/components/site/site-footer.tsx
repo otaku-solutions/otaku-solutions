@@ -38,7 +38,6 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { label: "Vibe Code Literacy", href: "/free#vibe-code-literacy" },
       { label: "Tutorials", href: "/resources/tutorials" },
       { label: "Live workshops", href: EXTERNAL.liveWorkshops, external: true },
-      { label: "YouTube", href: EXTERNAL.youtube, external: true },
     ],
   },
   {

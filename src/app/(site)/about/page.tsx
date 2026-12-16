@@ -157,7 +157,7 @@ export default function AboutPage() {
         />
         <HomeStartFree
           title="Try a lesson before you spend a dollar"
-          intro="Take a free course, join a free live workshop, or watch on YouTube. Then decide."
+          intro="Take a free course or join a free live workshop. Then decide."
           wideIntro
         />
         <KeyFacts
@@ -183,7 +183,7 @@ export default function AboutPage() {
             },
             {
               label: "Free learning",
-              value: "Two free courses, free live workshops on Luma, and YouTube",
+              value: "Two free courses and free live workshops on Luma",
             },
           ]}
         />

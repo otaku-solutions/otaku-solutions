@@ -38,6 +38,7 @@ export default function RetainerPage() {
         tagline="An automation department, without hiring one."
         intro="A flat monthly fee for unlimited requests, one active at a time."
         stamps={["UNLIMITED REQUESTS", "ONE ACTIVE AT A TIME", "PAUSE ANY MONTH"]}
+        priceNote="From $1,500 a month, set on the free call"
         callNote="The free call is where we check the Retainer fits."
         callNoteInline
         membershipLink={false}

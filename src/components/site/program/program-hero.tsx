@@ -22,6 +22,7 @@ export function ProgramHero({
   eyebrow = "PROGRAM · FOR COMPANIES",
   callNote = "Free, 30 minutes. Bring the work that’s eating your week and leave with a plan.",
   callNoteInline = false,
+  priceNote,
   membershipLink = true,
   paidCall = false,
   cta,
@@ -42,6 +43,8 @@ export function ProgramHero({
   callNote?: string;
   /** Call note beside the button (Services) instead of under it. */
   callNoteInline?: boolean;
+  /** Price line directly above the call button (Retainer). */
+  priceNote?: string;
   membershipLink?: boolean;
   /** Book through the paid checkout instead of the free call (Services). */
   paidCall?: boolean;
@@ -86,6 +89,7 @@ export function ProgramHero({
               </li>
             ))}
           </ul>
+          {priceNote && <p className="text-h5 font-serif font-semibold">{priceNote}</p>}
           {cta ?? (
             <div
               className={`flex w-full flex-col items-start gap-2.5 ${callNoteInline ? "sm:flex-row sm:items-center sm:gap-4 lg:whitespace-nowrap" : ""}`}

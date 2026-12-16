@@ -196,7 +196,6 @@ export default function MembershipPage() {
                   label: "Workshop recordings",
                   cells: [no, yes("Every members’ workshop, to rewatch any time")],
                 },
-                { label: "Videos on YouTube", cells: [yes(), yes()] },
               ],
             },
             {

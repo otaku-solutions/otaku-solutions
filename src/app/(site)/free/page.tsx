@@ -31,7 +31,7 @@ export default function FreePage() {
         title="Start free"
         tagline="Try how we teach before you spend anything."
         intro="Whether you’re a team or learning on your own: self-paced courses, live workshops and videos."
-        stamps={["SELF-PACED COURSES", "LIVE WORKSHOPS", "YOUTUBE"]}
+        stamps={["SELF-PACED COURSES", "LIVE WORKSHOPS"]}
         membershipLink={false}
         cta={
           <div className="flex w-full flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-4">
@@ -63,8 +63,8 @@ export default function FreePage() {
           modules={VCL_MODULES}
         />
         <ProgramTour
-          heading="Live, and on YouTube"
-          label="Live workshops and videos"
+          heading="Build live with us"
+          label="Live workshops"
           weeks="FREE"
           parts={LIVE_TOUR}
         />

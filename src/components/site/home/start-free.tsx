@@ -20,8 +20,8 @@ const CARDS = [
   },
   {
     eyebrow: "FREE · LIVE",
-    title: "Workshops and videos",
-    body: "Free live build workshops on Luma, and videos on YouTube.",
+    title: "Free live workshops",
+    body: "Build along with us in free live workshops on Luma.",
     cta: "See upcoming workshops →",
     href: EXTERNAL.liveWorkshops,
     external: true,
