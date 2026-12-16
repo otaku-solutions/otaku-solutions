@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useId, useRef, useState } from "react";
+import { trackMatomoEvent } from "./matomo-track";
 
 /*
  * Newsletter sign-up: an inline email field that adds the person to the Hub's
@@ -91,6 +92,7 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) 
         body: JSON.stringify({ email, company: form.get("company"), turnstile: token }),
       });
       if (res.ok) {
+        trackMatomoEvent("Newsletter", "Subscribed: newsletter");
         setState("done");
         return;
       }
