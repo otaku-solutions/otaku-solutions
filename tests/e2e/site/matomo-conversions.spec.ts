@@ -21,8 +21,16 @@ async function stubHub(page: Page) {
   );
 }
 
+function fromOrigin(url: string, origin: string): boolean {
+  try {
+    return new URL(url).origin === origin;
+  } catch {
+    return false;
+  }
+}
+
 function frameAt(page: Page, origin: string): Frame {
-  const f = page.frames().find((fr) => fr.url().startsWith(origin));
+  const f = page.frames().find((fr) => fromOrigin(fr.url(), origin));
   if (!f) throw new Error(`no frame from ${origin}`);
   return f;
 }
@@ -50,7 +58,7 @@ async function sync(page: Page, hub: Frame, height: number) {
 async function openBooking(page: Page, path: string) {
   await stubHub(page);
   await page.goto(path);
-  await expect.poll(() => page.frames().some((f) => f.url().startsWith(OTHER))).toBe(true);
+  await expect.poll(() => page.frames().some((f) => fromOrigin(f.url(), OTHER))).toBe(true);
   const hub = frameAt(page, HUB);
   await sync(page, hub, 1201);
   return hub;
