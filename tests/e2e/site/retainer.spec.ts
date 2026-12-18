@@ -16,3 +16,13 @@ test.describe("/retainer same-day response", () => {
     ).toBeAttached();
   });
 });
+
+test.describe("/retainer price line", () => {
+  test("shows the starting price beside the first call to action", async ({ page }) => {
+    await page.goto("/retainer");
+    const hero = page.locator("section").first();
+    const price = hero.getByText("From $1,500 a month, set on the free call", { exact: true });
+    await expect(price).toBeVisible();
+    await expect(hero.getByRole("link", { name: "Book a free call →" })).toBeVisible();
+  });
+});

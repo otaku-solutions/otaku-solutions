@@ -66,24 +66,6 @@ function LiveVisual() {
   );
 }
 
-/** "YouTube": a sample video card. */
-function YouTubeVisual() {
-  return (
-    <div className={PANEL}>
-      <div className="bg-cream flex w-full max-w-[480px] flex-col items-start gap-3 rounded-[16px] p-4 sm:p-5">
-        <div className="bg-midnight flex aspect-[440/248] w-full items-center justify-center rounded-[10px]">
-          <img src={I("youtube-peach")} alt="" width={64} height={64} className="size-16" />
-        </div>
-        <p className="text-h5 font-serif font-semibold">A build, start to finish</p>
-        <p className="text-body-xs text-muted flex items-center gap-2.5">
-          <img src={I("youtube-ink-sm")} alt="" width={18} height={18} className="size-[18px]" />
-          Otaku Solutions · Sample
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export const LIVE_TOUR: TourPart[] = [
   {
     title: "Free live workshops",
@@ -92,13 +74,5 @@ export const LIVE_TOUR: TourPart[] = [
     iconLarge: I("radio-cream"),
     visual: <LiveVisual />,
     body: ["Live build workshops on Luma.", "Build along with us, free."],
-  },
-  {
-    title: "YouTube",
-    tag: "VIDEOS",
-    icon: I("circle-play-cream-sm"),
-    iconLarge: I("circle-play-cream"),
-    visual: <YouTubeVisual />,
-    body: ["Videos on YouTube.", "Watch whenever you like."],
   },
 ];
