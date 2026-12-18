@@ -13,10 +13,10 @@ export type CohortConfig = {
 };
 
 export const COHORT_CONFIG: CohortConfig = {
-  // Owner's dates (2026-12-14): kickoff Tue Jan 5, 2027; demo day Fri Feb 12, 2027.
-  kickoff: "2027-01-05",
+  // Owner's dates (2026-12-16): kickoff Tue Jan 19, 2027; demo day Fri Feb 26, 2027.
+  kickoff: "2027-01-19",
   sessionTime: { pacific: "11am PT", full: "11am Pacific (2pm Eastern)" },
-  moved: { "2027-01-18": { to: "2027-01-19", reason: "Martin Luther King Jr. Day" } },
+  moved: { "2027-02-15": { to: "2027-02-16", reason: "Presidents’ Day" } },
   breaks: [],
 };
 
