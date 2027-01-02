@@ -4,8 +4,8 @@ import { tutorials } from "@/lib/content/tutorials-content";
 
 const SITE = "https://otakusolutions.io";
 
-// Public pages only. Unlisted and private pages (playground, admin, demo, testimonial
-// links, /membership and /cohort) stay out and send a noindex header (next.config.ts).
+// Public pages only. Private pages (playground, admin, demo, testimonial links) stay out
+// and send a noindex header (next.config.ts).
 const PAGES = [
   "",
   "/services",

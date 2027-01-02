@@ -9,7 +9,7 @@ import { SiteFooter } from "../site-footer";
  */
 
 /** Set when the legal text is published or changed. */
-export const LEGAL_LAST_UPDATED = "September 30, 2026";
+export const LEGAL_LAST_UPDATED = "January 2, 2027";
 
 const TABS = [
   { key: "privacy", label: "Privacy", href: "/privacy" },
@@ -24,14 +24,11 @@ export function LegalPage({
   title,
   intro,
   sections,
-  before,
 }: {
   current: (typeof TABS)[number]["key"];
   title: string;
   intro: string;
   sections: LegalSection[];
-  /** Content above the first section (Refund Policy "At a glance"). */
-  before?: React.ReactNode;
 }) {
   return (
     <>
@@ -80,7 +77,6 @@ export function LegalPage({
           </ul>
         </nav>
         <article className="bg-paper border-rule flex w-full min-w-0 flex-col gap-10 rounded-[24px] border px-6 py-8 sm:p-10 lg:max-w-[760px] lg:p-14">
-          {before}
           {sections.map((s) => (
             <section key={s.id} id={s.id} className="flex scroll-mt-24 flex-col gap-3">
               <h2 className="text-h5">{s.title}</h2>

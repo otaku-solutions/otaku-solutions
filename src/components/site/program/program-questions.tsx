@@ -9,8 +9,6 @@ export type Question = {
   q: string;
   a: string;
   bookCall?: boolean;
-  /** Link after the answer (Membership: "See Otaku for Teams →"). */
-  link?: { href: string; label: string };
 };
 
 /**
@@ -76,14 +74,6 @@ export function ProgramQuestions({
                       </Link>
                     ) : (
                       item.a
-                    )}
-                    {item.link && (
-                      <>
-                        {" "}
-                        <Link href={item.link.href} className="text-rust font-bold hover:underline">
-                          {item.link.label}
-                        </Link>
-                      </>
                     )}
                   </p>
                 </div>

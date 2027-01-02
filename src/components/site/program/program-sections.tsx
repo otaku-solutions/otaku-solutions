@@ -25,34 +25,15 @@ function IconBadge({
   );
 }
 
-/**
- * "Enrolment note · is this you?" margin note. Membership reuses it for the cohort note and
- * "The short version", with its own eyebrow and an optional link.
- */
-export function EnrolmentNote({
-  text,
-  eyebrow = "ENROLMENT NOTE · IS THIS YOU?",
-  link,
-}: {
-  text: string;
-  eyebrow?: string;
-  link?: { href: string; label: string };
-}) {
+/** "Enrolment note · is this you?" margin note. */
+export function EnrolmentNote({ text }: { text: string }) {
   return (
     <section className="bg-cream py-12 sm:py-[72px]">
       <div className="container-site flex gap-5 sm:gap-7">
         <span aria-hidden className="bg-peach w-[3px] shrink-0" />
         <div className="flex flex-col gap-1.5">
-          <p className="text-label-xxs text-rust font-bold">{eyebrow}</p>
+          <p className="text-label-xxs text-rust font-bold">ENROLMENT NOTE · IS THIS YOU?</p>
           <p className="text-quote-m font-serif font-semibold italic">{text}</p>
-          {link && (
-            <Link
-              href={link.href}
-              className="text-label-m text-rust self-start font-bold hover:underline"
-            >
-              {link.label}
-            </Link>
-          )}
         </div>
       </div>
     </section>
@@ -68,8 +49,7 @@ export type Objective = {
 };
 
 /**
- * "Learning objectives" on a ruled page. Cohort reuses it for "What you walk away with"
- * (no intro line, no margin notes).
+ * "Learning objectives" on a ruled page. About reuses it with no intro line.
  */
 export function LearningObjectives({
   items,

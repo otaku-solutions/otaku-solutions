@@ -10,7 +10,6 @@ const SENTENCE =
 const pages = [
   "/",
   "/about",
-  "/membership",
   "/teams",
   "/partners",
   "/services",
@@ -69,16 +68,6 @@ test.describe("company sentence and owner title", () => {
       "https://chowderr.dev"
     );
     await expect(page.locator("main")).toContainText("Chief Automation Officer and/or CTO");
-  });
-
-  test("/membership marks Department workshops as not included in the Membership", async ({
-    request,
-  }) => {
-    const html = await (await request.get("/membership")).text();
-    const start = html.indexOf(">Department workshops<");
-    const row = html.slice(start, html.indexOf(">Office hours<", start));
-    expect(start).toBeGreaterThan(-1);
-    expect(row.match(/Not included/g) ?? []).toHaveLength(2);
   });
 
   test("llms.txt uses the company sentence and the current title", async ({ request }) => {

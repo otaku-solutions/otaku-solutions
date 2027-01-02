@@ -1,15 +1,17 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { NAV_GROUPS } from "../../../src/components/site/nav-data";
 
 // otaku-8lf: the site sells to businesses only. Free courses and offers for individuals
-// live on the personal site; the free 30-minute call stays. /cohort and /membership stay
-// reachable by direct URL for the running cohort, unlisted and noindex.
+// live on the personal site; the free 30-minute call stays. The Membership and the live
+// cohort moved to the personal site's community: /membership and /cohort redirect there.
 
-const UNLISTED = ["/cohort", "/membership"];
-// Legal pages keep the Membership and Cohort rules while the running cohort's buyers need them.
-const LEGAL = ["/terms", "/refunds", "/privacy"];
+const REMOVED = {
+  "/free": "https://chowderr.dev/#courses",
+  "/membership": "https://chowderr.dev/community",
+  "/cohort": "https://chowderr.dev/community",
+};
 
 const src = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 
@@ -34,6 +36,16 @@ const OFFERS_FOR_INDIVIDUALS = [
   /learning on your own/i,
   /just you\?/i,
   /live cohort/i,
+  /membership/i,
+  /\bcohort\b/i,
+];
+
+// The January cohort's dates and the Membership and cohort prices.
+const COHORT_DATES_AND_PRICES = [
+  /\bJan(uary)?\.? 5\b/i,
+  /\bJan(uary)?\.? 19\b/i,
+  /\bFeb(ruary)?\.? 12\b/i,
+  /\$(99|297|597)\b/,
 ];
 
 test.describe("business-only site", () => {
@@ -94,12 +106,9 @@ test.describe("business-only site", () => {
     for (const path of paths) {
       await page.goto(path);
       const text = await page.locator("body").innerText();
-      const legal = LEGAL.includes(path);
-      for (const pattern of OFFERS_FOR_INDIVIDUALS) {
-        if (legal && pattern.source === "live cohort") continue;
+      for (const pattern of [...OFFERS_FOR_INDIVIDUALS, ...COHORT_DATES_AND_PRICES]) {
         expect(text, `${path}: ${pattern}`).not.toMatch(pattern);
       }
-      if (!legal) expect(text, path).not.toMatch(/membership/i);
       expect(withoutFreeCall(text), path).not.toMatch(/\bfree\b/i);
     }
   });
@@ -124,29 +133,31 @@ test.describe("business-only site", () => {
     }
   });
 
-  test("/free sends a permanent redirect to the personal site's courses", async ({ request }) => {
-    const res = await request.get("/free", { maxRedirects: 0 });
-    expect(res.status()).toBe(308);
-    expect(res.headers()["location"]).toBe("https://chowderr.dev/#courses");
-  });
-
-  for (const path of UNLISTED) {
-    test(`${path} loads by direct URL and is noindex`, async ({ page }) => {
-      const res = await page.goto(path);
-      expect(res?.status()).toBe(200);
-      expect(res?.headers()["x-robots-tag"]).toMatch(/noindex/);
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  for (const [path, destination] of Object.entries(REMOVED)) {
+    test(`${path} sends a permanent redirect to ${destination}`, async ({ request }) => {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status()).toBe(308);
+      expect(res.headers()["location"]).toBe(destination);
     });
   }
 
-  test("sitemap and llms.txt leave out the unlisted and removed pages", async ({ request }) => {
+  test("the Membership and cohort pages and their rules are gone from the source", () => {
+    for (const dir of ["src/app/(site)/membership", "src/app/(site)/cohort"]) {
+      expect(existsSync(join(process.cwd(), dir)), dir).toBe(false);
+    }
+    for (const f of ["src/app/(site)/terms/page.tsx", "src/app/(site)/refunds/page.tsx"]) {
+      expect(src(f), f).not.toMatch(/membership|cohort/i);
+    }
+  });
+
+  test("sitemap and llms.txt leave out the removed pages", async ({ request }) => {
     const paths = await sitemapPaths(request);
-    for (const path of [...UNLISTED, "/free"]) expect(paths).not.toContain(path);
+    for (const path of Object.keys(REMOVED)) expect(paths).not.toContain(path);
 
     const llms = await (await request.get("/llms.txt")).text();
     expect(llms).not.toMatch(/otakusolutions\.io\/(free|membership|cohort)\b/);
     expect(llms).not.toMatch(
-      /for individuals|start free|membership|\bfree\b(?! (30-minute )?call)/i
+      /for individuals|start free|membership|cohort|\bfree\b(?! (30-minute )?call)/i
     );
   });
 

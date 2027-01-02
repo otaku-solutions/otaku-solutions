@@ -4,7 +4,7 @@ import { ServiceVisual } from "../services/services-sections";
 
 /*
  * Otaku for Teams "What's included" tour (Figma component "Tour · Membership included (click
- * the tabs)" 106:1529, seven parts). The unlisted Membership page reuses it with its own wording.
+ * the tabs)" 106:1529, seven parts).
  */
 
 const I = (name: string) => `/site/icons/${name}.svg`;
@@ -61,8 +61,9 @@ function DayOneVisual() {
   );
 }
 
-/** "Certificates": a sample certificate and the places to share it. Cohort passes its own course. */
-export function CertificateVisual({ course = "AI Education" }: { course?: string }) {
+/** "Certificates": a sample certificate and the places to share it. */
+function CertificateVisual() {
+  const course = "AI Education";
   const SMALL = "text-[0.6875rem] leading-[1.4] font-bold tracking-[0.08em]";
   return (
     <div className={`${PANEL} flex-col gap-8 py-10 lg:flex-row lg:items-center lg:gap-6 lg:py-0`}>

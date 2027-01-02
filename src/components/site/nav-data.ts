@@ -15,19 +15,6 @@ export const PAID_CALL_URL = "https://book.otakusolutions.io";
 // Custom form on otaku-booking for buying a block of hours.
 export const BUY_HOURS_URL = "https://book.otakusolutions.io/book";
 
-// FluentCart instant checkout on the hub: one link per price (the FluentCart variation id).
-// Only the unlisted /membership and /cohort pages use these, for the running cohort.
-const hubCheckout = (variation: number) =>
-  `https://hub.otakusolutions.io/?fluent-cart=instant_checkout&item_id=${variation}&quantity=1`;
-
-export const CHECKOUT = {
-  membershipMonthly: hubCheckout(3),
-  membershipQuarterly: hubCheckout(4),
-  membership6Months: hubCheckout(5),
-  membershipAnnual: hubCheckout(6),
-  cohortPass: hubCheckout(2),
-} as const;
-
 // External destinations that aren't in the Figma file yet.
 export const EXTERNAL = {
   liveWorkshops: "https://luma.com/otaku-solutions",

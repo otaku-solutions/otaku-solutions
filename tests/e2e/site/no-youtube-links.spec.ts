@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // otaku-wie: the site no longer links to or mentions the YouTube channel. The header
 // menu and footer render on every page, so these pages cover the shared links plus
 // every page that described the channel.
-const pages = ["/", "/about", "/retainer", "/membership"];
+const pages = ["/", "/about", "/retainer"];
 
 test.describe("no YouTube channel links", () => {
   for (const path of pages) {

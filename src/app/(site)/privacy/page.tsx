@@ -61,7 +61,7 @@ export default function PrivacyPage() {
           body: (
             <>
               <ul>
-                <li>To run the programs, cohort, membership and services you signed up for.</li>
+                <li>To run the programs and services you signed up for.</li>
                 <li>To reply to you and to book calls.</li>
                 <li>
                   To send the emails you asked for: waitlist updates, course emails, and our
