@@ -16,7 +16,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "About | Otaku Solutions" },
   description:
-    "Otaku Solutions teaches, consults on and builds AI automation. Where your systems and agents come to life. Led by Tylan Miller, CAO · CTO.",
+    "Otaku Solutions is a technology firm that educates, consults, and develops internal tools and automated workflows for businesses and organizations. Led by Tylan Miller, CTAO.",
   alternates: { canonical: "/about" },
 };
 
@@ -31,8 +31,8 @@ export default function AboutPage() {
         eyebrow="ABOUT"
         title="Otaku Solutions"
         tagline={["Where your systems and agents", "come to life."]}
-        intro="Otaku Solutions is an automation and AI agency that educates, consults, and develops internal tools and automated workflows for businesses and organizations."
-        stamps={["SINCE 2020", "CAO · CTO"]}
+        intro="Otaku Solutions is a technology firm that educates, consults, and develops internal tools and automated workflows for businesses and organizations."
+        stamps={["SINCE 2020", "CTAO"]}
         callNote="Free, 30 minutes."
         callNoteInline
         membershipLink={false}
@@ -103,7 +103,7 @@ export default function AboutPage() {
               icon: I("users-rust-lg"),
               eyebrow: "FOR COMPANIES",
               title: "Otaku for Teams",
-              body: "AI training all year, for everyone on your team.",
+              body: "Training in automation and AI all year, for everyone on your team.",
               cta: "See Otaku for Teams →",
             },
             {
@@ -163,7 +163,7 @@ export default function AboutPage() {
         <KeyFacts
           facts={[
             { label: "Running since", value: "2020" },
-            { label: "Led by", value: "Tylan Miller, CAO · CTO" },
+            { label: "Led by", value: "Tylan Miller, CTAO" },
             { label: "Based in", value: "Los Angeles, CA" },
             { label: "Experience", value: "16 years of API and workflow experience" },
             {

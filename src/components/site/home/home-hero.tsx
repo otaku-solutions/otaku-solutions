@@ -71,9 +71,8 @@ export function HomeHero() {
             </p>
           </div>
           <p className="text-body-l max-w-[640px]">
-            Otaku Solutions is an automation and AI agency that educates, consults, and develops
-            internal tools and automated workflows so your team spends its hours on the work only
-            people can do.
+            Otaku Solutions is a technology firm that educates, consults, and develops internal
+            tools and automated workflows for businesses and organizations.
           </p>
           <div className="flex w-full flex-col gap-2.5 [text-shadow:none] sm:w-auto sm:flex-row sm:gap-4">
             <ButtonLink

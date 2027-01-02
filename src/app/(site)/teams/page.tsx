@@ -13,7 +13,9 @@ import { IconCards, ProgramCards } from "@/components/site/teams/teams-sections"
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Otaku for Teams: year-round AI training | Otaku Solutions" },
+  title: {
+    absolute: "Otaku for Teams: year-round training in automation and AI | Otaku Solutions",
+  },
   description:
     "Weekly live workshops, office hours and all four programs for every employee, all year, with a dashboard that tracks progress.",
   alternates: { canonical: "/teams" },
@@ -33,7 +35,7 @@ export default function TeamsPage() {
         motion="teams"
         eyebrow="FOR COMPANIES"
         title="Otaku for Teams"
-        tagline={["AI training all year,", "for everyone on your team."]}
+        tagline={["Training in automation and AI all year,", "for everyone on your team."]}
         intro="Weekly live workshops, office hours and all four programs, for every employee. With a progress dashboard, and a direct line to Tylan."
         stamps={["EVERY EMPLOYEE", "ALL YEAR", "OPEN BADGE CERTIFICATES"]}
         membershipLink={false}
@@ -156,10 +158,7 @@ export default function TeamsPage() {
                 { label: "Weekly live workshops", cells: [yes("Every week"), yes("Every week")] },
                 {
                   label: "Department workshops",
-                  cells: [
-                    yes("Every quarter, for each department"),
-                    yes("Every quarter, for each department"),
-                  ],
+                  cells: [no, yes("Every quarter, for each department")],
                 },
                 { label: "Office hours", cells: [yes("Every week"), yes("Every week")] },
                 {

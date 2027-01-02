@@ -17,7 +17,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Services: teach, consult, build | Otaku Solutions" },
   description:
-    "Buy a block of hours and use it for any mix of AI education, consulting and development. Three hours might be one of each.",
+    "Buy a block of hours and use it for any mix of education, consulting and development. Three hours might be one of each.",
   alternates: { canonical: "/services" },
 };
 

@@ -32,7 +32,8 @@ export default function TermsPage() {
           body: (
             <>
               <p>
-                Otaku Solutions teaches, consults on and builds AI automation. That includes our
+                Otaku Solutions is a technology firm that educates, consults, and develops internal
+                tools and automated workflows for businesses and organizations. That includes our
                 team programs (AI Education, AI Cowork, AI Automation and Production-Ready Agents),
                 the Membership, the live Cohort, Workshops, Otaku for Teams, Services and the
                 Retainer.

@@ -8,7 +8,7 @@ export default function Image() {
   return shareImage({
     eyebrow: "FOR COMPANIES",
     title: "Otaku for Teams",
-    tagline: "AI training all year, for everyone on your team.",
+    tagline: "Training in automation and AI all year, for everyone on your team.",
     photo: "teams.jpg",
   });
 }

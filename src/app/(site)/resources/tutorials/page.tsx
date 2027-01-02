@@ -6,7 +6,7 @@ import { PreferLive, TutorialBrowser } from "@/components/site/tutorials/tutoria
 import { tutorialCategories, tutorials } from "@/lib/content/tutorials-content";
 
 export const metadata: Metadata = {
-  title: { absolute: "Free AI and automation tutorials | Otaku Solutions" },
+  title: { absolute: "Free automation and AI tutorials | Otaku Solutions" },
   description:
     "28 free step-by-step guides to automation and AI: agents, Claude and OpenAI APIs, n8n, Make, Zapier and more. No sign-up.",
   alternates: { canonical: "/resources/tutorials" },

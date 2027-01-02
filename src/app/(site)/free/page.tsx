@@ -53,13 +53,13 @@ export default function FreePage() {
           modules={AFO_MODULES}
         />
         <CourseSection
-          id="vibe-code-literacy"
+          id="ai-assisted-development"
           tone="lilac"
           label="FREE COURSE · FOR BEGINNERS · 11 LESSONS"
-          code="VIBE CODE LITERACY"
+          code="AI-ASSISTED DEVELOPMENT"
           sideTitle="Build with Next.js and coding agents"
-          title="Vibe Code Literacy"
-          intro="A free course on the tools around vibe coding. You’ll describe what you want to a coding agent, build it as a Next.js app, save your work with Git and GitHub, and put it live at your own web address."
+          title="AI-Assisted Development"
+          intro="A free course on the tools around AI-assisted development. You’ll describe what you want to a coding agent, build it as a Next.js app, save your work with Git and GitHub, and put it live at your own web address."
           modules={VCL_MODULES}
         />
         <ProgramTour
@@ -91,7 +91,7 @@ export default function FreePage() {
             { q: "How long do I have access?", a: "Always. The free courses stay free." },
             {
               q: "Do I need to pay for anything?",
-              a: "The courses are free, with no card needed. To build along in Vibe Code Literacy you need a coding agent, and most of them need a paid plan.",
+              a: "The courses are free, with no card needed. To build along in AI-Assisted Development you need a coding agent, and most of them need a paid plan.",
             },
             {
               q: "Are the live workshops free too?",

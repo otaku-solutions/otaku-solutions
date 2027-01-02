@@ -18,7 +18,7 @@ const SECTIONS: [string, string[]][] = [
   [
     "Work with us",
     [
-      link("Services", "/services", "Buy a block of hours and use it for any mix of AI education, consulting and development."),
+      link("Services", "/services", "Buy a block of hours and use it for any mix of education, consulting and development."),
       link("Retainer", "/retainer", "A flat monthly fee for unlimited automation requests, one active at a time. Pause any month."),
       link("Book a free call", "/book", "A free 30-minute call about the process costing you the most time."),
     ],
@@ -33,12 +33,12 @@ const SECTIONS: [string, string[]][] = [
   [
     "For companies",
     [
-      link("Otaku for Teams", "/teams", "Weekly live workshops, office hours and all four programs for every employee, all year."),
+      link("Otaku for Teams", "/teams", "Year-round training in automation and AI: weekly live workshops, office hours and all four programs for every employee."),
       link("AI Education", "/programs/ai-education", "A 5–6 week program: learn how AI assistants really work, then put them on the jobs your team still does by hand."),
       link("AI Cowork", "/programs/ai-cowork", "A 5–10 week program: connect Claude or ChatGPT to the tools you already use and hand it your daily work."),
       link("AI Automation", "/programs/ai-automation", "A 5–6 week program: build the automations and agents your business runs on, on platforms you already pay for."),
       link("Production-Ready Agents", "/programs/production-ready-agents", "A 5–8 week program: run AI agents properly with tracing, guardrails and evals, on infrastructure you control."),
-      link("Custom workshops", "/workshops", "A hands-on AI and automation workshop built around your team's work, from 90 minutes to a full day."),
+      link("Custom workshops", "/workshops", "A hands-on automation and AI workshop built around your team's work, from 90 minutes to a full day."),
     ],
   ],
   [
@@ -56,7 +56,7 @@ const SECTIONS: [string, string[]][] = [
   [
     "Company",
     [
-      link("About", "/about", "Otaku Solutions teaches, consults on and builds AI automation. Led by Tylan Miller, CAO · CTO."),
+      link("About", "/about", "Otaku Solutions is a technology firm that educates, consults, and develops internal tools and automated workflows for businesses and organizations. Led by Tylan Miller, CTAO."),
       link("Partners", "/partners", "Affiliates sell products, partners refer business, strategic partners build business together. By application."),
       link("Privacy Policy", "/privacy"),
       link("Terms of Service", "/terms"),
@@ -69,7 +69,7 @@ export function GET() {
   const body = [
     "# Otaku Solutions",
     "",
-    "> We teach teams to use AI, plan what to automate, and build the automations and agents your business runs on. Where your systems and agents come to life.",
+    "> Otaku Solutions is a technology firm that educates, consults, and develops internal tools and automated workflows for businesses and organizations. Start free, or book a free call.",
     "",
     ...SECTIONS.flatMap(([heading, lines]) => [`## ${heading}`, "", ...lines, ""]),
   ].join("\n");

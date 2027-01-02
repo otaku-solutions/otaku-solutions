@@ -5,7 +5,7 @@ import Link from "next/link";
  * Figma "06 Founder strip · links to About page" — 29:252 / 311:284 / 311:713. Workshops
  * reuses it as "Led by Tylan" (255:4865) with its own eyebrow.
  */
-export function HomeFounder({ eyebrow = "CAO · CTO" }: { eyebrow?: string }) {
+export function HomeFounder({ eyebrow = "CTAO" }: { eyebrow?: string }) {
   return (
     <section className="bg-cream py-14">
       <div className="container-site flex flex-col items-start gap-10 sm:flex-row sm:items-center">
@@ -18,7 +18,7 @@ export function HomeFounder({ eyebrow = "CAO · CTO" }: { eyebrow?: string }) {
         />
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <p className="text-eyebrow text-rust font-semibold tracking-[0.06em]">{eyebrow}</p>
-          <h2 className="text-h3 lg:whitespace-nowrap">Built by Tylan Miller, CAO · CTO</h2>
+          <h2 className="text-h3 lg:whitespace-nowrap">Built by Tylan Miller, CTAO</h2>
           <p className="text-nav text-ink-soft font-medium whitespace-pre-wrap">
             16 years of API &amp; workflow experience
             {"  ·  "}Zapier, Make &amp; n8n node creator

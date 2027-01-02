@@ -71,7 +71,7 @@ export const NAV_GROUPS: NavGroup[] = [
     heading: "FREE",
     items: [
       { label: "AI-First Operations", href: "/free#ai-first-operations", note: "Self-paced course" },
-      { label: "Vibe Code Literacy", href: "/free#vibe-code-literacy", note: "Self-paced course" },
+      { label: "AI-Assisted Development", href: "/free#ai-assisted-development", note: "Self-paced course" },
       { label: "Tutorials", href: "/resources/tutorials", note: "Step-by-step guides" },
       { label: "Live workshops", href: EXTERNAL.liveWorkshops, note: "Live, on Luma", external: true },
     ],

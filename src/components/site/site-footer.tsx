@@ -35,7 +35,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
     heading: "FREE",
     links: [
       { label: "AI-First Operations", href: "/free#ai-first-operations" },
-      { label: "Vibe Code Literacy", href: "/free#vibe-code-literacy" },
+      { label: "AI-Assisted Development", href: "/free#ai-assisted-development" },
       { label: "Tutorials", href: "/resources/tutorials" },
       { label: "Live workshops", href: EXTERNAL.liveWorkshops, external: true },
     ],
@@ -75,7 +75,7 @@ export function SiteFooter() {
           <p className="font-serif text-h5 font-semibold">Otaku Solutions</p>
           <p className="text-body nav:text-body-s">Where your systems and agents come to life.</p>
           <p className="text-eyebrow font-semibold tracking-[0.06em] text-peach">
-            BUILT BY TYLAN MILLER, CAO · CTO
+            BUILT BY TYLAN MILLER, CTAO
           </p>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 sm:gap-y-9 nav:flex nav:gap-16">

@@ -12,10 +12,10 @@ const CARDS = [
   },
   {
     eyebrow: "FREE COURSE · 11 LESSONS",
-    title: "Vibe Code Literacy",
+    title: "AI-Assisted Development",
     body: "Build a real app with a coding agent, save it to GitHub, and put it live.",
     cta: "Start the course →",
-    href: "/free#vibe-code-literacy",
+    href: "/free#ai-assisted-development",
     external: false,
   },
   {

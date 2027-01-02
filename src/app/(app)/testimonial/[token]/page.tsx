@@ -28,7 +28,7 @@ interface PageProps {
 type PageStatus = "loading" | "valid" | "invalid" | "expired" | "completed" | "submitted";
 
 const MODES = [
-  { value: "educate", label: "AI Training & Education" },
+  { value: "educate", label: "Education" },
   { value: "consult", label: "Strategic Consulting" },
   { value: "build", label: "Custom Development" },
 ];
