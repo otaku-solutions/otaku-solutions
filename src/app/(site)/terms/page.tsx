@@ -35,8 +35,7 @@ export default function TermsPage() {
                 Otaku Solutions is a technology firm that educates, consults, and develops internal
                 tools and automated workflows for businesses and organizations. That includes our
                 team programs (AI Education, AI Cowork, AI Automation and Production-Ready Agents),
-                the Membership, the live Cohort, Workshops, Otaku for Teams, Services and the
-                Retainer.
+                Workshops, Otaku for Teams, Services and the Retainer.
               </p>
               <p>
                 Work for companies is also covered by the proposal or agreement you sign. If that
@@ -64,9 +63,7 @@ export default function TermsPage() {
           title: "Payments and renewals",
           body: (
             <p>
-              Prices are shown on each offer’s page before you buy. The Membership renews at the end
-              of each billing period until you cancel. You can cancel any time and keep access until
-              the end of the period you’ve paid for. Refunds follow our{" "}
+              Prices are shown on each offer’s page before you buy. Refunds follow our{" "}
               <Link href="/refunds">Refund Policy</Link>.
             </p>
           ),

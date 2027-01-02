@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 const POPULAR = [
   { label: "Programs for teams", href: "/#programs" },
   { label: "Services", href: "/services" },
-  { label: "Membership", href: "/membership" },
-  { label: "Start free", href: "/free" },
+  { label: "Otaku for Teams", href: "/teams" },
+  { label: "Workshops", href: "/workshops" },
   { label: "Tutorials", href: "/resources/tutorials" },
   { label: "About", href: "/about" },
 ];

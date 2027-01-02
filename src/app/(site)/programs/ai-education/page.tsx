@@ -196,11 +196,6 @@ export default function AiEducationPage() {
               a: "Yes. The material stays the same, and the examples and exercises are weighted to your work. US data rules like HIPAA and PII are covered.",
             },
             {
-              icon: I("faq-user"),
-              q: "Can one person take it on their own?",
-              a: "Yes. The self-paced course is included in the Membership.",
-            },
-            {
               icon: I("faq-calendar-check"),
               q: "How long do we keep access to the course?",
               a: "12 months. Finish it and you get an Open Badge certificate to add to your LinkedIn profile.",

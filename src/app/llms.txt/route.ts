@@ -24,13 +24,6 @@ const SECTIONS: [string, string[]][] = [
     ],
   ],
   [
-    "For individuals",
-    [
-      link("Membership", "/membership", "The four team programs, self-paced, plus a weekly live workshop, office hours and a members' community. From $99 a month."),
-      link("Live cohort", "/cohort", "A 5-week live cohort: go from never having built software to shipping a real app or tool with an AI coding agent."),
-    ],
-  ],
-  [
     "For companies",
     [
       link("Otaku for Teams", "/teams", "Year-round training in automation and AI: weekly live workshops, office hours and all four programs for every employee."),
@@ -46,10 +39,9 @@ const SECTIONS: [string, string[]][] = [
     Object.values(PROGRAM_COURSES).map((c) => link(`${c.program} course`, `/programs/${c.slug}/course`)),
   ],
   [
-    "Free",
+    "Resources",
     [
-      link("Start free", "/free", "Free self-paced courses, live workshops and videos."),
-      link("Tutorials", "/resources/tutorials", "Free step-by-step guides to automation and AI. No sign-up."),
+      link("Tutorials", "/resources/tutorials", "Step-by-step guides to automation and AI. No sign-up."),
     ],
   ],
   ["Tutorials", tutorials.map((t) => link(t.title, `/resources/tutorials/${t.slug}`, t.description))],
@@ -57,7 +49,7 @@ const SECTIONS: [string, string[]][] = [
     "Company",
     [
       link("About", "/about", "Otaku Solutions is a technology firm that educates, consults, and develops internal tools and automated workflows for businesses and organizations. Led by Tylan Miller, CTAO."),
-      link("Partners", "/partners", "Affiliates sell products, partners refer business, strategic partners build business together. By application."),
+      link("Partners", "/partners", "Affiliates share our services, partners refer business, strategic partners build business together. By application."),
       link("Privacy Policy", "/privacy"),
       link("Terms of Service", "/terms"),
       link("Refund Policy", "/refunds"),
@@ -69,7 +61,7 @@ export function GET() {
   const body = [
     "# Otaku Solutions",
     "",
-    "> Otaku Solutions is a technology firm that educates, consults, and develops internal tools and automated workflows for businesses and organizations. Start free, or book a free call.",
+    "> Otaku Solutions is a technology firm that educates, consults, and develops internal tools and automated workflows for businesses and organizations. Book a free call.",
     "",
     ...SECTIONS.flatMap(([heading, lines]) => [`## ${heading}`, "", ...lines, ""]),
   ].join("\n");

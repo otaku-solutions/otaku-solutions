@@ -236,11 +236,6 @@ export default function AiAutomationPage() {
               a: "No. We teach APIs, webhooks and data from the ground up, just enough to build past what the tool does on its own.",
             },
             {
-              icon: I("faq-user"),
-              q: "Can one person take it on their own?",
-              a: "Yes. The self-paced course is included in the Membership.",
-            },
-            {
               icon: I("faq-calendar-check"),
               q: "How long do we keep access to the course?",
               a: "12 months. Finish it and you get an Open Badge certificate to add to your LinkedIn profile.",

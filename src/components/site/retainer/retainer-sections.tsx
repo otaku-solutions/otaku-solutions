@@ -64,7 +64,7 @@ export type CloudChip = { label: string; yellow: boolean; tilt: string; pos: str
 
 /**
  * A heading with tilted chips around it on the navy panel ("Every request typed",
- * Membership "Templates and skills"). Desktop places chips by percentage; below that
+ * Teams "Templates and skills"). Desktop places chips by percentage; below that
  * they wrap under the heading.
  */
 export function ChipCloud({ title, chips }: { title: string; chips: CloudChip[] }) {

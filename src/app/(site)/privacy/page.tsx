@@ -33,7 +33,7 @@ export default function PrivacyPage() {
             <ul>
               <li>
                 Contact details you give us (name, email, company) when you join a waitlist, book a
-                call, sign up for a free course or contact us.
+                call or contact us.
               </li>
               <li>
                 Purchase details when you buy, such as what you bought and your billing name and
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
           body: (
             <>
               <ul>
-                <li>To run the programs, cohort, membership and services you signed up for.</li>
+                <li>To run the programs and services you signed up for.</li>
                 <li>To reply to you and to book calls.</li>
                 <li>
                   To send the emails you asked for: waitlist updates, course emails, and our

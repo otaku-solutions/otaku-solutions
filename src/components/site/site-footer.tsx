@@ -14,13 +14,6 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
     ],
   },
   {
-    heading: "FOR INDIVIDUALS",
-    links: [
-      { label: "Membership", href: "/membership" },
-      { label: "Live cohort", href: "/cohort" },
-    ],
-  },
-  {
     heading: "FOR COMPANIES",
     links: [
       { label: "Otaku for Teams", href: "/teams" },
@@ -32,10 +25,8 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
     ],
   },
   {
-    heading: "FREE",
+    heading: "RESOURCES",
     links: [
-      { label: "AI-First Operations", href: "/free#ai-first-operations" },
-      { label: "AI-Assisted Development", href: "/free#ai-assisted-development" },
       { label: "Tutorials", href: "/resources/tutorials" },
       { label: "Live workshops", href: EXTERNAL.liveWorkshops, external: true },
     ],
@@ -54,7 +45,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
 ];
 
 /**
- * Site footer (Figma "Footer" 321:7218). Desktop (≥1180): brand + 5 columns
+ * Site footer (Figma "Footer" 321:7218). Desktop (≥1180): brand + 4 columns
  * in one row. Tablet: brand row, then 3 columns. Phone: brand row, then a
  * 2-column grid, always open. A newsletter sign-up row sits above, divided by a rule.
  */
@@ -63,8 +54,10 @@ export function SiteFooter() {
     <footer className="bg-midnight pt-16 pb-10 text-cream">
       <div className="container-site mb-12 flex flex-col gap-4 border-b border-cream/20 pb-12 nav:flex-row nav:items-center nav:justify-between nav:gap-10">
         <div className="flex flex-col gap-1">
-          <p className="font-serif text-h5 font-semibold">Get new tutorials and workshop dates by email</p>
-          <p className="text-body-s">You’ll confirm by email. Unsubscribe any time.</p>
+          <p className="font-serif text-h5 font-semibold">The Otaku Solutions newsletter, for business owners and teams</p>
+          <p className="text-body-s">
+            What we build and teach for companies. You’ll confirm by email. Unsubscribe any time.
+          </p>
         </div>
         <div className="w-full nav:w-auto">
           <NewsletterForm tone="dark" />

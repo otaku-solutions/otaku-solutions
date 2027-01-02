@@ -141,7 +141,7 @@ The homepage adapts based on visitor intent:
 
 | Mode | Target Audience | Focus |
 |------|-----------------|-------|
-| **Educate** | Individuals learning AI | Training, courses, skill development |
+| **Educate** | Teams learning automation and AI | Programs, workshops, training |
 | **Consult** | Companies seeking guidance | Strategy, audits, roadmaps |
 | **Build** | Teams ready to implement | Development, MVPs, production systems |
 

@@ -3,8 +3,8 @@ import { ChipCloud } from "../retainer/retainer-sections";
 import { ServiceVisual } from "../services/services-sections";
 
 /*
- * "What's included" tour shared by Otaku for Teams and the Membership page (Figma component
- * "Tour · Membership included (click the tabs)" 106:1529, seven parts).
+ * Otaku for Teams "What's included" tour (Figma component "Tour · Membership included (click
+ * the tabs)" 106:1529, seven parts).
  */
 
 const I = (name: string) => `/site/icons/${name}.svg`;
@@ -61,8 +61,9 @@ function DayOneVisual() {
   );
 }
 
-/** "Certificates": a sample certificate and the places to share it. Cohort passes its own course. */
-export function CertificateVisual({ course = "AI Education" }: { course?: string }) {
+/** "Certificates": a sample certificate and the places to share it. */
+function CertificateVisual() {
+  const course = "AI Education";
   const SMALL = "text-[0.6875rem] leading-[1.4] font-bold tracking-[0.08em]";
   return (
     <div className={`${PANEL} flex-col gap-8 py-10 lg:flex-row lg:items-center lg:gap-6 lg:py-0`}>
@@ -90,7 +91,7 @@ export function CertificateVisual({ course = "AI Education" }: { course?: string
   );
 }
 
-export const MEMBERSHIP_TOUR: TourPart[] = [
+export const TEAMS_TOUR: TourPart[] = [
   {
     title: "The self-paced library",
     tag: "ALL FOUR PROGRAMS",
@@ -115,7 +116,7 @@ export const MEMBERSHIP_TOUR: TourPart[] = [
     iconLarge: I("presentation-cream"),
     visual: (
       <ServiceVisual
-        eyebrow="MEMBERS ONLY · LIVE"
+        eyebrow="YOUR TEAM · LIVE"
         title="This week’s workshop"
         items={["Build along live", "Ask as you go"].map((text) => ({
           icon: I("presentation-rust-sm"),
@@ -124,8 +125,8 @@ export const MEMBERSHIP_TOUR: TourPart[] = [
       />
     ),
     body: [
-      "A members-only live workshop every week, recorded so you can rewatch it.",
-      "Separate from the free workshops on Luma.",
+      "A live workshop every week, recorded so anyone on your team can rewatch it.",
+      "Build along live and ask as you go.",
     ],
   },
   {
@@ -144,7 +145,7 @@ export const MEMBERSHIP_TOUR: TourPart[] = [
     visual: (
       <ServiceVisual
         small
-        eyebrow="MEMBERS · COMMUNITY"
+        eyebrow="YOUR TEAM · COMMUNITY"
         title="How did you connect your CRM?"
         items={[
           "Here is the webhook setup I used.",
@@ -155,7 +156,7 @@ export const MEMBERSHIP_TOUR: TourPart[] = [
       />
     ),
     body: [
-      "The members’ community on our own platform.",
+      "The community on our own platform, for everyone on your team.",
       "Ask questions and share builds. Tylan answers them directly.",
     ],
   },

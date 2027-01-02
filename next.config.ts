@@ -15,10 +15,15 @@ const nextConfig: NextConfig = {
     '@ai-sdk/openai',
     '@ai-sdk/anthropic',
   ],
-  // Unlisted and private pages: keep them out of search results
+  // Private pages: keep them out of search results.
   async headers() {
     const headers = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
-    return ['/playground/:path*', '/admin/:path*', '/demo/:path*', '/testimonial/:path*'].map(
+    return [
+      '/playground/:path*',
+      '/admin/:path*',
+      '/demo/:path*',
+      '/testimonial/:path*',
+    ].map(
       (source) => ({ source, headers })
     );
   },
@@ -28,6 +33,11 @@ const nextConfig: NextConfig = {
       { source: '/resources', destination: '/resources/tutorials', permanent: true },
       // The old dashboard is removed
       { source: '/dashboard', destination: '/', permanent: true },
+      // Free courses moved to the personal site
+      { source: '/free', destination: 'https://chowderr.dev/#courses', permanent: true },
+      // Membership and the live cohort moved to the personal site's community
+      { source: '/membership', destination: 'https://chowderr.dev/community', permanent: true },
+      { source: '/cohort', destination: 'https://chowderr.dev/community', permanent: true },
     ];
   },
   // Enable experimental features for server actions

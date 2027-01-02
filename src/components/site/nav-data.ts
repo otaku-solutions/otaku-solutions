@@ -15,18 +15,6 @@ export const PAID_CALL_URL = "https://book.otakusolutions.io";
 // Custom form on otaku-booking for buying a block of hours.
 export const BUY_HOURS_URL = "https://book.otakusolutions.io/book";
 
-// FluentCart instant checkout on the hub: one link per price (the FluentCart variation id).
-const hubCheckout = (variation: number) =>
-  `https://hub.otakusolutions.io/?fluent-cart=instant_checkout&item_id=${variation}&quantity=1`;
-
-export const CHECKOUT = {
-  membershipMonthly: hubCheckout(3),
-  membershipQuarterly: hubCheckout(4),
-  membership6Months: hubCheckout(5),
-  membershipAnnual: hubCheckout(6),
-  cohortPass: hubCheckout(2),
-} as const;
-
 // External destinations that aren't in the Figma file yet.
 export const EXTERNAL = {
   liveWorkshops: "https://luma.com/otaku-solutions",
@@ -47,14 +35,6 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    label: "For Individuals",
-    heading: "FOR INDIVIDUALS",
-    items: [
-      { label: "Membership", href: "/membership", note: "For individuals · library, live, community" },
-      { label: "Live cohort", href: "/cohort", note: "For individuals · 5 weeks" },
-    ],
-  },
-  {
     label: "For Companies",
     heading: "FOR COMPANIES",
     items: [
@@ -67,13 +47,11 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    label: "Free",
-    heading: "FREE",
+    label: "Resources",
+    heading: "RESOURCES",
     items: [
-      { label: "AI-First Operations", href: "/free#ai-first-operations", note: "Self-paced course" },
-      { label: "AI-Assisted Development", href: "/free#ai-assisted-development", note: "Self-paced course" },
       { label: "Tutorials", href: "/resources/tutorials", note: "Step-by-step guides" },
-      { label: "Live workshops", href: EXTERNAL.liveWorkshops, note: "Live, on Luma", external: true },
+      { label: "Live workshops", href: EXTERNAL.liveWorkshops, note: "Events for business teams, on Luma", external: true },
     ],
   },
 ];

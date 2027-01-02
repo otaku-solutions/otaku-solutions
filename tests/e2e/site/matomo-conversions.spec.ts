@@ -128,7 +128,7 @@ test.describe("Matomo newsletter conversion", () => {
     await page.route("**/api/newsletter", (route) =>
       route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' })
     );
-    await page.goto("/free");
+    await page.goto("/");
     await page.getByPlaceholder("Your email").first().fill("test@example.com");
     await page.getByRole("button", { name: "Sign up" }).first().click();
     await expect(page.getByText("Check your inbox.").first()).toBeVisible();
@@ -139,7 +139,7 @@ test.describe("Matomo newsletter conversion", () => {
     await page.route("**/api/newsletter", (route) =>
       route.fulfill({ status: 500, contentType: "application/json", body: '{"error":"server"}' })
     );
-    await page.goto("/free");
+    await page.goto("/");
     await page.getByPlaceholder("Your email").first().fill("test@example.com");
     await page.getByRole("button", { name: "Sign up" }).first().click();
     await expect(page.getByRole("alert").first()).toBeVisible();

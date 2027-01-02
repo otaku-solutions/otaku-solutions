@@ -1,4 +1,4 @@
-import type { Module } from "../free/course";
+import type { Module } from "./course";
 
 /*
  * The self-paced course inside each program (Figma "Course · AI Education" 206:4529,

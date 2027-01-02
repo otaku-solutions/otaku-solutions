@@ -43,7 +43,7 @@ export function ServiceVisual({
   title: string;
   /** Navy pill beside the title (Retainer "The library · ALL FOUR PROGRAMS"). */
   pill?: string;
-  /** Smaller title and rows (Membership "The community" thread). */
+  /** Smaller title and rows (Teams "The community" thread). */
   small?: boolean;
   items: VisualItem[];
   note?: string;

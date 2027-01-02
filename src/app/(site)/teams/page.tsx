@@ -1,5 +1,3 @@
-import { ComparisonTable } from "@/components/site/comparison-table";
-import { MEMBERSHIP_TOUR } from "@/components/site/membership/membership-tour";
 import { BOOK_CALL_URL } from "@/components/site/nav-data";
 import { ProgramHero } from "@/components/site/program/program-hero";
 import { ProgramQuestions } from "@/components/site/program/program-questions";
@@ -10,6 +8,7 @@ import { PhoneBar } from "@/components/site/site-header";
 import { SiteClose } from "@/components/site/site-close";
 import { SiteFooter } from "@/components/site/site-footer";
 import { IconCards, ProgramCards } from "@/components/site/teams/teams-sections";
+import { TEAMS_TOUR } from "@/components/site/teams/teams-tour";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -22,8 +21,6 @@ export const metadata: Metadata = {
 };
 
 const I = (name: string) => `/site/icons/${name}.svg`;
-const yes = (text: string) => ({ mark: "yes" as const, text });
-const no = { mark: "no" as const };
 
 /** Figma "Page · Otaku for Teams" — Desktop 232:3998 · Phone 337:11691. */
 export default function TeamsPage() {
@@ -38,7 +35,6 @@ export default function TeamsPage() {
         tagline={["Training in automation and AI all year,", "for everyone on your team."]}
         intro="Weekly live workshops, office hours and all four programs, for every employee. With a progress dashboard, and a direct line to Tylan."
         stamps={["EVERY EMPLOYEE", "ALL YEAR", "OPEN BADGE CERTIFICATES"]}
-        membershipLink={false}
       />
       <main id="main">
         <IconCards
@@ -93,11 +89,11 @@ export default function TeamsPage() {
           heading="What’s included"
           label="What’s included"
           weeks="7 THINGS"
-          parts={MEMBERSHIP_TOUR}
+          parts={TEAMS_TOUR}
         />
         <IconCards
           eyebrow="JUST FOR COMPANIES"
-          title="On top of everything members get."
+          title="On top of the programs and live sessions."
           intro="What a company plan adds, so you can see it working across the whole team."
           cards={[
             {
@@ -118,96 +114,6 @@ export default function TeamsPage() {
           ]}
         />
         <ProgramCards id="programs" title="Prefer a focused program?" />
-        <ComparisonTable
-          title="Membership vs Otaku for Teams"
-          intro="Everything one person gets, and everything a company plan adds."
-          plans={[
-            { name: "Membership", sub: "One person" },
-            { name: "Otaku for Teams", sub: "Every employee" },
-          ]}
-          groups={[
-            {
-              name: "Who",
-              rows: [
-                {
-                  label: "Who’s covered",
-                  cells: [{ text: "One person" }, { text: "Everyone on your team" }],
-                },
-              ],
-            },
-            {
-              name: "Learn",
-              rows: [
-                {
-                  label: "The four programs",
-                  cells: [yes("All four, self-paced"), yes("All four, for everyone")],
-                },
-                {
-                  label: "Certificates",
-                  cells: [
-                    yes("Open Badge for each program"),
-                    yes("Open Badge for everyone who finishes"),
-                  ],
-                },
-                { label: "Templates and skills", cells: [yes("Included"), yes("Included")] },
-              ],
-            },
-            {
-              name: "Live",
-              rows: [
-                { label: "Weekly live workshops", cells: [yes("Every week"), yes("Every week")] },
-                {
-                  label: "Department workshops",
-                  cells: [no, yes("Every quarter, for each department")],
-                },
-                { label: "Office hours", cells: [yes("Every week"), yes("Every week")] },
-                {
-                  label: "Workshop recordings",
-                  cells: [yes("Every session"), yes("Every session")],
-                },
-                {
-                  label: "The community",
-                  cells: [yes("Answered by Tylan"), yes("Answered by Tylan")],
-                },
-              ],
-            },
-            {
-              name: "For the company",
-              rows: [
-                { label: "Kickoff session", cells: [no, yes("Live, for the whole team")] },
-                {
-                  label: "Reporting dashboard",
-                  cells: [no, yes("Who is learning and who has finished")],
-                },
-                {
-                  label: "A direct line to Tylan",
-                  cells: [no, yes("From kickoff through the year")],
-                },
-                {
-                  label: "Add-ons",
-                  cells: [
-                    no,
-                    {
-                      text: "Coaching check-ins, private office hours, custom workshops, custom programs",
-                    },
-                  ],
-                },
-              ],
-            },
-            {
-              name: "Price",
-              rows: [
-                {
-                  label: "Price",
-                  cells: [
-                    { text: "From $99 a month" },
-                    { text: "Book a free call", href: BOOK_CALL_URL },
-                  ],
-                },
-              ],
-            },
-          ]}
-        />
         <ProgramQuestions
           tone="lilac"
           items={[
@@ -245,7 +151,6 @@ export default function TeamsPage() {
           title="Book a free call"
           body="Free, 30 minutes. Tell us where your team’s hours go and leave with a plan."
           secondary={[
-            { href: "/membership", label: "Just you? See the Membership →" },
             { href: "#programs", label: "Want a focused track? See the programs →" },
           ]}
         />

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 /*
- * Newsletter sign-ups from the footer and the Free page. Submits the Hub's Fluent Forms
+ * Newsletter sign-ups from the site footer. Submits the Hub's Fluent Forms
  * "Subscription Form" (form 2) through Fluent Forms' public submit endpoint. On the Hub,
  * the "Forms to CRM" snippet adds the person to the Newsletter list with double opt-in
  * (pending until they confirm) and never changes an existing contact's status.

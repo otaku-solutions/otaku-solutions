@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Partner with Otaku | Otaku Solutions" },
   description:
-    "Affiliates sell products, partners refer business, strategic partners build business together. Earn 25–30% as an affiliate or 40% as a partner. By application.",
+    "Affiliates share our services, partners refer business, strategic partners build business together. Earn 25% on services as an affiliate or 40% as a partner. By application.",
   alternates: { canonical: "/partners" },
 };
 
@@ -32,12 +32,11 @@ export default function PartnersPage() {
         eyebrow="PARTNERS"
         title="Partner with Otaku"
         tagline={[
-          "Affiliates sell products. Partners refer business.",
+          "Affiliates share our services. Partners refer business.",
           "Strategic Partners build business together.",
         ]}
         intro="Otaku Solutions is a technology firm that educates, consults, and develops internal tools and automated workflows for businesses and organizations. If your audience or your clients need that, there’s a way to work with us that fits, and you’re paid for what you actually bring."
         stamps={["AFFILIATES", "PARTNERS", "STRATEGIC PARTNERS"]}
-        membershipLink={false}
         cta={
           <div className="flex w-full flex-col items-start gap-2.5">
             <ButtonLink href="#apply" className="w-full px-6 sm:w-auto">
@@ -57,7 +56,7 @@ export default function PartnersPage() {
               icon: I("radio-cream"),
               motion: "partners/affiliate",
               title: "Affiliate",
-              body: "You have an audience: a channel, newsletter or community. Share the Membership and the Live cohort, and earn on the sales you send.",
+              body: "You have an audience: a channel, newsletter or community. Share our services and the Retainer with the businesses in it, and earn on the sales you send.",
             },
             {
               icon: I("briefcase-cream"),
@@ -77,24 +76,23 @@ export default function PartnersPage() {
           id="affiliates"
           growToFit
           heading="Affiliates: what you earn"
-          intro="Approved affiliates get a personal link and a dashboard with their clicks, sales and earnings. Free courses, tutorials and workshops stay free for everyone, so they don’t earn a commission."
+          intro="Approved affiliates get a personal link and a dashboard with their clicks, sales and earnings."
           cards={[
             {
-              icon: I("repeat-rust-lg"),
-              eyebrow: "MEMBERSHIP",
-              title: "Any plan",
+              icon: I("wrench-rust-lg"),
+              eyebrow: "SERVICES",
+              title: "Block of hours",
               price: "25%",
-              unit: "of each payment, first 12 months",
-              body: "Monthly, quarterly, 6-month or annual. $24.75 a month on a $99 plan.",
+              unit: "of each block bought through your link",
+              body: "Education, consulting and development, from one block of hours.",
               highlight: true,
             },
             {
-              icon: I("calendar-check-rust"),
-              eyebrow: "LIVE COHORT",
-              title: "Cohort pass",
-              price: "30%",
-              unit: "one-time",
-              body: "$179.10 per $597 pass. The Membership it includes doesn’t earn twice.",
+              icon: I("rotate-cw-rust"),
+              eyebrow: "THE RETAINER",
+              title: "Monthly work",
+              unit: "rate shared when you’re approved",
+              body: "Unlimited requests, one active at a time, for a business you send us.",
             },
           ]}
         />
@@ -186,7 +184,7 @@ export default function PartnersPage() {
             },
             {
               q: "What’s the difference between an affiliate and a partner?",
-              a: "Affiliates share a link and earn on Membership and Cohort pass sales. Partners register client opportunities and earn when those clients become customers.",
+              a: "Affiliates share a link and earn on the services and the Retainer it sells. Partners register client opportunities and earn when those clients become customers.",
             },
             {
               q: "Can I earn on my own purchase?",
@@ -206,7 +204,7 @@ export default function PartnersPage() {
             },
             {
               q: "Is a customer mine for good once they buy?",
-              a: "No. Each commission belongs to one sale and its time limit: 12 months for Membership, 3 months for the Retainer, one-time for the Cohort pass and one-time work.",
+              a: "No. Each commission belongs to one sale and its time limit: 3 months for the Retainer, one-time for blocks of hours and other one-time work.",
             },
             {
               q: "When and how am I paid?",

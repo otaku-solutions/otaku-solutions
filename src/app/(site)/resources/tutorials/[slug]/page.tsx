@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/site/button";
 import { dmMono } from "@/components/site/fonts";
+import { BOOK_CALL_URL } from "@/components/site/nav-data";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PhoneBar, SiteHeader } from "@/components/site/site-header";
 import { CodeBlock } from "@/components/site/tutorials/code-block";
@@ -141,8 +142,8 @@ export default async function TutorialPage({ params }: Props) {
               </ul>
             )}
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <ButtonLink href="/free" className="w-full sm:w-auto">
-                Learn this with us live →
+              <ButtonLink href={BOOK_CALL_URL} className="w-full sm:w-auto">
+                Book a free call →
               </ButtonLink>
               <ButtonLink
                 href="/resources/tutorials"

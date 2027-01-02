@@ -85,16 +85,16 @@ export function TutorialBrowser({ tutorials }: { tutorials: Tutorial[] }) {
   );
 }
 
-/** "Prefer learning live?" band under the list (438:7402). */
+/** "Prefer learning live?" band under the list (438:7402): company workshops and the free call. */
 export function PreferLive({ bookUrl }: { bookUrl: string }) {
   return (
     <section className="bg-lilac py-16 lg:py-[72px]">
       <div className="container-site flex flex-col items-start gap-4">
         <h2 className="text-h2">Prefer learning live?</h2>
-        <p className="text-body-l">Join a free live workshop, or take a free self-paced course.</p>
+        <p className="text-body-l">We run hands-on workshops built around your team’s work.</p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <ButtonLink href="/free" className="w-full sm:w-auto">
-            See what’s free →
+          <ButtonLink href="/workshops" className="w-full sm:w-auto">
+            See workshops →
           </ButtonLink>
           <ButtonLink href={bookUrl} variant="secondary" className="w-full sm:w-auto">
             Book a free call
