@@ -41,7 +41,6 @@ export default function RetainerPage() {
         priceNote="From $1,500 a month, set on the free call"
         callNote="The free call is where we check the Retainer fits."
         callNoteInline
-        membershipLink={false}
       />
       <main id="main">
         <EngagementSteps

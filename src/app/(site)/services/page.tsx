@@ -38,7 +38,6 @@ export default function ServicesPage() {
         callNote=""
         callNoteInline
         paidCall
-        membershipLink={false}
       />
       <main id="main">
         <ProgramTour

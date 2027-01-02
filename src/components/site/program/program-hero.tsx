@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ButtonLink } from "../button";
 import { LottiePlay } from "../lottie-play";
 import { BOOK_CALL_URL, PAID_CALL_URL } from "../nav-data";
@@ -23,7 +22,6 @@ export function ProgramHero({
   callNote = "Free, 30 minutes. Bring the work that’s eating your week and leave with a plan.",
   callNoteInline = false,
   priceNote,
-  membershipLink = true,
   paidCall = false,
   cta,
   titleSize = "display",
@@ -45,7 +43,6 @@ export function ProgramHero({
   callNoteInline?: boolean;
   /** Price line directly above the call button (Retainer). */
   priceNote?: string;
-  membershipLink?: boolean;
   /** Book through the paid checkout instead of the free call (Services). */
   paidCall?: boolean;
   /** Replaces the free-call button and note (Membership and Cohort: checkout). */
@@ -105,11 +102,6 @@ export function ProgramHero({
               )}
               {callNote && <p className="text-body-s">{callNote}</p>}
             </div>
-          )}
-          {membershipLink && (
-            <Link href="/membership" className="text-label-xs text-rust font-bold hover:underline">
-              Learning on your own? It’s included in the Membership →
-            </Link>
           )}
         </div>
 

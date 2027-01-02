@@ -47,11 +47,12 @@ test.describe("cohort dates from COHORT_CONFIG", () => {
 });
 
 test.describe("pages show the January cohort", () => {
-  for (const path of ["/", "/cohort", "/membership"]) {
+  // Home has no cohort bar (otaku-8lf); the unlisted pages still show the running cohort.
+  for (const path of ["/cohort", "/membership"]) {
     test(`${path} shows the Jan 5 start and no retired wording`, async ({ page }) => {
       await page.goto(path);
       const text = await page.locator("body").innerText();
-      expect(text).toMatch(path === "/" ? /Starts\s+Jan\s+5/ : /STARTS TUE, JAN 5/i);
+      expect(text).toMatch(/STARTS TUE, JAN 5/i);
       expect(text).not.toMatch(/nov\.? 19|thanksgiving|\$297|\[x\]/i);
     });
   }

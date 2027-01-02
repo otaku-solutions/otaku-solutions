@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 /*
- * Free course preview in the style of Mastra's learn pages (Figma "Course · AI-First
+ * Program course preview in the style of Mastra's learn pages (Figma "Course · AI-First
  * Operations" 166:2247 and "Course · Vibe Code Literacy" 155:3403): a lesson sidebar and a
  * main panel that shows the overview or one lesson, with previous / next. Desktop and
  * tablet show the sidebar beside the panel; phone swaps it for a "Lessons" picker.
@@ -67,7 +67,7 @@ export function Course({
   title,
   intro,
   modules,
-  eyebrow = "FREE COURSE · SELF-PACED",
+  eyebrow,
   headingLevel = 3,
 }: {
   /** Short course name in the sidebar eyebrow. */
@@ -77,7 +77,7 @@ export function Course({
   intro: string;
   modules: Module[];
   /** Overview eyebrow. */
-  eyebrow?: string;
+  eyebrow: string;
   /** Level of the course and lesson titles (modules sit one below). 3 inside a page
    * section, 2 on the course's own page and in the pop-up. */
   headingLevel?: 2 | 3;

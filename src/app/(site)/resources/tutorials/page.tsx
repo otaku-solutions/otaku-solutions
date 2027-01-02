@@ -6,9 +6,9 @@ import { PreferLive, TutorialBrowser } from "@/components/site/tutorials/tutoria
 import { tutorialCategories, tutorials } from "@/lib/content/tutorials-content";
 
 export const metadata: Metadata = {
-  title: { absolute: "Free automation and AI tutorials | Otaku Solutions" },
+  title: { absolute: "Automation and AI tutorials | Otaku Solutions" },
   description:
-    "28 free step-by-step guides to automation and AI: agents, Claude and OpenAI APIs, n8n, Make, Zapier and more. No sign-up.",
+    "28 step-by-step guides to automation and AI: agents, Claude and OpenAI APIs, n8n, Make, Zapier and more. No sign-up.",
   alternates: { canonical: "/resources/tutorials" },
 };
 
@@ -41,10 +41,10 @@ export default function TutorialsPage() {
       <div className="relative">
         <SiteHeader tone="ink" />
         <header className="container-site nav:pt-[169px] flex flex-col items-start gap-4 pt-12 pb-8 sm:pt-[150px] lg:pb-10">
-          <p className="text-eyebrow text-rust font-bold tracking-[0.08em]">FREE · TUTORIALS</p>
+          <p className="text-eyebrow text-rust font-bold tracking-[0.08em]">TUTORIALS</p>
           <h1 className="text-display-l">Tutorials</h1>
           <p className="text-body-l">
-            Step-by-step guides to automation and AI. Free to read, no sign-up.
+            Step-by-step guides to automation and AI. No sign-up.
           </p>
           <p className="text-meta text-muted font-medium">
             {tutorials.length} tutorials · {topics} topics

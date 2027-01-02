@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   description:
     "The four team programs, self-paced, plus a weekly live workshop, office hours and a members' community. From $99 a month.",
   alternates: { canonical: "/membership" },
+  // Unlisted: reachable by direct URL for the running cohort, kept out of search results.
+  robots: { index: false, follow: false },
 };
 
 const I = (name: string) => `/site/icons/${name}.svg`;
@@ -39,7 +41,6 @@ export default function MembershipPage() {
         tagline="Keep learning without booking anything."
         intro="The same four programs teams get, self-paced, with a weekly live workshop, office hours and a members’ community."
         stamps={["FROM $99 A MONTH", "CANCEL ANY TIME", "NO EXPERIENCE NEEDED"]}
-        membershipLink={false}
         cta={<ButtonLink href="#pricing">Choose a plan</ButtonLink>}
       />
       <main id="main">

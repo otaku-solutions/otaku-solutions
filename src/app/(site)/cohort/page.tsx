@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   title: { absolute: "Live Cohort: build your first app with AI | Otaku Solutions" },
   description: `A 5-week live cohort. ${COHORT.descriptionDate} Go from never having built software to shipping a real app or tool with your favorite AI coding agent.`,
   alternates: { canonical: "/cohort" },
+  // Unlisted: reachable by direct URL for the running cohort, kept out of search results.
+  robots: { index: false, follow: false },
 };
 
 const I = (name: string) => `/site/icons/${name}.svg`;
@@ -39,7 +41,6 @@ export default function CohortPage() {
         tagline="A 5-week live cohort."
         intro="Go from never having built software to shipping a real app or tool from your own work."
         stamps={["5 WEEKS", "LIVE", "OFFICE HOURS EVERY WEEK", "OPEN BADGE CERTIFICATE"]}
-        membershipLink={false}
         cta={<ButtonLink href={CHECKOUT.cohortPass}>Get your seat · $597</ButtonLink>}
       />
       <main id="main">

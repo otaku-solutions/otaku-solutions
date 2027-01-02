@@ -209,11 +209,6 @@ export default function AiCoworkPage() {
               a: "Yes. We build the examples from your department’s own tasks, so nothing is hypothetical.",
             },
             {
-              icon: I("faq-user"),
-              q: "Can one person take it on their own?",
-              a: "Yes. The self-paced course is included in the Membership.",
-            },
-            {
               icon: I("faq-calendar-check"),
               q: "How long do we keep access to the course?",
               a: "12 months. Finish it and you get an Open Badge certificate to add to your LinkedIn profile.",

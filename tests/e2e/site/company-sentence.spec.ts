@@ -10,7 +10,6 @@ const SENTENCE =
 const pages = [
   "/",
   "/about",
-  "/free",
   "/membership",
   "/teams",
   "/partners",
@@ -72,27 +71,15 @@ test.describe("company sentence and owner title", () => {
     await expect(page.locator("main")).toContainText("Chief Automation Officer and/or CTO");
   });
 
-  test("/free names the course and lesson 7 by their current names", async ({ page }) => {
-    await page.goto("/free");
-    const course = page.locator("#ai-assisted-development");
-    await expect(course).toContainText("AI-Assisted Development");
-    await expect(course).toContainText("Secrets with Infisical");
+  test("/membership marks Department workshops as not included in the Membership", async ({
+    request,
+  }) => {
+    const html = await (await request.get("/membership")).text();
+    const start = html.indexOf(">Department workshops<");
+    const row = html.slice(start, html.indexOf(">Office hours<", start));
+    expect(start).toBeGreaterThan(-1);
+    expect(row.match(/Not included/g) ?? []).toHaveLength(2);
   });
-
-  for (const [path, expected] of [
-    ["/teams", 1],
-    ["/membership", 2],
-  ] as const) {
-    test(`${path} marks Department workshops as not included in the Membership`, async ({
-      request,
-    }) => {
-      const html = await (await request.get(path)).text();
-      const start = html.indexOf(">Department workshops<");
-      const row = html.slice(start, html.indexOf(">Office hours<", start));
-      expect(start).toBeGreaterThan(-1);
-      expect(row.match(/Not included/g) ?? []).toHaveLength(expected);
-    });
-  }
 
   test("llms.txt uses the company sentence and the current title", async ({ request }) => {
     const body = await (await request.get("/llms.txt")).text();

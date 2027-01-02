@@ -1,5 +1,4 @@
 import { AboutFounder, KeyFacts } from "@/components/site/about/about-sections";
-import { HomeStartFree } from "@/components/site/home/start-free";
 import { BOOK_CALL_URL } from "@/components/site/nav-data";
 import { ProgramHero } from "@/components/site/program/program-hero";
 import {
@@ -35,7 +34,6 @@ export default function AboutPage() {
         stamps={["SINCE 2020", "CTAO"]}
         callNote="Free, 30 minutes."
         callNoteInline
-        membershipLink={false}
         motion="about"
       />
       <main id="main">
@@ -81,22 +79,6 @@ export default function AboutPage() {
               title: "The Retainer",
               body: "Unlimited requests, one active at a time.",
               cta: "See the Retainer →",
-            },
-            {
-              href: "/membership",
-              icon: I("infinity-rust-lg"),
-              eyebrow: "FOR INDIVIDUALS",
-              title: "Membership",
-              body: "All four programs, self-paced, with a weekly live workshop.",
-              cta: "See the Membership →",
-            },
-            {
-              href: "/cohort",
-              icon: I("calendar-check-rust-lg"),
-              eyebrow: "FOR INDIVIDUALS",
-              title: "Live cohort",
-              body: "Five weeks building your first app or tool with your favorite AI coding agent.",
-              cta: "See the cohort →",
             },
             {
               href: "/teams",
@@ -155,11 +137,6 @@ export default function AboutPage() {
             },
           ]}
         />
-        <HomeStartFree
-          title="Try a lesson before you spend a dollar"
-          intro="Take a free course or join a free live workshop. Then decide."
-          wideIntro
-        />
         <KeyFacts
           facts={[
             { label: "Running since", value: "2020" },
@@ -173,17 +150,13 @@ export default function AboutPage() {
             {
               label: "Ways to work with us",
               value:
-                "Services · Retainer · Membership · Live cohort · Otaku for Teams · Programs · Workshops",
+                "Services · Retainer · Otaku for Teams · Programs · Workshops",
             },
             { label: "Training language", value: "English" },
             { label: "Where it happens", value: "Online, or on-site for workshops and hackathons" },
             {
               label: "Home for learning",
               value: "Our own platform: courses, recordings, templates and the community",
-            },
-            {
-              label: "Free learning",
-              value: "Two free courses and free live workshops on Luma",
             },
           ]}
         />

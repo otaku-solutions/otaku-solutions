@@ -6,7 +6,7 @@ export const contentType = shareContentType;
 
 export default function Image() {
   return shareImage({
-    eyebrow: "FREE · TUTORIALS",
+    eyebrow: "TUTORIALS",
     title: "Tutorials",
     tagline: "Step-by-step guides to automation and AI.",
     photo: "tutorials.jpg",

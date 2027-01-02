@@ -32,7 +32,6 @@ export default function WorkshopsPage() {
         tagline="One session, built for your team."
         intro="A hands-on workshop on automation and AI, built around your team’s work. Your people leave with new skills and a real use case, ready to use the next day."
         stamps={["90 MINUTES TO A FULL DAY", "AT YOUR OFFICE OR ONLINE", "BUILT FOR YOUR TEAM"]}
-        membershipLink={false}
       />
       <main id="main">
         <IconCards
