@@ -1,4 +1,4 @@
-import type { Module } from "./course";
+import type { Module } from "../program/course";
 
 /*
  * The two free courses on /free (Figma "Course · AI-First Operations" 166:2247 and

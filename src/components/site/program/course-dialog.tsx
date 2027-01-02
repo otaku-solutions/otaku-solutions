@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Course } from "../free/course";
+import { Course } from "./course";
 import { PROGRAM_COURSES } from "./program-courses";
 
 /**

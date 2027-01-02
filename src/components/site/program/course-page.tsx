@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Course } from "../free/course";
+import { Course } from "./course";
 import { SiteFooter } from "../site-footer";
 import { PhoneBar, SiteHeader } from "../site-header";
 import { PROGRAM_COURSES } from "./program-courses";

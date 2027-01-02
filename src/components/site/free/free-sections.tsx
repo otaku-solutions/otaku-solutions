@@ -1,5 +1,5 @@
 import type { TourPart } from "../program/program-tour";
-import { Course, type Module } from "./course";
+import { Course, type Module } from "../program/course";
 
 /* Figma "Page · Free" (Desktop 16:200, Tablet 343:11845, Phone 343:12891). */
 

@@ -1,4 +1,4 @@
-import { CertificateVisual } from "../membership/membership-tour";
+import { CertificateVisual } from "../teams/teams-tour";
 import type { TourPart } from "../program/program-tour";
 import { ChipCloud } from "../retainer/retainer-sections";
 import { ServiceVisual } from "../services/services-sections";
