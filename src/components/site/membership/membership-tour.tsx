@@ -73,7 +73,7 @@ export function CertificateVisual({ course = "AI Education" }: { course?: string
         <p className={SMALL}>HAS COMPLETED</p>
         <p className="text-h3 font-serif font-semibold">{course}</p>
         <span aria-hidden className="bg-cream-deep mt-2 h-px w-40" />
-        <p className="text-caption">Tylan Miller · CAO · CTO</p>
+        <p className="text-caption">Tylan Miller · CTAO</p>
       </div>
       <div className="bg-cream-deep flex rotate-3 flex-col items-start gap-3.5 rounded-[16px] px-7 py-6">
         <p className="text-h4 font-serif font-semibold">Share it</p>

@@ -61,7 +61,7 @@ export function TestimonialInviteEmail({
           </Text>
 
           <Text style={footerSmall}>
-            Otaku Solutions - AI Training, Consulting & Development
+            Otaku Solutions · Education, Consulting & Development
           </Text>
         </Container>
       </Body>

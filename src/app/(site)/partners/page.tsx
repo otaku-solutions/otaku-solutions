@@ -35,7 +35,7 @@ export default function PartnersPage() {
           "Affiliates sell products. Partners refer business.",
           "Strategic Partners build business together.",
         ]}
-        intro="We teach, consult on and build AI automation. If your audience or your clients need that, there’s a way to work with us that fits, and you’re paid for what you actually bring."
+        intro="Otaku Solutions is a technology firm that educates, consults, and develops internal tools and automated workflows for businesses and organizations. If your audience or your clients need that, there’s a way to work with us that fits, and you’re paid for what you actually bring."
         stamps={["AFFILIATES", "PARTNERS", "STRATEGIC PARTNERS"]}
         membershipLink={false}
         cta={
@@ -182,7 +182,7 @@ export default function PartnersPage() {
           items={[
             {
               q: "Who can apply?",
-              a: "Affiliates: creators, educators, newsletter writers and community owners in AI, automation, no-code, WordPress or business. Partners: agencies, consultants, developers, IT providers and fractional operators.",
+              a: "Affiliates: creators, educators, newsletter writers and community owners in automation, AI, no-code, WordPress or business. Partners: agencies, consultants, developers, IT providers and fractional operators.",
             },
             {
               q: "What’s the difference between an affiliate and a partner?",

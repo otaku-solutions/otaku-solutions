@@ -9,7 +9,7 @@ const CREDENTIALS = [
     icon: "history-rust-xs",
     text: "16 years of API and workflow experience, automating since IFTTT launched",
   },
-  { icon: "bot-rust-xs", text: "Building AI automation since ChatGPT launched" },
+  { icon: "bot-rust-xs", text: "Building automation with AI since ChatGPT launched" },
   { icon: "briefcase-rust-xs", text: "Running Otaku Solutions since 2020" },
   { icon: "award-rust-xs", text: "Gamma Ambassador" },
   { icon: "workflow-rust-xs", text: "Creator of Zapier, Make and n8n nodes" },
@@ -36,7 +36,7 @@ export function AboutFounder() {
               className="aspect-[228/360] w-full object-cover"
             />
             <figcaption className="text-quote-s font-serif font-semibold whitespace-nowrap italic">
-              Tylan Miller · CAO · CTO
+              Tylan Miller · CTAO
             </figcaption>
           </figure>
           <span
@@ -47,10 +47,11 @@ export function AboutFounder() {
 
         {/* Bio */}
         <div className="flex w-full min-w-0 flex-col gap-3.5 lg:max-w-[720px]">
-          <p className="text-eyebrow text-rust font-bold tracking-[0.08em]">CAO · CTO</p>
+          <p className="text-eyebrow text-rust font-bold tracking-[0.08em]">CTAO</p>
           <h2 className="text-h2">Built by Tylan Miller</h2>
           <p className="text-body-l">
-            What a client is hiring, at a fractional level, is a Chief Automation Officer and CTO.
+            What a client is hiring, at a fractional level, is a Chief Automation Officer and/or
+            CTO.
           </p>
           <ul className="bg-paper flex flex-col rounded-[12px] px-5 py-3 sm:px-7 sm:py-5">
             {CREDENTIALS.map((c, i) => (
@@ -67,6 +68,14 @@ export function AboutFounder() {
               </li>
             ))}
           </ul>
+          <a
+            href="https://chowderr.dev"
+            target="_blank"
+            rel="noopener"
+            className="text-rust flex min-h-11 items-center self-start text-[16px] leading-[1.4] font-semibold hover:underline"
+          >
+            About Tylan →
+          </a>
         </div>
       </div>
     </section>

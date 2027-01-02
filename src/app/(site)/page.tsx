@@ -14,9 +14,9 @@ import { PhoneBar } from "@/components/site/site-header";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Otaku Solutions · AI training, consulting and automation" },
+  title: { absolute: "Otaku Solutions · Educate, consult, build" },
   description:
-    "We teach teams to use AI, plan what to automate, and build the automations and agents your business runs on. Start free, or book a free call.",
+    "Otaku Solutions is a technology firm that educates, consults, and develops internal tools and automated workflows for businesses and organizations. Start free, or book a free call.",
   alternates: { canonical: "/" },
 };
 

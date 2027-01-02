@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Custom AI workshops for your team | Otaku Solutions" },
   description:
-    "A hands-on AI and automation workshop built around your team's work, from 90 minutes to a full day, online or on-site.",
+    "A hands-on automation and AI workshop built around your team's work, from 90 minutes to a full day, online or on-site.",
   alternates: { canonical: "/workshops" },
 };
 
@@ -30,7 +30,7 @@ export default function WorkshopsPage() {
         eyebrow="FOR COMPANIES"
         title="Custom workshops"
         tagline="One session, built for your team."
-        intro="A hands-on workshop on AI and automation, built around your team’s work. Your people leave with new skills and a real use case, ready to use the next day."
+        intro="A hands-on workshop on automation and AI, built around your team’s work. Your people leave with new skills and a real use case, ready to use the next day."
         stamps={["90 MINUTES TO A FULL DAY", "AT YOUR OFFICE OR ONLINE", "BUILT FOR YOUR TEAM"]}
         membershipLink={false}
       />
@@ -53,7 +53,7 @@ export default function WorkshopsPage() {
             {
               icon: I("hammer-cream-md"),
               title: "Building one, together",
-              body: "Build a real AI or automation use case from your own work, live, in the session.",
+              body: "Build a real automation or AI use case from your own work, live, in the session.",
             },
           ]}
         />

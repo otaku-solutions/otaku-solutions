@@ -154,7 +154,7 @@ export default function MembershipPage() {
                 {
                   label: "Self-paced courses",
                   cells: [
-                    yes("AI-First Operations and Vibe Code Literacy"),
+                    yes("AI-First Operations and AI-Assisted Development"),
                     yes("Both free courses, plus the whole library"),
                   ],
                 },
@@ -189,7 +189,7 @@ export default function MembershipPage() {
                 },
                 {
                   label: "Department workshops",
-                  cells: [no, yes("Every quarter, for each department")],
+                  cells: [no, no],
                 },
                 { label: "Office hours", cells: [no, yes("Every week")] },
                 {

@@ -228,7 +228,7 @@ export const VCL_MODULES: Module[] = [
         alt: "",
       },
       {
-        title: "Secrets and .env files",
+        title: "Secrets with Infisical",
         desc: "Keep API keys and passwords out of your code.",
         more: "Where they live, and why they never go on GitHub.",
         icon: C("key-round"),
